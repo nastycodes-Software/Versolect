@@ -1,0 +1,7 @@
+/vendor/
+/node_modules/
+/storage/
+/resources/assets/dist/
+*.log
+.DS_Store
+composer.phar
