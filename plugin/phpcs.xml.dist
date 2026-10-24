@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<ruleset name="Versolect">
+    <description>Coding standard for Versolect (PSR-12 + WordPress).</description>
+
+    <file>app</file>
+
+    <arg name="extensions" value="php"/>
+    <arg name="basepath" value="."/>
+    <arg value="sp"/>
+    <arg name="parallel" value="8"/>
+
+    <rule ref="PSR12"/>
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="140"/>
+        </properties>
+    </rule>
+
+    <config name="testVersion" value="8.1-"/>
+    <rule ref="PHPCompatibilityWP"/>
+
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="versolect"/>
+                <!-- Texts of WordPress itself, such as its usual format for dates. -->
+                <element value="default"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- The sniff does not know enum methods yet. -->
+    <rule ref="PHPCompatibility.Variables.ForbiddenThisUseContexts.OutsideObjectContext">
+        <exclude-pattern>*/Enums/*</exclude-pattern>
+    </rule>
+
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+</ruleset>
