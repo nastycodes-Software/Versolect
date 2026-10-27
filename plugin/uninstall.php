@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * Fired when the plugin is deleted via the WordPress admin.
+ *
+ * Drops all custom tables and removes all options/transients created
+ * by the plugin. This file runs OUTSIDE the plugin bootstrap so no
+ * autoloader or WordPress plugin hooks are available — only raw
+ * $wpdb and direct SQL.
+ *
+ * @package Versolect
+ */
+
+if (!defined('WP_UNINSTALL_PLUGIN')) {
+    exit;
+}
+
+global $wpdb;
+
+// ── Drop custom tables ────────────────────────────────────────────────
+$tables = [
+    $wpdb->prefix . 'versolect_languages',
+];
+
+foreach ($tables as $table) {
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+    $wpdb->query("DROP TABLE IF EXISTS `{$table}`"); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+}
+
+// ── Remove options ─────────────────────────────────────────────────────
+$options = [
+    'versolect_schema_version',
+    'versolect_settings',
+];
+
+foreach ($options as $option) {
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+    delete_option($option);
+}

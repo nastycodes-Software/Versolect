@@ -8,6 +8,7 @@ parameters:
         max: 80500
     paths:
         - app
+        - plugin.php
     bootstrapFiles:
         - vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
     scanFiles:

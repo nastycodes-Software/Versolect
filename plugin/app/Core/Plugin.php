@@ -1,0 +1,94 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Versolect\Core;
+
+use Versolect\Providers\CoreServiceProvider;
+use Versolect\Infrastructure\Schema\Migrator;
+
+/**
+ * Plugin bootstrap / composition root.
+ *
+ * Builds the application container, registers every provider and boots the
+ * platform once WordPress is ready.
+ */
+final class Plugin
+{
+    private static ?Application $app = null;
+
+    public static function file(): string
+    {
+        return dirname(__DIR__, 2) . '/plugin.php';
+    }
+
+    public static function path(): string
+    {
+        return dirname(__DIR__, 2);
+    }
+
+    public static function url(): string
+    {
+        return plugins_url('', self::file());
+    }
+
+    public static function version(): string
+    {
+        return '0.1.0';
+    }
+
+    public static function textDomain(): string
+    {
+        return 'versolect';
+    }
+
+    public static function app(): Application
+    {
+        if (self::$app === null) {
+            self::$app = self::create();
+        }
+
+        return self::$app;
+    }
+
+    public static function create(): Application
+    {
+        $app = new Application();
+
+        $app->registerProviders([
+            CoreServiceProvider::class,
+            // Before the services that ask them.
+        ]);
+
+        return $app;
+    }
+
+    public static function boot(): void
+    {
+        self::app()->boot();
+        add_action('init', static function (): void {
+            load_plugin_textdomain(self::textDomain(), false, dirname(plugin_basename(self::file())) . '/languages');
+        }, 0);
+
+        // Activation hooks do not run on updates, so catch up here.
+        $migrator = self::app()->container()->get(Migrator::class);
+
+        if ($migrator->isPending()) {
+            try {
+                $migrator->migrate();
+            } catch (\Throwable $e) {
+                error_log('[Versolect] Migration failed: ' . $e->getMessage());
+            }
+        }
+    }
+
+    /**
+     * @return list<string> Versions that were applied.
+     */
+    public static function migrate(): array
+    {
+        self::app()->boot();
+
+        return self::app()->container()->get(Migrator::class)->migrate();
+    }
+}
