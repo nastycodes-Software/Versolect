@@ -6,6 +6,7 @@ namespace Versolect\Core;
 
 use Versolect\Providers\CoreServiceProvider;
 use Versolect\Infrastructure\Schema\Migrator;
+use Versolect\Providers\SettingsServiceProvider;
 
 /**
  * Plugin bootstrap / composition root.
@@ -57,6 +58,7 @@ final class Plugin
 
         $app->registerProviders([
             CoreServiceProvider::class,
+            SettingsServiceProvider::class,
             // Before the services that ask them.
         ]);
 
