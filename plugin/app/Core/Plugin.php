@@ -6,6 +6,7 @@ namespace Versolect\Core;
 
 use Versolect\Providers\CoreServiceProvider;
 use Versolect\Infrastructure\Schema\Migrator;
+use Versolect\Providers\LanguageServiceProvider;
 use Versolect\Providers\SettingsServiceProvider;
 
 /**
@@ -58,6 +59,7 @@ final class Plugin
 
         $app->registerProviders([
             CoreServiceProvider::class,
+            LanguageServiceProvider::class,
             SettingsServiceProvider::class,
             // Before the services that ask them.
         ]);
