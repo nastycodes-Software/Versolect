@@ -20,6 +20,8 @@ global $wpdb;
 // ── Drop custom tables ────────────────────────────────────────────────
 $tables = [
     $wpdb->prefix . 'versolect_languages',
+    $wpdb->prefix . 'versolect_translation_groups',
+    $wpdb->prefix . 'versolect_translation_relations',
 ];
 
 foreach ($tables as $table) {
@@ -37,3 +39,7 @@ foreach ($options as $option) {
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     delete_option($option);
 }
+
+// ── Remove metadata ────────────────────────────────────────────────────
+delete_metadata('post', 0, '_versolect_language', '', true);
+delete_metadata('term', 0, '_versolect_language', '', true);

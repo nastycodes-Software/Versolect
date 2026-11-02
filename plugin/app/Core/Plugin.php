@@ -8,6 +8,7 @@ use Versolect\Providers\CoreServiceProvider;
 use Versolect\Infrastructure\Schema\Migrator;
 use Versolect\Providers\LanguageServiceProvider;
 use Versolect\Providers\SettingsServiceProvider;
+use Versolect\Providers\TranslationServiceProvider;
 
 /**
  * Plugin bootstrap / composition root.
@@ -61,6 +62,7 @@ final class Plugin
             CoreServiceProvider::class,
             LanguageServiceProvider::class,
             SettingsServiceProvider::class,
+            TranslationServiceProvider::class,
             // Before the services that ask them.
         ]);
 
