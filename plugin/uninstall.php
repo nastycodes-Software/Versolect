@@ -43,3 +43,10 @@ foreach ($options as $option) {
 // ── Remove metadata ────────────────────────────────────────────────────
 delete_metadata('post', 0, '_versolect_language', '', true);
 delete_metadata('term', 0, '_versolect_language', '', true);
+
+// Translated texts of media files, e.g. "versolect_media_de_alt".
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+$wpdb->query($wpdb->prepare(
+    "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+    $wpdb->esc_like('versolect_media_') . '%'
+));
