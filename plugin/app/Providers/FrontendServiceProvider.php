@@ -11,7 +11,15 @@ use Versolect\Domains\Language\Services\LanguageManager;
 use Versolect\Domains\Routing\Services\Router;
 use Versolect\Domains\Settings\Services\SettingsManager;
 use Versolect\Frontend\ContentLanguage;
+use Versolect\Frontend\LanguageLinks;
+use Versolect\Frontend\Locale;
 use Versolect\Frontend\PathResolver;
+use Versolect\Frontend\Permalinks;
+use Versolect\Frontend\QueryFilter;
+use Versolect\Frontend\Redirects;
+use Versolect\Frontend\RequestRewriter;
+use Versolect\Frontend\RestLanguage;
+use Versolect\Frontend\StaticPages;
 use Versolect\Infrastructure\WordPress\TypeBases;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 
@@ -21,7 +29,14 @@ use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 final class FrontendServiceProvider implements ServiceProviderInterface
 {
     private const SERVICES = [
+        RequestRewriter::class,
         PathResolver::class,
+        Locale::class,
+        StaticPages::class,
+        Permalinks::class,
+        QueryFilter::class,
+        RestLanguage::class,
+        Redirects::class,
     ];
 
     public function register(Container $container): void
@@ -34,7 +49,7 @@ final class FrontendServiceProvider implements ServiceProviderInterface
             (string) get_option('home')
         ));
 
-        foreach ([ContentLanguage::class, ...self::SERVICES] as $class) {
+        foreach ([ContentLanguage::class, LanguageLinks::class, ...self::SERVICES] as $class) {
             $container->singleton($class);
         }
     }
@@ -49,8 +64,9 @@ final class FrontendServiceProvider implements ServiceProviderInterface
             $container->get($class)->register($wp);
         }
 
-        $reset = static function () use ($router): void {
+        $reset = static function () use ($router, $container): void {
             $router->reset();
+            $container->get(LanguageLinks::class)->reset();
         };
 
         $container->get(EventDispatcherInterface::class)->listen('*', $reset);
