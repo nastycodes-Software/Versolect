@@ -11,6 +11,7 @@ use Versolect\Domains\Language\Services\LanguageManager;
 use Versolect\Domains\Routing\Services\Router;
 use Versolect\Domains\Settings\Services\SettingsManager;
 use Versolect\Frontend\ContentLanguage;
+use Versolect\Frontend\Hreflang;
 use Versolect\Frontend\LanguageLinks;
 use Versolect\Frontend\Locale;
 use Versolect\Frontend\PathResolver;
@@ -19,6 +20,7 @@ use Versolect\Frontend\QueryFilter;
 use Versolect\Frontend\Redirects;
 use Versolect\Frontend\RequestRewriter;
 use Versolect\Frontend\RestLanguage;
+use Versolect\Frontend\Sitemaps;
 use Versolect\Frontend\StaticPages;
 use Versolect\Infrastructure\WordPress\TypeBases;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
@@ -37,6 +39,8 @@ final class FrontendServiceProvider implements ServiceProviderInterface
         QueryFilter::class,
         RestLanguage::class,
         Redirects::class,
+        Hreflang::class,
+        Sitemaps::class,
     ];
 
     public function register(Container $container): void
