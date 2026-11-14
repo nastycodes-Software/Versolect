@@ -24,6 +24,7 @@ namespace Versolect;
 use Versolect\Core\Plugin as Bootstrap;
 
 require_once __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/app/functions.php';
 
 /**
  * Boot the platform once WordPress is fully loaded so that the $wpdb global

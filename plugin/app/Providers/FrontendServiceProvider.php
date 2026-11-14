@@ -22,6 +22,8 @@ use Versolect\Frontend\RequestRewriter;
 use Versolect\Frontend\RestLanguage;
 use Versolect\Frontend\Sitemaps;
 use Versolect\Frontend\StaticPages;
+use Versolect\Frontend\Switcher;
+use Versolect\Frontend\SwitcherMenuItem;
 use Versolect\Infrastructure\WordPress\TypeBases;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 
@@ -41,6 +43,8 @@ final class FrontendServiceProvider implements ServiceProviderInterface
         Redirects::class,
         Hreflang::class,
         Sitemaps::class,
+        Switcher::class,
+        SwitcherMenuItem::class,
     ];
 
     public function register(Container $container): void

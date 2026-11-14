@@ -1,0 +1,67 @@
+.versolect-switcher ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.versolect-switcher a,
+.versolect-switcher summary {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+}
+.versolect-switcher a {
+  color: inherit;
+  text-decoration: none;
+}
+.versolect-switcher a:hover,
+.versolect-switcher a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.versolect-switcher details {
+  display: inline-block;
+  position: relative;
+}
+.versolect-switcher summary {
+  padding: 0.35em 0.75em;
+  border: 1px solid;
+  border-color: color-mix(in srgb, currentcolor 25%, transparent);
+  border-radius: 0.5em;
+  cursor: pointer;
+}
+.versolect-switcher summary::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline-start: 0.25em;
+  border: solid;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-25%) rotate(45deg);
+}
+.versolect-switcher details ul,
+.versolect-switcher.is-floating {
+  z-index: 99;
+  padding: 0.5em 0.75em;
+  border: 1px solid;
+  border-color: color-mix(in srgb, currentcolor 15%, transparent);
+  border-radius: 0.5em;
+  background: Canvas;
+  color: CanvasText;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+.versolect-switcher details ul {
+  position: absolute;
+  inset-block-start: calc(100% + 0.35em);
+  inset-inline-start: 0;
+  flex-direction: column;
+  min-width: 100%;
+  width: max-content;
+}
+.versolect-switcher.is-floating {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+}
