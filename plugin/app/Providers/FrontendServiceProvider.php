@@ -14,6 +14,8 @@ use Versolect\Frontend\ContentLanguage;
 use Versolect\Frontend\Hreflang;
 use Versolect\Frontend\LanguageLinks;
 use Versolect\Frontend\Locale;
+use Versolect\Frontend\MediaTexts;
+use Versolect\Frontend\Menus;
 use Versolect\Frontend\PathResolver;
 use Versolect\Frontend\Permalinks;
 use Versolect\Frontend\QueryFilter;
@@ -44,7 +46,9 @@ final class FrontendServiceProvider implements ServiceProviderInterface
         Hreflang::class,
         Sitemaps::class,
         Switcher::class,
+        Menus::class,
         SwitcherMenuItem::class,
+        MediaTexts::class,
     ];
 
     public function register(Container $container): void
