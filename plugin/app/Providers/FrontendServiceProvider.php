@@ -13,6 +13,7 @@ use Versolect\Domains\Settings\Services\SettingsManager;
 use Versolect\Frontend\ContentLanguage;
 use Versolect\Frontend\Hreflang;
 use Versolect\Frontend\LanguageLinks;
+use Versolect\Frontend\LanguageTemplates;
 use Versolect\Frontend\Locale;
 use Versolect\Frontend\MediaTexts;
 use Versolect\Frontend\Menus;
@@ -39,6 +40,7 @@ final class FrontendServiceProvider implements ServiceProviderInterface
         PathResolver::class,
         Locale::class,
         StaticPages::class,
+        LanguageTemplates::class,
         Permalinks::class,
         QueryFilter::class,
         RestLanguage::class,
