@@ -22,6 +22,7 @@ $tables = [
     $wpdb->prefix . 'versolect_languages',
     $wpdb->prefix . 'versolect_translation_groups',
     $wpdb->prefix . 'versolect_translation_relations',
+    $wpdb->prefix . 'versolect_strings',
 ];
 
 foreach ($tables as $table) {
@@ -33,6 +34,7 @@ foreach ($tables as $table) {
 $options = [
     'versolect_schema_version',
     'versolect_settings',
+    'versolect_string_languages',
 ];
 
 foreach ($options as $option) {

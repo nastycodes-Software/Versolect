@@ -43,8 +43,10 @@ abstract class IntegrationTestCase extends TestCase
         $wpdb->query("DELETE FROM {$wpdb->prefix}versolect_languages");
         $wpdb->query("DELETE FROM {$wpdb->prefix}versolect_translation_relations");
         $wpdb->query("DELETE FROM {$wpdb->prefix}versolect_translation_groups");
+        $wpdb->query("DELETE FROM {$wpdb->prefix}versolect_strings");
         wp_cache_flush();
         delete_option('versolect_settings');
+        update_option('versolect_string_languages', []);
 
         $this->languages->create(['code' => 'en', 'locale' => 'en_US', 'nativeName' => 'English']);
         $this->languages->create(['code' => 'de', 'locale' => 'de_DE', 'nativeName' => 'Deutsch']);

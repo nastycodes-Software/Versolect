@@ -12,6 +12,7 @@ use Versolect\Infrastructure\Cache\CacheInterface;
 use Versolect\Infrastructure\Cache\WpObjectCache;
 use Versolect\Infrastructure\Database\Database;
 use Versolect\Infrastructure\Schema\Migrations\CreateLanguagesTable;
+use Versolect\Infrastructure\Schema\Migrations\CreateStringsTable;
 use Versolect\Infrastructure\Schema\Migrations\CreateTranslationTables;
 use Versolect\Infrastructure\Schema\Migrator;
 use Versolect\Infrastructure\WordPress\WpContext;
@@ -43,6 +44,7 @@ final class CoreServiceProvider implements ServiceProviderInterface
                 [
                     $c->get(CreateLanguagesTable::class),
                     $c->get(CreateTranslationTables::class),
+                    $c->get(CreateStringsTable::class),
                 ]
             );
         });

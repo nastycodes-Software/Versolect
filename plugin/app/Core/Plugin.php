@@ -12,6 +12,7 @@ use Versolect\Providers\TranslationServiceProvider;
 use Versolect\Providers\MediaServiceProvider;
 use Versolect\Providers\ContentServiceProvider;
 use Versolect\Providers\FrontendServiceProvider;
+use Versolect\Providers\StringsServiceProvider;
 
 /**
  * Plugin bootstrap / composition root.
@@ -70,6 +71,7 @@ final class Plugin
             MediaServiceProvider::class,
             ContentServiceProvider::class,
             FrontendServiceProvider::class,
+            StringsServiceProvider::class,
         ]);
 
         return $app;
