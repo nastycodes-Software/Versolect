@@ -44,6 +44,7 @@ abstract class IntegrationTestCase extends TestCase
         $wpdb->query("DELETE FROM {$wpdb->prefix}versolect_translation_relations");
         $wpdb->query("DELETE FROM {$wpdb->prefix}versolect_translation_groups");
         $wpdb->query("DELETE FROM {$wpdb->prefix}versolect_strings");
+        $wpdb->query("DELETE FROM {$wpdb->prefix}versolect_jobs");
         wp_cache_flush();
         delete_option('versolect_settings');
         update_option('versolect_string_languages', []);

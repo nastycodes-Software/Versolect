@@ -22,6 +22,7 @@ declare(strict_types=1);
 namespace Versolect;
 
 use Versolect\Core\Plugin as Bootstrap;
+use Versolect\Domains\Jobs\Services\Scheduler;
 
 require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/app/functions.php';
@@ -39,4 +40,12 @@ add_action('plugins_loaded', static function (): void {
  */
 register_activation_hook(__FILE__, static function (): void {
     Bootstrap::migrate();
+    Bootstrap::app()->container()->get(Scheduler::class)->resume();
+});
+
+/**
+ * Pending jobs stay stored and continue after the next activation.
+ */
+register_deactivation_hook(__FILE__, static function (): void {
+    wp_clear_scheduled_hook(Scheduler::HOOK);
 });

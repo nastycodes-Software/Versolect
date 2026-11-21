@@ -11,6 +11,7 @@ use Versolect\Core\Providers\ServiceProviderInterface;
 use Versolect\Infrastructure\Cache\CacheInterface;
 use Versolect\Infrastructure\Cache\WpObjectCache;
 use Versolect\Infrastructure\Database\Database;
+use Versolect\Infrastructure\Schema\Migrations\CreateJobQueue;
 use Versolect\Infrastructure\Schema\Migrations\CreateLanguagesTable;
 use Versolect\Infrastructure\Schema\Migrations\CreateStringsTable;
 use Versolect\Infrastructure\Schema\Migrations\CreateTranslationTables;
@@ -45,6 +46,7 @@ final class CoreServiceProvider implements ServiceProviderInterface
                     $c->get(CreateLanguagesTable::class),
                     $c->get(CreateTranslationTables::class),
                     $c->get(CreateStringsTable::class),
+                    $c->get(CreateJobQueue::class),
                 ]
             );
         });

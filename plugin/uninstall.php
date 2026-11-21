@@ -23,6 +23,7 @@ $tables = [
     $wpdb->prefix . 'versolect_translation_groups',
     $wpdb->prefix . 'versolect_translation_relations',
     $wpdb->prefix . 'versolect_strings',
+    $wpdb->prefix . 'versolect_jobs',
 ];
 
 foreach ($tables as $table) {
@@ -52,3 +53,6 @@ $wpdb->query($wpdb->prepare(
     "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
     $wpdb->esc_like('versolect_media_') . '%'
 ));
+
+// ── Remove the cron event ──────────────────────────────────────────────
+wp_clear_scheduled_hook('versolect_run_jobs');
