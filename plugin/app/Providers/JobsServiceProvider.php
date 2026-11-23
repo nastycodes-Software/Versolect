@@ -7,6 +7,7 @@ namespace Versolect\Providers;
 use Versolect\Core\Container\Container;
 use Versolect\Core\Providers\ServiceProviderInterface;
 use Versolect\Domains\Jobs\Contracts\JobQueueInterface;
+use Versolect\Domains\Jobs\Handlers\ImportHandler;
 use Versolect\Domains\Jobs\Handlers\ResyncHandler;
 use Versolect\Domains\Jobs\Handlers\TranslateHandler;
 use Versolect\Domains\Jobs\Services\Scheduler;
@@ -27,6 +28,7 @@ final class JobsServiceProvider implements ServiceProviderInterface
             [
                 $c->get(TranslateHandler::class),
                 $c->get(ResyncHandler::class),
+                $c->get(ImportHandler::class),
             ]
         ));
     }

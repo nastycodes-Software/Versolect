@@ -14,6 +14,7 @@ use Versolect\Providers\ContentServiceProvider;
 use Versolect\Providers\FrontendServiceProvider;
 use Versolect\Providers\StringsServiceProvider;
 use Versolect\Providers\JobsServiceProvider;
+use Versolect\Providers\ExchangeServiceProvider;
 
 /**
  * Plugin bootstrap / composition root.
@@ -74,6 +75,7 @@ final class Plugin
             FrontendServiceProvider::class,
             StringsServiceProvider::class,
             JobsServiceProvider::class,
+            ExchangeServiceProvider::class,
         ]);
 
         return $app;
