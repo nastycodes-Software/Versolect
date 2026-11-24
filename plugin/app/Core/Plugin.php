@@ -7,6 +7,7 @@ namespace Versolect\Core;
 use Versolect\Providers\CoreServiceProvider;
 use Versolect\Infrastructure\Schema\Migrator;
 use Versolect\Providers\LanguageServiceProvider;
+use Versolect\Providers\RestServiceProvider;
 use Versolect\Providers\SettingsServiceProvider;
 use Versolect\Providers\TranslationServiceProvider;
 use Versolect\Providers\MediaServiceProvider;
@@ -68,6 +69,7 @@ final class Plugin
             CoreServiceProvider::class,
             LanguageServiceProvider::class,
             SettingsServiceProvider::class,
+            RestServiceProvider::class,
             TranslationServiceProvider::class,
             // Before the services that ask them.
             MediaServiceProvider::class,
