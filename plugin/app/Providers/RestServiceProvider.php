@@ -9,11 +9,14 @@ use Versolect\Core\Providers\ServiceProviderInterface;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 use Versolect\REST\Controller;
 use Versolect\REST\Controllers\V1\ContentController;
+use Versolect\REST\Controllers\V1\ExchangeController;
 use Versolect\REST\Controllers\V1\JobsController;
 use Versolect\REST\Controllers\V1\LanguagesController;
 use Versolect\REST\Controllers\V1\MediaController;
 use Versolect\REST\Controllers\V1\SettingsController;
 use Versolect\REST\Controllers\V1\SetupController;
+use Versolect\REST\Controllers\V1\StringsController;
+use Versolect\REST\Controllers\V1\WorkbenchController;
 use Versolect\REST\RestServer;
 
 /**
@@ -26,11 +29,14 @@ final class RestServiceProvider implements ServiceProviderInterface
     {
         $controllers = [
             SetupController::class,
+            WorkbenchController::class,
             LanguagesController::class,
             SettingsController::class,
             ContentController::class,
             MediaController::class,
+            StringsController::class,
             JobsController::class,
+            ExchangeController::class,
         ];
 
         foreach ($controllers as $class) {
