@@ -7,6 +7,7 @@
 declare(strict_types=1);
 
 use Versolect\Content\OptionStrings;
+use Versolect\Core\Exceptions\DomainException;
 use Versolect\Core\Plugin;
 use Versolect\Domains\Language\Entities\Language;
 use Versolect\Domains\Language\Services\LanguageManager;
@@ -15,7 +16,9 @@ use Versolect\Domains\Strings\Entities\TranslatableString;
 use Versolect\Domains\Strings\Services\StringManager;
 use Versolect\Domains\Strings\Services\StringRegistry;
 use Versolect\Domains\Translation\Services\ContentTranslationService;
+use Versolect\Domains\Translation\Services\NewContentLanguage;
 use Versolect\Frontend\LanguageLinks;
+use Versolect\Frontend\LanguageSwitch;
 use Versolect\Frontend\Switcher;
 
 if (!function_exists('versolect_current_language')) {
@@ -28,6 +31,30 @@ if (!function_exists('versolect_current_language')) {
         $router = Plugin::app()->container()->get(Router::class);
 
         return $router->isFrontend() ? $router->current() : null;
+    }
+
+    /**
+     * Code of the language of a post or term, or null without one.
+     *
+     * @param string $type "post" for every post type, or "term".
+     */
+    function versolect_language_of(string $type, int $id): ?string
+    {
+        return Plugin::app()->container()->get(ContentTranslationService::class)->getLanguage($type, $id);
+    }
+
+    /**
+     * Run code as if the page was in another language: queries, links, strings
+     * and the locale follow.
+     *
+     * @template T
+     * @param string|null   $language Null for all languages, as in the admin.
+     * @param callable(): T $callback
+     * @return T
+     */
+    function versolect_with_language(?string $language, callable $callback): mixed
+    {
+        return Plugin::app()->container()->get(LanguageSwitch::class)->within($language, $callback);
     }
 
     /**
@@ -67,6 +94,56 @@ if (!function_exists('versolect_current_language')) {
         $language ??= versolect_current_language();
 
         return $language === null ? null : versolect_translations($id, $type)[$language] ?? null;
+    }
+
+    /**
+     * Create posts or terms in a language. They have it, and a slug that is
+     * free in it, from the start.
+     *
+     * @template T
+     * @param callable(): T $create For example fn () => wp_insert_post([...]).
+     * @return T
+     */
+    function versolect_in_language(string $language, callable $create): mixed
+    {
+        $code = Plugin::app()->container()->get(LanguageManager::class)->get($language)->code;
+
+        return Plugin::app()->container()->get(NewContentLanguage::class)->within($code, $create);
+    }
+
+    /**
+     * Give a post or term a language.
+     *
+     * @param string $type "post" for every post type, or "term".
+     * @throws DomainException If its type has no languages, the language does
+     *                         not exist, or a translation already has it.
+     */
+    function versolect_set_language(int $id, string $language, string $type = 'post'): void
+    {
+        Plugin::app()->container()->get(ContentTranslationService::class)->setLanguage($type, $id, $language);
+    }
+
+    /**
+     * Connect posts or terms as translations of each other. The first one is
+     * the original. Translations in languages that are not named stay.
+     *
+     * @param array<string, int> $ids  Language code => object ID.
+     * @param string             $type "post" for every post type, or "term".
+     * @throws DomainException If they cannot be connected, for example because
+     *                         one of them already has other translations.
+     */
+    function versolect_link_translations(array $ids, string $type = 'post'): void
+    {
+        $content = Plugin::app()->container()->get(ContentTranslationService::class);
+        $first = (int) reset($ids);
+
+        foreach ($ids as $language => $id) {
+            if ($id === $first) {
+                $content->setLanguage($type, $id, $language);
+            } else {
+                $content->link($type, $first, $id, $language);
+            }
+        }
     }
 
     /**
