@@ -6,6 +6,7 @@ namespace Versolect\Providers;
 
 use Versolect\Content\ContentReferences;
 use Versolect\Content\LiveSync;
+use Versolect\Content\RestFields;
 use Versolect\Content\SharedSlugs;
 use Versolect\Core\Container\Container;
 use Versolect\Core\Events\EventDispatcherInterface;
@@ -41,6 +42,7 @@ final class ContentServiceProvider implements ServiceProviderInterface
             ContentSync::class,
             ContentTranslationService::class,
             LiveSync::class,
+            RestFields::class,
         ];
 
         foreach ($services as $class) {
@@ -59,6 +61,7 @@ final class ContentServiceProvider implements ServiceProviderInterface
 
         $container->get(SharedSlugs::class)->register($wp);
         $container->get(LiveSync::class)->register($wp);
+        $container->get(RestFields::class)->register($wp);
 
         $register = static function (string $type, int $id) use ($service, $languages): void {
             if (
