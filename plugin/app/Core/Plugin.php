@@ -15,6 +15,7 @@ use Versolect\Providers\MediaServiceProvider;
 use Versolect\Providers\ContentServiceProvider;
 use Versolect\Providers\FrontendServiceProvider;
 use Versolect\Providers\StringsServiceProvider;
+use Versolect\Providers\IntegrationsServiceProvider;
 use Versolect\Providers\JobsServiceProvider;
 use Versolect\Providers\ExchangeServiceProvider;
 
@@ -74,6 +75,7 @@ final class Plugin
             CliServiceProvider::class,
             TranslationServiceProvider::class,
             // Before the services that ask them.
+            IntegrationsServiceProvider::class,
             MediaServiceProvider::class,
             ContentServiceProvider::class,
             FrontendServiceProvider::class,

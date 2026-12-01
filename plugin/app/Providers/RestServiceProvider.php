@@ -9,6 +9,7 @@ use Versolect\Core\Providers\ServiceProviderInterface;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 use Versolect\REST\Controller;
 use Versolect\REST\Controllers\V1\ContentController;
+use Versolect\REST\Controllers\V1\GeneralController;
 use Versolect\REST\Controllers\V1\ExchangeController;
 use Versolect\REST\Controllers\V1\JobsController;
 use Versolect\REST\Controllers\V1\LanguagesController;
@@ -32,6 +33,7 @@ final class RestServiceProvider implements ServiceProviderInterface
             WorkbenchController::class,
             LanguagesController::class,
             SettingsController::class,
+            GeneralController::class,
             ContentController::class,
             MediaController::class,
             StringsController::class,
