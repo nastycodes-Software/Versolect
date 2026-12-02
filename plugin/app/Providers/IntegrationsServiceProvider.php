@@ -11,6 +11,7 @@ use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 use Versolect\Integrations\AdvancedCustomFields;
 use Versolect\Integrations\Integrations;
 use Versolect\Integrations\References;
+use Versolect\Integrations\WooCommerce;
 
 /**
  * Other plugins that Versolect works together with.
@@ -19,6 +20,14 @@ final class IntegrationsServiceProvider implements ServiceProviderInterface
 {
     private const SERVICES = [
         References::class,
+        WooCommerce\Attributes::class,
+        WooCommerce\Variations::class,
+        WooCommerce\Products::class,
+        WooCommerce\Pages::class,
+        WooCommerce\Catalog::class,
+        WooCommerce\Cart::class,
+        WooCommerce\Orders::class,
+        WooCommerce\ShopTexts::class,
     ];
 
     public function register(Container $container): void
@@ -28,6 +37,7 @@ final class IntegrationsServiceProvider implements ServiceProviderInterface
         }
 
         $container->singleton(Integrations::class, static fn (Container $c): Integrations => new Integrations([
+            new WooCommerce($c, $c->get(SettingsManager::class)),
             $c->get(AdvancedCustomFields::class),
         ]));
     }
