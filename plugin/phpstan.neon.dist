@@ -14,6 +14,8 @@ parameters:
     scanFiles:
         - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
         - vendor/php-stubs/acf-pro-stubs/acf-pro-stubs.php
+        - tests/php/Support/Plugins/elementor.php
+        - tests/php/Support/Plugins/yoast.php
     ignoreErrors:
         # `$a?->b ?? $c` states that $a may be null; dropping the ? hides that.
         - identifier: nullsafe.neverNull
