@@ -36,6 +36,8 @@ $options = [
     'versolect_schema_version',
     'versolect_settings',
     'versolect_string_languages',
+    'versolect_stored_strings',
+    'versolect_wpml_config',
 ];
 
 foreach ($options as $option) {

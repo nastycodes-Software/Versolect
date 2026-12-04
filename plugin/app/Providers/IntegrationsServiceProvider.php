@@ -4,11 +4,19 @@ declare(strict_types=1);
 
 namespace Versolect\Providers;
 
+use Versolect\Content\StoredStrings;
 use Versolect\Core\Container\Container;
+use Versolect\Core\Plugin;
 use Versolect\Core\Providers\ServiceProviderInterface;
+use Versolect\Domains\Language\Services\LanguageManager;
+use Versolect\Domains\Routing\Services\Router;
 use Versolect\Domains\Settings\Services\SettingsManager;
+use Versolect\Frontend\LanguageSwitch;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 use Versolect\Integrations\AdvancedCustomFields;
+use Versolect\Integrations\Compatibility\PolylangApi;
+use Versolect\Integrations\Compatibility\WpmlApi;
+use Versolect\Integrations\Compatibility\WpmlConfig;
 use Versolect\Integrations\Elementor;
 use Versolect\Integrations\Integrations;
 use Versolect\Integrations\RankMath;
@@ -18,13 +26,18 @@ use Versolect\Integrations\WooCommerce;
 use Versolect\Integrations\YoastSeo;
 
 /**
- * Other plugins that Versolect works together with.
+ * Other plugins, and code that was written for other translation plugins.
  */
 final class IntegrationsServiceProvider implements ServiceProviderInterface
 {
     private const SERVICES = [
+        LanguageSwitch::class,
+        StoredStrings::class,
         References::class,
         SeoSitemaps::class,
+        WpmlConfig::class,
+        PolylangApi::class,
+        WpmlApi::class,
         WooCommerce\Attributes::class,
         WooCommerce\Variations::class,
         WooCommerce\Products::class,
@@ -53,6 +66,49 @@ final class IntegrationsServiceProvider implements ServiceProviderInterface
     public function boot(Container $container): void
     {
         $wp = $container->get(WordPressContextInterface::class);
+        // The files first: strings are identified by the name given last.
+        $container->get(WpmlConfig::class)->register($wp);
         $container->get(Integrations::class)->register($wp);
+
+        if (self::hasOtherTranslationPlugin()) {
+            return;
+        }
+
+        require_once Plugin::path() . '/app/compat.php';
+        $container->get(StoredStrings::class)->register($wp);
+        $container->get(PolylangApi::class)->register($wp);
+        $container->get(WpmlApi::class)->register($wp);
+
+        // Everything that decides about the language of a request is ready now.
+        $wp->addAction('plugins_loaded', static function () use ($container): void {
+            $router = $container->get(Router::class);
+            $language = $router->isFrontend()
+                ? $container->get(LanguageManager::class)->findByCode($router->current())
+                : null;
+
+            foreach (
+                [
+                    'ICL_LANGUAGE_CODE' => $language->code ?? 'all',
+                    'ICL_LANGUAGE_NAME' => $language->nativeName ?? '',
+                    'ICL_LANGUAGE_NAME_EN' => $language->englishName ?? '',
+                ] as $name => $value
+            ) {
+                if (!defined($name)) {
+                    define($name, $value);
+                }
+            }
+
+            if ($language !== null) {
+                do_action('pll_language_defined', $language->code, pll_current_language(\OBJECT));
+            }
+        }, 6);
+    }
+
+    /**
+     * Their own functions and hooks must win.
+     */
+    private static function hasOtherTranslationPlugin(): bool
+    {
+        return defined('POLYLANG_VERSION') || defined('ICL_SITEPRESS_VERSION') || class_exists('SitePress', false);
     }
 }
