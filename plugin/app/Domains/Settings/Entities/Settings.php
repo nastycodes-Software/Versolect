@@ -19,6 +19,7 @@ final class Settings
     ];
     /** One or more path segments, in any script. */
     public const SLUG_PATTERN = '^[\\p{L}\\p{M}\\p{N}_-]+(/[\\p{L}\\p{M}\\p{N}_-]+)*$';
+    private const PROVIDER = '/^[a-z0-9_-]{1,64}$/D';
     private const SLUG_KEY = '/^((post|archive|term):[a-z0-9_-]{1,32}|author|search)$/D';
 
     /**
@@ -32,6 +33,8 @@ final class Settings
      *                                                "post:product" => ["de" => "produkt"]. Other keys are
      *                                                "archive:<post type>", "term:<taxonomy>", "author" and
      *                                                "search".
+     * @param bool                  $aiTranslation    Whether texts may be sent to a language model.
+     * @param string                $aiProvider       Id of its provider in WordPress. Empty: WordPress decides.
      */
     public function __construct(
         public readonly string $urlMode = 'prefix',
@@ -42,7 +45,9 @@ final class Settings
         public readonly array $domainMap = [],
         public readonly array $enabledPostTypes = ['post', 'page'],
         public readonly array $enabledTaxonomies = ['category', 'post_tag'],
-        public readonly array $slugs = []
+        public readonly array $slugs = [],
+        public readonly bool $aiTranslation = false,
+        public readonly string $aiProvider = ''
     ) {
     }
 
@@ -63,6 +68,10 @@ final class Settings
             enabledPostTypes: self::normalizeSlugs($data['enabledPostTypes'] ?? null, ['post', 'page']),
             enabledTaxonomies: self::normalizeSlugs($data['enabledTaxonomies'] ?? null, ['category', 'post_tag']),
             slugs: self::normalizeUrlSlugs($data['slugs'] ?? []),
+            aiTranslation: (bool) ($data['aiTranslation'] ?? false),
+            aiProvider: is_string($data['aiProvider'] ?? null) && preg_match(self::PROVIDER, $data['aiProvider']) === 1
+                ? $data['aiProvider']
+                : '',
         );
     }
 
@@ -144,6 +153,8 @@ final class Settings
             'enabledPostTypes' => $this->enabledPostTypes,
             'enabledTaxonomies' => $this->enabledTaxonomies,
             'slugs' => $this->slugs,
+            'aiTranslation' => $this->aiTranslation,
+            'aiProvider' => $this->aiProvider,
         ];
     }
 
@@ -178,6 +189,8 @@ final class Settings
                 'type' => 'object',
                 'additionalProperties' => ['type' => 'string', 'pattern' => self::SLUG_PATTERN],
             ]],
+            'aiTranslation' => $bool,
+            'aiProvider' => ['type' => 'string', 'pattern' => '^[a-z0-9_-]{0,64}$'],
         ];
     }
 }

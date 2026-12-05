@@ -38,6 +38,7 @@ $options = [
     'versolect_string_languages',
     'versolect_stored_strings',
     'versolect_wpml_config',
+    'versolect_ai_guidance',
 ];
 
 foreach ($options as $option) {

@@ -18,6 +18,7 @@ use Versolect\Providers\StringsServiceProvider;
 use Versolect\Providers\IntegrationsServiceProvider;
 use Versolect\Providers\JobsServiceProvider;
 use Versolect\Providers\ExchangeServiceProvider;
+use Versolect\Providers\MachineTranslationServiceProvider;
 
 /**
  * Plugin bootstrap / composition root.
@@ -82,6 +83,7 @@ final class Plugin
             StringsServiceProvider::class,
             JobsServiceProvider::class,
             ExchangeServiceProvider::class,
+            MachineTranslationServiceProvider::class,
         ]);
 
         return $app;

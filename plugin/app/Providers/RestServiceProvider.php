@@ -8,6 +8,7 @@ use Versolect\Core\Container\Container;
 use Versolect\Core\Providers\ServiceProviderInterface;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 use Versolect\REST\Controller;
+use Versolect\REST\Controllers\V1\AiController;
 use Versolect\REST\Controllers\V1\ContentController;
 use Versolect\REST\Controllers\V1\GeneralController;
 use Versolect\REST\Controllers\V1\ExchangeController;
@@ -39,6 +40,7 @@ final class RestServiceProvider implements ServiceProviderInterface
             StringsController::class,
             JobsController::class,
             ExchangeController::class,
+            AiController::class,
         ];
 
         foreach ($controllers as $class) {

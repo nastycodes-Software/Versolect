@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Versolect\CLI;
 
+use Versolect\CLI\Commands\AiCommand;
 use Versolect\CLI\Commands\CacheCommand;
 use Versolect\CLI\Commands\ContentCommand;
 use Versolect\CLI\Commands\ExportCommand;
@@ -38,6 +39,7 @@ final class CliRegistrar
         \WP_CLI::add_command('versolect export', $this->container->get(ExportCommand::class));
         \WP_CLI::add_command('versolect import', $this->container->get(ImportCommand::class));
         \WP_CLI::add_command('versolect job', $this->container->get(JobCommand::class));
+        \WP_CLI::add_command('versolect ai', $this->container->get(AiCommand::class));
         \WP_CLI::add_command('versolect cache', $this->container->get(CacheCommand::class));
     }
 }

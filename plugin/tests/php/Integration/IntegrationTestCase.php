@@ -11,6 +11,7 @@ use Versolect\Domains\Settings\Services\SettingsManager;
 use Versolect\Domains\Translation\Services\ContentTranslationService;
 use Versolect\Frontend\LanguageLinks;
 use Versolect\Frontend\Redirects;
+use Versolect\Tests\Support\FakeAiProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -30,6 +31,7 @@ abstract class IntegrationTestCase extends TestCase
         global $wpdb;
 
         $this->server = $_SERVER;
+        FakeAiProvider::isolate();
         $this->knownErrors = count($GLOBALS['EZSQL_ERROR'] ?? []);
         $container = Plugin::app()->container();
         $this->content = $container->get(ContentTranslationService::class);
