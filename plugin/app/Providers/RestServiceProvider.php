@@ -12,6 +12,7 @@ use Versolect\REST\Controllers\V1\AiController;
 use Versolect\REST\Controllers\V1\ContentController;
 use Versolect\REST\Controllers\V1\GeneralController;
 use Versolect\REST\Controllers\V1\ExchangeController;
+use Versolect\REST\Controllers\V1\HealthController;
 use Versolect\REST\Controllers\V1\JobsController;
 use Versolect\REST\Controllers\V1\LanguagesController;
 use Versolect\REST\Controllers\V1\MediaController;
@@ -41,6 +42,7 @@ final class RestServiceProvider implements ServiceProviderInterface
             JobsController::class,
             ExchangeController::class,
             AiController::class,
+            HealthController::class,
         ];
 
         foreach ($controllers as $class) {

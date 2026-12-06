@@ -8,6 +8,7 @@ use Versolect\CLI\Commands\AiCommand;
 use Versolect\CLI\Commands\CacheCommand;
 use Versolect\CLI\Commands\ContentCommand;
 use Versolect\CLI\Commands\ExportCommand;
+use Versolect\CLI\Commands\HealthCommand;
 use Versolect\CLI\Commands\ImportCommand;
 use Versolect\CLI\Commands\JobCommand;
 use Versolect\CLI\Commands\LanguageCommand;
@@ -40,6 +41,7 @@ final class CliRegistrar
         \WP_CLI::add_command('versolect import', $this->container->get(ImportCommand::class));
         \WP_CLI::add_command('versolect job', $this->container->get(JobCommand::class));
         \WP_CLI::add_command('versolect ai', $this->container->get(AiCommand::class));
+        \WP_CLI::add_command('versolect health', $this->container->get(HealthCommand::class));
         \WP_CLI::add_command('versolect cache', $this->container->get(CacheCommand::class));
     }
 }
