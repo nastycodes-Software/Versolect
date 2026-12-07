@@ -19,6 +19,32 @@ final class JobTest extends IntegrationTestCase
         wp_clear_scheduled_hook(Scheduler::HOOK);
     }
 
+    public function test_large_bulk_actions_run_in_the_background(): void
+    {
+        $author = $this->actAs('author');
+        $foreign = $this->post(['post_author' => 1]);
+        $ids = array_map(fn (): int => $this->post(['post_author' => $author]), range(1, 11));
+
+        $url = apply_filters('handle_bulk_actions-edit-post', 'edit.php', 'versolect_translate_all', [...$ids, $foreign]);
+        $this->assertSame('edit.php?versolect_queued=11', $url);
+        $this->assertSame(['pending' => 11, 'running' => 0, 'failed' => 0], $this->queue()->counts());
+        $this->assertEqualsWithDelta(time(), wp_next_scheduled(Scheduler::HOOK), 2);
+        $this->assertSame(['en'], array_keys($this->content->getTranslations('post', $ids[0])));
+
+        // Cron has no user. The job has the one who ordered it.
+        wp_set_current_user(0);
+        do_action(Scheduler::HOOK);
+        $this->assertSame(0, get_current_user_id());
+        $this->assertSame(['pending' => 0, 'running' => 0, 'failed' => 0], $this->queue()->counts());
+        $this->assertFalse(wp_next_scheduled(Scheduler::HOOK));
+
+        foreach ($ids as $id) {
+            $this->assertSame(['en', 'de', 'fr'], array_keys($this->content->getTranslations('post', $id)));
+        }
+
+        $this->assertSame((string) $author, get_post(versolect_translation($ids[0], 'de'))->post_author);
+    }
+
     public function test_rights_are_checked_when_the_job_runs(): void
     {
         $user = $this->actAs('editor');

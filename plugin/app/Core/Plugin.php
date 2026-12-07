@@ -14,6 +14,7 @@ use Versolect\Providers\TranslationServiceProvider;
 use Versolect\Providers\MediaServiceProvider;
 use Versolect\Providers\ContentServiceProvider;
 use Versolect\Providers\FrontendServiceProvider;
+use Versolect\Providers\AdminBarServiceProvider;
 use Versolect\Providers\StringsServiceProvider;
 use Versolect\Providers\IntegrationsServiceProvider;
 use Versolect\Providers\JobsServiceProvider;
@@ -80,6 +81,7 @@ final class Plugin
             MediaServiceProvider::class,
             ContentServiceProvider::class,
             FrontendServiceProvider::class,
+            AdminBarServiceProvider::class,
             StringsServiceProvider::class,
             JobsServiceProvider::class,
             ExchangeServiceProvider::class,

@@ -356,6 +356,23 @@ final class AiTranslationTest extends IntegrationTestCase
         $this->assertSame(422, $this->request('POST', '/ai/strings/' . md5('x'), ['lang' => 'de'])->get_status());
     }
 
+    public function test_bulk_action(): void
+    {
+        $this->actAs('editor');
+        $label = 'Draft with AI';
+        $offer = static fn (string $screen): array => apply_filters("bulk_actions-edit-{$screen}", []);
+        $this->assertSame(
+            ['versolect_ai_all', 'versolect_ai_en', 'versolect_ai_de', 'versolect_ai_fr'],
+            array_keys(array_values($offer('post'))[1])
+        );
+        $this->assertCount(1, $offer('category'), 'terms have no drafts');
+        $id = $this->post();
+        $url = apply_filters('handle_bulk_actions-edit-post', 'edit.php', 'versolect_ai_all', [$id]);
+        $this->assertSame('edit.php?versolect_queued=2', $url);
+        $this->settings(['aiTranslation' => false]);
+        $this->assertCount(1, $offer('post'), $label);
+    }
+
     public function test_developers_can_change_the_request(): void
     {
         $this->actAs('editor');

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Versolect\Providers;
 
+use Versolect\Content\BulkTranslate;
 use Versolect\Content\ContentReferences;
 use Versolect\Content\LiveSync;
+use Versolect\Content\NewContentScreens;
 use Versolect\Content\RestFields;
 use Versolect\Content\SharedSlugs;
 use Versolect\Core\Container\Container;
@@ -42,7 +44,9 @@ final class ContentServiceProvider implements ServiceProviderInterface
             ContentSync::class,
             ContentTranslationService::class,
             LiveSync::class,
+            BulkTranslate::class,
             RestFields::class,
+            NewContentScreens::class,
         ];
 
         foreach ($services as $class) {
@@ -61,7 +65,9 @@ final class ContentServiceProvider implements ServiceProviderInterface
 
         $container->get(SharedSlugs::class)->register($wp);
         $container->get(LiveSync::class)->register($wp);
+        $container->get(BulkTranslate::class)->register($wp);
         $container->get(RestFields::class)->register($wp);
+        $container->get(NewContentScreens::class)->register($wp);
 
         $register = static function (string $type, int $id) use ($service, $languages): void {
             if (
