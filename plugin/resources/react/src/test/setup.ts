@@ -1,0 +1,42 @@
+import '@testing-library/jest-dom';
+// Before the check below, so that its cleanup runs after it.
+import '@testing-library/react';
+import axe from 'axe-core';
+import { afterEach, expect } from 'vitest';
+
+if (typeof window !== 'undefined') {
+  // What the browser has and jsdom does not.
+  class Observer {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+  window.ResizeObserver ??= Observer as unknown as typeof ResizeObserver;
+  Element.prototype.scrollIntoView ??= () => {};
+  window.matchMedia ??= ((query: string) => ({
+    matches: false,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  })) as unknown as typeof window.matchMedia;
+}
+
+/** Whatever a test leaves on the screen has to be accessible, too. */
+afterEach(async () => {
+  if (typeof document === 'undefined' || document.body.childElementCount === 0) {
+    return;
+  }
+
+  const { violations } = await axe.run(document.body, {
+    runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
+    rules: {
+      // jsdom has no layout and no colors.
+      'color-contrast': { enabled: false },
+      'target-size': { enabled: false },
+      // Radix hides the page behind a menu or a dialog and keeps the focus inside.
+      'aria-hidden-focus': { enabled: false },
+    },
+  });
+
+  expect(violations.map(({ help, nodes }) => `${help}: ${nodes.map(({ html }) => html).join(' ')}`)).toEqual([]);
+});

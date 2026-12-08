@@ -1,0 +1,161 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { fileURLToPath, URL } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import type { Plugin } from 'vite';
+
+/**
+ * WordPress ships its own build of React and the @wordpress/* packages as
+ * `window.wp.*` globals in the block editor. We must NOT bundle them (that
+ * would load a second React copy and break hooks). This plugin resolves every
+ * `@wordpress/xxx` import to a tiny virtual module that re-exports from the
+ * matching global, and registers each package as a script dependency in PHP.
+ */
+function wordpressExternals(): Plugin {
+  const globals: Record<string, string> = {
+    '@wordpress/element': 'wp.element',
+    '@wordpress/plugins': 'wp.plugins',
+    '@wordpress/edit-post': 'wp.editPost',
+    '@wordpress/editor': 'wp.editor',
+    '@wordpress/data': 'wp.data',
+    '@wordpress/core-data': 'wp.coreData',
+    '@wordpress/components': 'wp.components',
+    '@wordpress/blocks': 'wp.blocks',
+    '@wordpress/block-editor': 'wp.blockEditor',
+    '@wordpress/compose': 'wp.compose',
+    '@wordpress/i18n': 'wp.i18n',
+    '@wordpress/url': 'wp.url',
+    '@wordpress/api-fetch': 'wp.apiFetch',
+    '@wordpress/hooks': 'wp.hooks',
+    '@wordpress/server-side-render': 'wp.serverSideRender',
+  };
+
+  const prefix = '\0wp-external:';
+
+  return {
+    name: 'versolect-wordpress-externals',
+    resolveId(id) {
+      if (id in globals) {
+        return prefix + id;
+      }
+      return null;
+    },
+    load(id) {
+      if (!id.startsWith(prefix)) {
+        return null;
+      }
+
+      const pkg = id.slice(prefix.length);
+      const global = globals[pkg];
+
+      // api-fetch's default export IS the global function itself.
+      if (pkg === '@wordpress/api-fetch') {
+        return `const g = window.${global}; export default g;`;
+      }
+
+      return [
+        `const g = window.${global} || {};`,
+        `export default g;`,
+        `export const __get = (k) => g[k];`,
+        // Re-export via a Proxy-free static shim: consumers destructure named
+        // members, which Rollup resolves through the getters below.
+        exportNamed(pkg),
+      ].join('\n');
+    },
+  };
+
+  function exportNamed(pkg: string): string {
+    const names: Record<string, string[]> = {
+      '@wordpress/element': ['createElement', 'useState', 'useEffect', 'Fragment'],
+      '@wordpress/plugins': ['registerPlugin'],
+      '@wordpress/edit-post': ['PluginDocumentSettingPanel', 'PluginSidebar'],
+      '@wordpress/editor': ['PluginDocumentSettingPanel'],
+      '@wordpress/data': ['useSelect', 'useDispatch', 'select', 'dispatch'],
+      '@wordpress/core-data': ['useEntityProp', 'useEntityRecord'],
+      '@wordpress/components': ['Button', 'Disabled', 'Notice', 'Spinner', 'PanelBody', 'SelectControl', 'ToggleControl'],
+      '@wordpress/block-editor': ['InspectorControls', 'useBlockProps'],
+      '@wordpress/hooks': ['addFilter'],
+      '@wordpress/blocks': ['registerBlockBindingsSource', 'registerBlockType'],
+      '@wordpress/i18n': ['__', '_n', '_x', 'sprintf'],
+      '@wordpress/url': ['addQueryArgs'],
+    };
+
+    const list = names[pkg] ?? [];
+
+    return list.map((n) => `export const ${n} = g.${n};`).join('\n');
+  }
+}
+
+/**
+ * One line for each build instead of a list of all files. The build stops if
+ * the first view would load more than the limit: compressed scripts and styles in KB.
+ */
+function summary(title: string, limit: number): Plugin {
+  return {
+    name: 'versolect-summary',
+    generateBundle(_options, bundle) {
+      const files = Object.values(bundle);
+      const size = (list: typeof files, measure: (content: string | Uint8Array) => number) =>
+        Math.round(list.reduce((sum, file) => sum + measure(file.type === 'chunk' ? file.code : file.source), 0) / 1024);
+      const needed = new Set(files.filter((file) => file.type === 'chunk' && file.isEntry).map(({ fileName }) => fileName));
+
+      // A set also visits what is added on the way.
+      for (const name of needed) {
+        const file = bundle[name];
+
+        if (file?.type === 'chunk') {
+          // The entry loads the app itself; views come later.
+          [...file.imports, ...(file.isEntry ? file.dynamicImports : [])].forEach((other) => needed.add(other));
+          file.viteMetadata?.importedCss.forEach((style) => needed.add(style));
+        }
+      }
+
+      const start = size(files.filter(({ fileName }) => needed.has(fileName)), (content) => gzipSync(content).length);
+
+      if (start > limit) {
+        this.error(`${title}: the first view loads ${start} KB, the limit is ${limit} KB.`);
+      }
+
+      console.log(`✓ ${title}: ${files.length} files, ${size(files, (content) => Buffer.byteLength(content))} KB, ${start} KB at the start`);
+    },
+  };
+}
+
+const outDir = fileURLToPath(new URL('../assets/dist', import.meta.url));
+
+export default defineConfig(({ mode }) => {
+  const name = mode === 'editor' ? 'editor' : 'main';
+  const entry = mode === 'editor'
+    ? fileURLToPath(new URL('./src/editor/main.tsx', import.meta.url))
+    : fileURLToPath(new URL('./src/main.tsx', import.meta.url));
+
+  return {
+    root: fileURLToPath(new URL('.', import.meta.url)),
+    // Relative, because nobody knows where WordPress keeps its plugins.
+    base: './',
+    logLevel: 'warn',
+    plugins: [react(), wordpressExternals(), name === 'editor' ? summary('Block editor', 15) : summary('Admin page', 220)],
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    },
+    build: {
+      outDir,
+      // Both builds share the folder, so "watch" must not remove the other one.
+      emptyOutDir: name === 'main' && !process.argv.includes('--watch'),
+      cssCodeSplit: name === 'main',
+      // React and the components that every view uses; 170 KB when compressed.
+      chunkSizeWarningLimit: 600,
+      // PHP finds the files of the admin page with it.
+      manifest: name === 'main' ? 'manifest.json' : false,
+      rollupOptions: {
+        input: { [name]: entry },
+        output:
+          name === 'editor'
+            ? { format: 'iife' as const, entryFileNames: 'assets/editor.js', assetFileNames: 'assets/editor[extname]' }
+            : { format: 'es' as const },
+      },
+    },
+  };
+});
