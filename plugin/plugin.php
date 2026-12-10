@@ -23,6 +23,7 @@ namespace Versolect;
 
 use Versolect\Core\Plugin as Bootstrap;
 use Versolect\Domains\Jobs\Services\Scheduler;
+use Versolect\Providers\AdminUiServiceProvider;
 
 require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/app/functions.php';
@@ -41,6 +42,8 @@ add_action('plugins_loaded', static function (): void {
 register_activation_hook(__FILE__, static function (): void {
     Bootstrap::migrate();
     Bootstrap::app()->container()->get(Scheduler::class)->resume();
+
+    set_transient(AdminUiServiceProvider::REDIRECT, true, 30);
 });
 
 /**

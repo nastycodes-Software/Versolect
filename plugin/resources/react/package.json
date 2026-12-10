@@ -5,6 +5,8 @@
   "type": "module",
   "description": "Modern admin UI for Versolect.",
   "scripts": {
+    "build": "tsc --noEmit && vite build --mode main",
+    "watch": "vite build --mode main --watch",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"

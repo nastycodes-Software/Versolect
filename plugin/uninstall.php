@@ -57,5 +57,8 @@ $wpdb->query($wpdb->prepare(
     $wpdb->esc_like('versolect_media_') . '%'
 ));
 
+// ── Remove transients ──────────────────────────────────────────────────
+delete_transient('versolect_activation_redirect');
+
 // ── Remove the cron event ──────────────────────────────────────────────
 wp_clear_scheduled_hook('versolect_run_jobs');
