@@ -1,5 +1,6 @@
 import {
   ActivityIcon,
+  LanguagesIcon,
   type LucideIcon,
 } from 'lucide-react';
 import { config } from '@/lib/config';
@@ -18,5 +19,6 @@ export const translation = (): Destination[] => [
 export const administration = (): Destination[] =>
   config().canManage
     ? [
+        { path: 'languages', label: __('Languages'), icon: LanguagesIcon },
       ]
     : [];

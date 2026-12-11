@@ -19,6 +19,7 @@ import { useRoute } from '@/lib/router';
 /** Every view is a file of its own that loads when somebody opens it. */
 const VIEWS: Record<string, { view: LazyExoticComponent<ComponentType>; isForAdmins?: boolean }> = {
   '': { view: lazy(() => import('@/pages/overview-page')) },
+  languages: { view: lazy(() => import('@/pages/languages-page')), isForAdmins: true },
 };
 const SetupPage = lazy(() => import('@/pages/setup-page'));
 
