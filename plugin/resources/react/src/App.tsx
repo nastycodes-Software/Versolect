@@ -19,6 +19,8 @@ import { useRoute } from '@/lib/router';
 /** Every view is a file of its own that loads when somebody opens it. */
 const VIEWS: Record<string, { view: LazyExoticComponent<ComponentType>; isForAdmins?: boolean }> = {
   '': { view: lazy(() => import('@/pages/overview-page')) },
+  content: { view: lazy(() => import('@/pages/content-page')) },
+  translate: { view: lazy(() => import('@/pages/translate-page')) },
   languages: { view: lazy(() => import('@/pages/languages-page')), isForAdmins: true },
 };
 const SetupPage = lazy(() => import('@/pages/setup-page'));
@@ -58,7 +60,10 @@ function Content() {
   const area = useRef<HTMLDivElement>(null);
   const last = useRef(path[0] ?? '');
   const current = path[0] ?? '';
-  const name = [...translation(), ...administration()].find((item) => item.path === current)?.label ?? __('Overview');
+  const name =
+    current === 'translate'
+      ? __('Translate')
+      : ([...translation(), ...administration()].find((item) => item.path === current)?.label ?? __('Overview'));
 
   useEffect(() => {
     document.title = `${name} ‹ Versolect`;
