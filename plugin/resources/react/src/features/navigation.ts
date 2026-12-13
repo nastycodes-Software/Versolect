@@ -1,7 +1,9 @@
 import {
   ActivityIcon,
   FileTextIcon,
+  ArrowLeftRightIcon,
   LanguagesIcon,
+  TypeIcon,
   type LucideIcon,
 } from 'lucide-react';
 import { config } from '@/lib/config';
@@ -16,6 +18,8 @@ export interface Destination {
 export const translation = (): Destination[] => [
   { path: '', label: __('Overview'), icon: ActivityIcon },
   { path: 'content', label: __('Content'), icon: FileTextIcon },
+  ...(config().canManage && config().hasStrings ? [{ path: 'strings', label: __('Site texts'), icon: TypeIcon }] : []),
+  { path: 'files', label: __('Translation files'), icon: ArrowLeftRightIcon },
 ];
 
 export const administration = (): Destination[] =>

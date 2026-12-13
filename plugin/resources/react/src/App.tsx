@@ -5,6 +5,7 @@ import { Direction } from 'radix-ui';
 import { AppHeader } from '@/features/app-header';
 import { AppSidebar } from '@/features/app-sidebar';
 import { administration, translation } from '@/features/navigation';
+import { selectedItems } from '@/features/xliff-export';
 import { Failure, Loading, Nothing } from '@/components/states';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { Toaster } from '@/components/ui/sonner';
@@ -14,13 +15,15 @@ import { client } from '@/lib/client';
 import { config } from '@/lib/config';
 import { __ } from '@/lib/i18n';
 import { isRtl } from '@/lib/platform';
-import { useRoute } from '@/lib/router';
+import { navigate, useRoute } from '@/lib/router';
 
 /** Every view is a file of its own that loads when somebody opens it. */
 const VIEWS: Record<string, { view: LazyExoticComponent<ComponentType>; isForAdmins?: boolean }> = {
   '': { view: lazy(() => import('@/pages/overview-page')) },
   content: { view: lazy(() => import('@/pages/content-page')) },
   translate: { view: lazy(() => import('@/pages/translate-page')) },
+  strings: { view: lazy(() => import('@/pages/strings-page')), isForAdmins: true },
+  files: { view: lazy(() => import('@/pages/files-page')) },
   languages: { view: lazy(() => import('@/pages/languages-page')), isForAdmins: true },
 };
 const SetupPage = lazy(() => import('@/pages/setup-page'));
@@ -115,6 +118,13 @@ function Shell() {
 }
 
 export function App() {
+  useEffect(() => {
+    // "Export" in a list of posts or terms leads here.
+    if (selectedItems().length > 0 && window.location.hash === '') {
+      navigate('files', {}, { replace: true });
+    }
+  }, []);
+
   return (
     <QueryClientProvider client={client}>
       <Direction.Provider dir={isRtl ? 'rtl' : 'ltr'}>
