@@ -3,6 +3,7 @@ import {
   FileTextIcon,
   ArrowLeftRightIcon,
   LanguagesIcon,
+  SettingsIcon,
   TypeIcon,
   type LucideIcon,
 } from 'lucide-react';
@@ -26,5 +27,6 @@ export const administration = (): Destination[] =>
   config().canManage
     ? [
         { path: 'languages', label: __('Languages'), icon: LanguagesIcon },
+        { path: 'settings', label: __('Settings'), icon: SettingsIcon },
       ]
     : [];

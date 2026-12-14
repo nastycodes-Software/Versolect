@@ -25,6 +25,7 @@ const VIEWS: Record<string, { view: LazyExoticComponent<ComponentType>; isForAdm
   strings: { view: lazy(() => import('@/pages/strings-page')), isForAdmins: true },
   files: { view: lazy(() => import('@/pages/files-page')) },
   languages: { view: lazy(() => import('@/pages/languages-page')), isForAdmins: true },
+  settings: { view: lazy(() => import('@/pages/settings-page')), isForAdmins: true },
 };
 const SetupPage = lazy(() => import('@/pages/setup-page'));
 
