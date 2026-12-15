@@ -1,6 +1,7 @@
 import {
   ActivityIcon,
   FileTextIcon,
+  HeartPulseIcon,
   ArrowLeftRightIcon,
   LanguagesIcon,
   SettingsIcon,
@@ -27,6 +28,7 @@ export const administration = (): Destination[] =>
   config().canManage
     ? [
         { path: 'languages', label: __('Languages'), icon: LanguagesIcon },
+        { path: 'health', label: __('Health'), icon: HeartPulseIcon },
         { path: 'settings', label: __('Settings'), icon: SettingsIcon },
       ]
     : [];

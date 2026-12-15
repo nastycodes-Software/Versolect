@@ -20,6 +20,7 @@ use Versolect\Providers\StringsServiceProvider;
 use Versolect\Providers\IntegrationsServiceProvider;
 use Versolect\Providers\JobsServiceProvider;
 use Versolect\Providers\ExchangeServiceProvider;
+use Versolect\Providers\HealthServiceProvider;
 use Versolect\Providers\MachineTranslationServiceProvider;
 
 /**
@@ -88,6 +89,7 @@ final class Plugin
             JobsServiceProvider::class,
             ExchangeServiceProvider::class,
             MachineTranslationServiceProvider::class,
+            HealthServiceProvider::class,
         ]);
 
         return $app;
