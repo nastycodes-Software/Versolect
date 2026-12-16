@@ -10,11 +10,13 @@ use Versolect\Core\Providers\ServiceProviderInterface;
 use Versolect\Domains\Language\Services\LanguageManager;
 use Versolect\Domains\Settings\Services\SettingsManager;
 use Versolect\Domains\Strings\Services\StringManager;
+use Versolect\Domains\Translation\Services\ContentTranslationService;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 use Versolect\REST\Controller;
 
 /**
- * The admin page, and the language column in lists of posts.
+ * The admin page, the panel in the block editor, and the language column in
+ * lists of posts.
  */
 final class AdminUiServiceProvider implements ServiceProviderInterface
 {
@@ -45,6 +47,8 @@ final class AdminUiServiceProvider implements ServiceProviderInterface
         $wp->addAction('admin_init', [$this, 'maybeRedirect'], 1);
         $wp->addAction('admin_menu', [$this, 'registerMenu']);
         $wp->addAction('admin_enqueue_scripts', [$this, 'enqueue']);
+        $wp->addAction('enqueue_block_editor_assets', [$this, 'enqueueEditor']);
+        $wp->addAction('init', [$this, 'registerBinding']);
 
         foreach ($this->settings->get()->enabledPostTypes as $type) {
             $wp->addFilter("manage_{$type}_posts_columns", [$this, 'addLanguageColumn']);
@@ -128,6 +132,41 @@ final class AdminUiServiceProvider implements ServiceProviderInterface
     }
 
     /**
+     * Editors for posts and for the site: translation panel, block bindings
+     * and lists of terms in the language of the post.
+     */
+    public function enqueueEditor(): void
+    {
+        $base = Plugin::url() . '/resources/assets/dist/assets';
+        $version = (string) @filemtime(Plugin::path() . '/resources/assets/dist/assets/editor.js');
+
+        wp_enqueue_script(
+            'versolect-editor',
+            "{$base}/editor.js",
+            [
+                'wp-element',
+                'wp-plugins',
+                'wp-edit-post',
+                'wp-editor',
+                'wp-data',
+                'wp-components',
+                'wp-blocks',
+                'wp-block-editor',
+                'wp-hooks',
+                'wp-server-side-render',
+                'wp-api-fetch',
+                'wp-i18n',
+            ],
+            $version,
+            true
+        );
+
+        wp_enqueue_style('versolect-editor', "{$base}/editor.css", [], $version);
+        wp_add_inline_script('versolect-editor', $this->config(), 'before');
+        wp_set_script_translations('versolect-editor', 'versolect', Plugin::path() . '/languages');
+    }
+
+    /**
      * @return array{script: string, style: string}|null
      */
     private function built(string $entry): ?array
@@ -195,5 +234,28 @@ final class AdminUiServiceProvider implements ServiceProviderInterface
             : $this->languages->default();
 
         echo $language === null ? '—' : esc_html(trim($language->flag . ' ' . $language->nativeName));
+    }
+
+    /**
+     * Block bindings source with the language of the current post.
+     */
+    public function registerBinding(): void
+    {
+        // Available since WordPress 6.5.
+        if (!function_exists('register_block_bindings_source')) {
+            return;
+        }
+
+        register_block_bindings_source('versolect/language', [
+            'label' => __('Language', 'versolect'),
+            'uses_context' => ['postId'],
+            'get_value_callback' => static function (array $args, \WP_Block $block): ?string {
+                $container = Plugin::app()->container();
+                $code = $container->get(ContentTranslationService::class)
+                    ->getLanguage('post', (int) ($block->context['postId'] ?? 0));
+
+                return $code === null ? null : $container->get(LanguageManager::class)->findByCode($code)?->nativeName;
+            },
+        ]);
     }
 }

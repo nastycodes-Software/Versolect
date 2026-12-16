@@ -1,0 +1,46 @@
+.versolect-translations-panel .versolect-translation-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.versolect-translations-panel .versolect-translation-row:last-child {
+  border-bottom: 0;
+}
+
+.versolect-translations-panel .versolect-translation-label {
+  font-weight: 500;
+}
+
+.versolect-translations-panel .versolect-translation-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.versolect-translations-panel .versolect-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #e6f4ea;
+  color: #1e7e34;
+}
+
+.versolect-translations-panel .versolect-link {
+  font-size: 12px;
+}
+
+.versolect-translations-panel .versolect-empty {
+  color: #757575;
+  font-style: italic;
+}
+
+.versolect-translations-panel .versolect-translate-all {
+  margin: 12px 0;
+}
+
+.versolect-translations-panel .components-toggle-control {
+  margin-top: 12px;
+}
