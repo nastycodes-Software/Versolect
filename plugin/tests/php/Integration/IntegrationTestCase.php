@@ -56,9 +56,16 @@ abstract class IntegrationTestCase extends TestCase
         $this->languages->create(['code' => 'fr', 'locale' => 'fr_FR', 'nativeName' => 'Français']);
         // Hashing the passwords of test users took most of the time.
         add_filter('wp_hash_password_options', static fn (): array => ['cost' => 4]);
+        // Messages are compared in English, whatever the language of the site is.
+        add_filter('gettext_versolect', [self::class, 'original'], 10, 2);
         wp_set_current_user(0);
         // As WP-CLI starts. Switching users turns the filters on.
         kses_remove_filters();
+    }
+
+    public static function original(string $translated, string $original): string
+    {
+        return $original;
     }
 
     protected function assertPostConditions(): void
@@ -73,6 +80,7 @@ abstract class IntegrationTestCase extends TestCase
 
         wp_set_current_user(0);
         remove_filter('versolect_is_frontend', '__return_true');
+        remove_filter('gettext_versolect', [self::class, 'original']);
         unset($GLOBALS['wp_actions']['template_redirect']);
         $_SERVER = $this->server;
         $_GET = [];

@@ -1,0 +1,2181 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Versolect\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: versolect\n"
+
+#: resources/react/src/App.tsx:52
+msgid "There are no languages yet"
+msgstr "Es gibt noch keine Sprachen"
+
+#: resources/react/src/App.tsx:52
+msgid "Only for administrators"
+msgstr "Nur für Administratoren"
+
+#: resources/react/src/App.tsx:53
+msgid "Ask an administrator of this site."
+msgstr "Wende dich an einen Administrator dieser Website."
+
+#: resources/react/src/components/confirm.tsx:33
+#: resources/react/src/features/glossary.tsx:206
+#: resources/react/src/features/language-dialog.tsx:207
+#: resources/react/src/features/settings-transfer.tsx:137
+#: resources/react/src/features/xliff-import.tsx:178
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: resources/react/src/components/language-select.tsx:13
+#: resources/react/src/editor/bindings.ts:10
+#: app/Content/NewContentScreens.php:107
+#: app/Providers/AdminUiServiceProvider.php:219
+#: app/Providers/AdminUiServiceProvider.php:250
+msgid "Language"
+msgstr "Sprache"
+
+#: resources/react/src/components/pager.tsx:18
+msgid "Pages"
+msgstr "Seiten"
+
+#: resources/react/src/components/pager.tsx:19
+msgid "Page %1$s of %2$s"
+msgstr "Seite %1$s von %2$s"
+
+#: resources/react/src/components/pager.tsx:21
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
+#: resources/react/src/components/pager.tsx:24
+msgid "Next page"
+msgstr "Nächste Seite"
+
+#: resources/react/src/components/states.tsx:11
+#: resources/react/src/components/ui/spinner.tsx:7
+msgid "Loading"
+msgstr "Wird geladen"
+
+#: resources/react/src/components/states.tsx:45
+msgid "This could not be loaded."
+msgstr "Das konnte nicht geladen werden."
+
+#: resources/react/src/components/states.tsx:49
+#: resources/react/src/features/job-status.tsx:78
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+#: resources/react/src/components/ui/dialog.tsx:79
+#: resources/react/src/components/ui/sheet.tsx:80
+msgid "Close"
+msgstr "Schließen"
+
+#: resources/react/src/components/ui/sidebar.tsx:198
+msgid "Navigation"
+msgstr "Navigation"
+
+#: resources/react/src/components/ui/sidebar.tsx:273
+#: resources/react/src/components/ui/sidebar.tsx:285
+#: resources/react/src/components/ui/sidebar.tsx:288
+#: resources/react/src/features/app-header.tsx:38
+msgid "Toggle navigation"
+msgstr "Navigation ein- oder ausblenden"
+
+#: resources/react/src/editor/switcher-block.tsx:42
+#: resources/react/src/features/navigation.ts:32
+#: resources/react/src/features/settings-transfer.tsx:127
+#: resources/react/src/pages/settings-page.tsx:42
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: resources/react/src/editor/switcher-block.tsx:44
+#: resources/react/src/features/app-header.tsx:53
+msgid "Appearance"
+msgstr "Darstellung"
+
+#: resources/react/src/editor/switcher-block.tsx:47
+msgid "List"
+msgstr "Liste"
+
+#: resources/react/src/editor/switcher-block.tsx:48
+msgid "Dropdown"
+msgstr "Ausklappliste"
+
+#: resources/react/src/editor/switcher-block.tsx:49
+msgid "Floating"
+msgstr "Schwebend"
+
+#: resources/react/src/editor/switcher-block.tsx:55
+msgid "Show flags"
+msgstr "Flaggen anzeigen"
+
+#: resources/react/src/editor/switcher-block.tsx:56
+msgid "Show names"
+msgstr "Namen anzeigen"
+
+#: resources/react/src/editor/switcher-block.tsx:57
+msgid "Hide the current language"
+msgstr "Aktuelle Sprache ausblenden"
+
+#: resources/react/src/editor/switcher-block.tsx:58
+msgid "Hide languages without a translation"
+msgstr "Sprachen ohne Übersetzung ausblenden"
+
+#: resources/react/src/editor/template-panel.tsx:65
+#: resources/react/src/editor/template-panel.tsx:112
+#: resources/react/src/editor/translation-panel.tsx:67
+msgid "Something went wrong."
+msgstr "Etwas ist schiefgelaufen."
+
+#: resources/react/src/editor/template-panel.tsx:106
+#: resources/react/src/editor/translation-panel.tsx:94
+msgid "The changes could not be saved."
+msgstr "Die Änderungen konnten nicht gespeichert werden."
+
+#: resources/react/src/editor/translation-panel.tsx:127
+msgid "The original replaces the text of this translation. Continue?"
+msgstr "Das Original ersetzt den Text dieser Übersetzung. Fortfahren?"
+
+#: resources/react/src/editor/translation-panel.tsx:148
+msgid "Side by side"
+msgstr "Nebeneinander"
+
+#: resources/react/src/editor/template-panel.tsx:139
+#: resources/react/src/editor/translation-panel.tsx:156
+msgid "Current"
+msgstr "Aktuell"
+
+#: resources/react/src/editor/template-panel.tsx:147
+#: resources/react/src/editor/translation-panel.tsx:162
+#: resources/react/src/pages/languages-page.tsx:108
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: resources/react/src/App.tsx:70
+#: resources/react/src/editor/translation-panel.tsx:170
+#: resources/react/src/features/app-sidebar.tsx:59
+#: resources/react/src/features/command-palette.tsx:52
+#: app/Integrations/AdvancedCustomFields.php:237
+msgid "Translate"
+msgstr "Übersetzen"
+
+#: resources/react/src/editor/translation-panel.tsx:175
+msgid "Set language"
+msgstr "Sprache festlegen"
+
+#: resources/react/src/editor/translation-panel.tsx:187
+#: resources/react/src/pages/settings-page.tsx:52
+#: app/Providers/HealthServiceProvider.php:30
+msgid "Translations"
+msgstr "Übersetzungen"
+
+#: resources/react/src/editor/translation-panel.tsx:191
+msgid "No languages configured."
+msgstr "Keine Sprachen eingerichtet."
+
+#: resources/react/src/editor/translation-panel.tsx:200
+msgid "Translate into all languages"
+msgstr "In alle Sprachen übersetzen"
+
+#: resources/react/src/editor/translation-panel.tsx:205
+msgid "Same content as the original"
+msgstr "Gleicher Inhalt wie das Original"
+
+#: resources/react/src/editor/translation-panel.tsx:206
+msgid "Changes to one of them appear in the other as well."
+msgstr "Änderungen an einem erscheinen auch im anderen."
+
+#: resources/react/src/features/app-header.tsx:46
+#: resources/react/src/features/command-palette.tsx:43
+msgid "Search"
+msgstr "Suchen"
+
+#: resources/react/src/features/app-header.tsx:61
+msgid "System"
+msgstr "System"
+
+#: resources/react/src/features/app-header.tsx:64
+msgid "Light"
+msgstr "Hell"
+
+#: resources/react/src/features/app-header.tsx:67
+msgid "Dark"
+msgstr "Dunkel"
+
+#: resources/react/src/features/app-sidebar.tsx:60
+msgid "Manage"
+msgstr "Verwalten"
+
+#: resources/react/src/features/command-palette.tsx:44
+#: resources/react/src/features/command-palette.tsx:48
+msgid "Find content, pages and actions"
+msgstr "Inhalte, Seiten und Aktionen finden"
+
+#: resources/react/src/features/command-palette.tsx:50
+msgid "Nothing found."
+msgstr "Nichts gefunden."
+
+#: resources/react/src/features/command-palette.tsx:75
+msgid "Go to"
+msgstr "Gehe zu"
+
+#: resources/react/src/features/command-palette.tsx:83
+#: resources/react/src/pages/content-page.tsx:113
+msgid "Not translated: %s"
+msgstr "Nicht übersetzt: %s"
+
+#: resources/react/src/features/command-palette.tsx:87
+msgid "Actions"
+msgstr "Aktionen"
+
+#: resources/react/src/features/command-palette.tsx:90
+#: resources/react/src/features/language-dialog.tsx:51
+#: resources/react/src/pages/languages-page.tsx:58
+#: resources/react/src/pages/overview-page.tsx:32
+msgid "Add language"
+msgstr "Sprache hinzufügen"
+
+#: resources/react/src/features/command-palette.tsx:94
+msgid "Appearance: light"
+msgstr "Darstellung: hell"
+
+#: resources/react/src/features/command-palette.tsx:97
+msgid "Appearance: dark"
+msgstr "Darstellung: dunkel"
+
+#: resources/react/src/features/command-palette.tsx:100
+msgid "Appearance: system"
+msgstr "Darstellung: wie das System"
+
+#: resources/react/src/features/content-types.tsx:58
+msgid "Post types"
+msgstr "Inhaltstypen"
+
+#: resources/react/src/features/content-types.tsx:59
+msgid "Taxonomies"
+msgstr "Taxonomien"
+
+#: resources/react/src/features/content-types.tsx:112
+msgid "Address of %s"
+msgstr "Adresse von %s"
+
+#: resources/react/src/features/domain-fields.tsx:13
+msgid "Domain"
+msgstr "Domain"
+
+#: resources/react/src/features/domain-fields.tsx:17
+msgid "Each domain must point to this WordPress installation. A language without a domain uses ?lang= on the main domain."
+msgstr "Jede Domain muss auf diese WordPress-Installation zeigen. Eine Sprache ohne Domain verwendet ?lang= auf der Hauptdomain."
+
+#: resources/react/src/features/job-status.tsx:14
+msgid "Create translations"
+msgstr "Übersetzungen anlegen"
+
+#: resources/react/src/features/job-status.tsx:15
+msgid "Update translations"
+msgstr "Übersetzungen aktualisieren"
+
+#: resources/react/src/features/job-status.tsx:16
+msgid "Import translations"
+msgstr "Übersetzungen importieren"
+
+#: resources/react/src/features/job-status.tsx:46
+msgid "%s background task"
+msgid_plural "%s background tasks"
+msgstr[0] "%s Hintergrundaufgabe"
+msgstr[1] "%s Hintergrundaufgaben"
+
+#: resources/react/src/features/job-status.tsx:51
+msgid "%s failed"
+msgid_plural "%s failed"
+msgstr[0] "%s fehlgeschlagen"
+msgstr[1] "%s fehlgeschlagen"
+
+#: resources/react/src/features/job-status.tsx:57
+msgid "Failed background tasks"
+msgstr "Fehlgeschlagene Hintergrundaufgaben"
+
+#: resources/react/src/features/job-status.tsx:58
+msgid "Try them again, or dismiss them."
+msgstr "Versuche sie erneut oder verwirf sie."
+
+#: resources/react/src/features/job-status.tsx:75
+msgid "Dismiss"
+msgstr "Verwerfen"
+
+#: resources/react/src/features/language-dialog.tsx:54
+msgid "Its name and flag appear in the language switcher."
+msgstr "Name und Flagge erscheinen im Sprachumschalter."
+
+#: resources/react/src/features/language-dialog.tsx:56
+msgid "For a language that WordPress does not know."
+msgstr "Für eine Sprache, die WordPress nicht kennt."
+
+#: resources/react/src/features/language-dialog.tsx:57
+msgid "WordPress itself is installed in this language too."
+msgstr "WordPress selbst wird ebenfalls in dieser Sprache installiert."
+
+#: resources/react/src/features/language-dialog.tsx:107
+msgid "Enter it by hand"
+msgstr "Von Hand eingeben"
+
+#: resources/react/src/features/language-dialog.tsx:167
+msgid "Name"
+msgstr "Name"
+
+#: resources/react/src/features/language-dialog.tsx:168
+msgid "English name"
+msgstr "Englischer Name"
+
+#: resources/react/src/features/language-dialog.tsx:171
+msgid "Code"
+msgstr "Code"
+
+#: resources/react/src/features/language-dialog.tsx:173
+msgid "Cannot be changed."
+msgstr "Kann nicht geändert werden."
+
+#: resources/react/src/features/language-dialog.tsx:173
+msgid "Appears in addresses."
+msgstr "Erscheint in Adressen."
+
+#: resources/react/src/features/language-dialog.tsx:175
+msgid "Locale"
+msgstr "Locale"
+
+#: resources/react/src/features/language-dialog.tsx:176
+msgid "Flag"
+msgstr "Flagge"
+
+#: resources/react/src/features/language-dialog.tsx:196
+msgid "Written from right to left"
+msgstr "Wird von rechts nach links geschrieben"
+
+#: resources/react/src/features/language-dialog.tsx:198
+msgid "Visible for visitors"
+msgstr "Für Besucher sichtbar"
+
+#: resources/react/src/features/language-dialog.tsx:199
+msgid "The default language is always visible."
+msgstr "Die Standardsprache ist immer sichtbar."
+
+#: resources/react/src/features/language-dialog.tsx:199
+msgid "Turn it off until the translations are ready."
+msgstr "Schalte sie aus, bis die Übersetzungen fertig sind."
+
+#: resources/react/src/features/glossary.tsx:209
+#: resources/react/src/features/language-dialog.tsx:210
+#: resources/react/src/pages/translate-page.tsx:259
+msgid "Save"
+msgstr "Speichern"
+
+#: resources/react/src/features/language-inputs.tsx:22
+msgid "Add a second language first."
+msgstr "Füge zuerst eine zweite Sprache hinzu."
+
+#: resources/react/src/features/language-picker.tsx:18
+msgid "Search languages"
+msgstr "Sprachen suchen"
+
+#: resources/react/src/features/language-picker.tsx:20
+msgid "No language found."
+msgstr "Keine Sprache gefunden."
+
+#: resources/react/src/features/language-picker.tsx:34
+msgid "Chosen"
+msgstr "Ausgewählt"
+
+#: resources/react/src/App.tsx:71
+#: resources/react/src/features/navigation.ts:21
+#: resources/react/src/pages/overview-page.tsx:23
+msgid "Overview"
+msgstr "Übersicht"
+
+#: resources/react/src/features/navigation.ts:22
+#: resources/react/src/features/xliff-export.tsx:106
+#: resources/react/src/pages/content-page.tsx:77
+#: resources/react/src/pages/translate-page.tsx:62
+msgid "Content"
+msgstr "Inhalte"
+
+#: resources/react/src/features/navigation.ts:24
+#: resources/react/src/pages/files-page.tsx:18
+msgid "Translation files"
+msgstr "Übersetzungsdateien"
+
+#: resources/react/src/features/navigation.ts:30
+#: resources/react/src/features/settings-transfer.tsx:116
+#: resources/react/src/features/xliff-export.tsx:87
+#: resources/react/src/pages/languages-page.tsx:54
+#: resources/react/src/pages/setup-page.tsx:88
+#: app/Frontend/Switcher.php:143
+#: app/Integrations/Compatibility/PolylangApi.php:242
+#: app/Providers/AdminUiServiceProvider.php:66
+#: app/Providers/AdminUiServiceProvider.php:67
+msgid "Languages"
+msgstr "Sprachen"
+
+#: resources/react/src/features/pack-button.tsx:13
+msgid "Install"
+msgstr "Installieren"
+
+#: resources/react/src/features/resync-button.tsx:18
+msgid "There are no translations yet."
+msgstr "Es gibt noch keine Übersetzungen."
+
+#: resources/react/src/features/resync-button.tsx:18
+msgid "The translations are being updated in the background."
+msgstr "Die Übersetzungen werden im Hintergrund aktualisiert."
+
+#: resources/react/src/features/resync-button.tsx:26
+msgid "Existing translations follow with the next change of an original."
+msgstr "Bestehende Übersetzungen folgen bei der nächsten Änderung eines Originals."
+
+#: resources/react/src/features/resync-button.tsx:30
+msgid "Update now"
+msgstr "Jetzt aktualisieren"
+
+#: resources/react/src/features/resync-button.tsx:36
+msgid "Update all translations?"
+msgstr "Alle Übersetzungen aktualisieren?"
+
+#: resources/react/src/features/resync-button.tsx:37
+msgid "The originals replace these fields in all their translations."
+msgstr "Die Originale ersetzen diese Felder in allen ihren Übersetzungen."
+
+#: resources/react/src/features/resync-button.tsx:38
+msgid "Replace"
+msgstr "Ersetzen"
+
+#: resources/react/src/features/settings-transfer.tsx:49
+#: resources/react/src/features/xliff-import.tsx:78
+msgid "Import finished."
+msgstr "Import abgeschlossen."
+
+#: resources/react/src/features/settings-transfer.tsx:73
+msgid "This file was not exported by Versolect."
+msgstr "Diese Datei wurde nicht von Versolect exportiert."
+
+#: resources/react/src/features/settings-transfer.tsx:82
+msgid "Transfer"
+msgstr "Übertragen"
+
+#: resources/react/src/features/settings-transfer.tsx:87
+msgid "Export languages and settings"
+msgstr "Sprachen und Einstellungen exportieren"
+
+#: resources/react/src/features/settings-transfer.tsx:90
+#: resources/react/src/features/settings-transfer.tsx:151
+#: resources/react/src/features/xliff-import.tsx:102
+#: resources/react/src/features/xliff-import.tsx:184
+msgid "Import"
+msgstr "Importieren"
+
+#: resources/react/src/features/settings-transfer.tsx:98
+msgid "Import languages and settings"
+msgstr "Sprachen und Einstellungen importieren"
+
+#: resources/react/src/features/settings-transfer.tsx:99
+msgid "Existing languages with the same code are changed. No content is changed."
+msgstr "Vorhandene Sprachen mit demselben Code werden geändert. Inhalte bleiben unverändert."
+
+#: resources/react/src/features/settings-transfer.tsx:103
+msgid "Not everything could be imported."
+msgstr "Nicht alles konnte importiert werden."
+
+#: resources/react/src/features/settings-transfer.tsx:117
+msgid "%s language"
+msgid_plural "%s languages"
+msgstr[0] "%s Sprache"
+msgstr[1] "%s Sprachen"
+
+#: resources/react/src/features/settings-transfer.tsx:130
+msgid "Exported file"
+msgstr "Exportierte Datei"
+
+#: resources/react/src/features/settings-transfer.tsx:132
+msgid "Drop the exported file here, or click to choose it"
+msgstr "Exportierte Datei hier ablegen oder zum Auswählen klicken"
+
+#: resources/react/src/features/url-modes.ts:5
+msgid "Directory"
+msgstr "Verzeichnis"
+
+#: resources/react/src/features/url-modes.ts:6
+msgid "Subdomain"
+msgstr "Subdomain"
+
+#: resources/react/src/features/url-modes.ts:7
+msgid "Own domain"
+msgstr "Eigene Domain"
+
+#: resources/react/src/features/url-modes.ts:8
+msgid "Parameter"
+msgstr "Parameter"
+
+#: resources/react/src/features/xliff-export.tsx:47
+msgid "Media texts"
+msgstr "Texte von Medien"
+
+#: resources/react/src/features/xliff-export.tsx:73
+msgid "There is nothing to translate."
+msgstr "Es gibt nichts zu übersetzen."
+
+#: resources/react/src/features/xliff-export.tsx:82
+#: resources/react/src/features/xliff-export.tsx:148
+#: resources/react/src/pages/content-page.tsx:397
+msgid "Export"
+msgstr "Exportieren"
+
+#: resources/react/src/features/xliff-export.tsx:83
+msgid "One file for each language."
+msgstr "Eine Datei für jede Sprache."
+
+#: resources/react/src/features/xliff-export.tsx:95
+msgid "%s selected item"
+msgid_plural "%s selected items"
+msgstr[0] "%s ausgewählter Inhalt"
+msgstr[1] "%s ausgewählte Inhalte"
+
+#: resources/react/src/features/xliff-export.tsx:99
+msgid "Choose something else"
+msgstr "Etwas anderes auswählen"
+
+#: resources/react/src/features/xliff-export.tsx:109
+msgid "Only what is not translated yet"
+msgstr "Nur was noch nicht übersetzt ist"
+
+#: resources/react/src/features/xliff-export.tsx:110
+msgid "Otherwise the files also contain existing translations, for review."
+msgstr "Sonst enthalten die Dateien auch vorhandene Übersetzungen zur Überprüfung."
+
+#: resources/react/src/features/xliff-export.tsx:121
+#: resources/react/src/features/xliff-import.tsx:138
+msgid "%s text"
+msgid_plural "%s texts"
+msgstr[0] "%s Text"
+msgstr[1] "%s Texte"
+
+#: resources/react/src/features/xliff-export.tsx:121
+msgid "%s word to translate"
+msgid_plural "%s words to translate"
+msgstr[0] "%s Wort zu übersetzen"
+msgstr[1] "%s Wörter zu übersetzen"
+
+#: resources/react/src/features/xliff-export.tsx:126
+msgid "Save again"
+msgstr "Erneut speichern"
+
+#: resources/react/src/features/xliff-export.tsx:136
+msgid "Format"
+msgstr "Format"
+
+#: resources/react/src/features/xliff-import.tsx:37
+msgid "New translation"
+msgstr "Neue Übersetzung"
+
+#: resources/react/src/features/xliff-import.tsx:37
+msgid "Created"
+msgstr "Angelegt"
+
+#: resources/react/src/features/xliff-import.tsx:38
+msgid "Will change"
+msgstr "Wird geändert"
+
+#: resources/react/src/features/xliff-import.tsx:38
+msgid "Updated"
+msgstr "Aktualisiert"
+
+#: resources/react/src/features/xliff-import.tsx:39
+msgid "No change"
+msgstr "Keine Änderung"
+
+#: resources/react/src/features/xliff-import.tsx:40
+msgid "Not possible"
+msgstr "Nicht möglich"
+
+#: resources/react/src/features/xliff-import.tsx:40
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: resources/react/src/features/xliff-import.tsx:78
+msgid "The import continues in the background."
+msgstr "Der Import läuft im Hintergrund weiter."
+
+#: resources/react/src/features/xliff-import.tsx:92
+msgid "The files could not be read."
+msgstr "Die Dateien konnten nicht gelesen werden."
+
+#: resources/react/src/features/xliff-import.tsx:103
+msgid "You see what changes before anything is saved."
+msgstr "Du siehst, was sich ändert, bevor etwas gespeichert wird."
+
+#: resources/react/src/features/xliff-import.tsx:107
+msgid "Translated files"
+msgstr "Übersetzte Dateien"
+
+#: resources/react/src/features/xliff-import.tsx:115
+msgid "Drop translated files here, or click to choose them"
+msgstr "Übersetzte Dateien hier ablegen oder zum Auswählen klicken"
+
+#: resources/react/src/features/xliff-import.tsx:139
+msgid "%s skipped"
+msgid_plural "%s skipped"
+msgstr[0] "%s übersprungen"
+msgstr[1] "%s übersprungen"
+
+#: resources/react/src/features/xliff-import.tsx:154
+msgid "%s item is being imported."
+msgid_plural "%s items are being imported."
+msgstr[0] "%s Inhalt wird importiert."
+msgstr[1] "%s Inhalte werden importiert."
+
+#: resources/react/src/features/xliff-import.tsx:159
+msgid "Skipped texts no longer fit, because the original or the translation has changed since the export."
+msgstr "Übersprungene Texte passen nicht mehr, weil sich das Original oder die Übersetzung seit dem Export geändert hat."
+
+#: resources/react/src/features/xliff-import.tsx:167
+msgid "Status of translated posts"
+msgstr "Status übersetzter Beiträge"
+
+#: resources/react/src/features/xliff-import.tsx:171
+msgid "New translations as drafts"
+msgstr "Neue Übersetzungen als Entwürfe"
+
+#: resources/react/src/features/xliff-import.tsx:172
+msgid "Submit for review"
+msgstr "Zur Überprüfung einreichen"
+
+#: resources/react/src/features/xliff-import.tsx:173
+msgid "Publish"
+msgstr "Veröffentlichen"
+
+#: resources/react/src/hooks/queries.ts:63
+msgid "Language added."
+msgstr "Sprache hinzugefügt."
+
+#: resources/react/src/hooks/queries.ts:67
+msgid "Language saved."
+msgstr "Sprache gespeichert."
+
+#: resources/react/src/hooks/queries.ts:69
+msgid "Language deleted."
+msgstr "Sprache gelöscht."
+
+#: resources/react/src/hooks/queries.ts:70
+msgid "Default language changed."
+msgstr "Standardsprache geändert."
+
+#: resources/react/src/hooks/queries.ts:71
+msgid "Order saved."
+msgstr "Reihenfolge gespeichert."
+
+#: resources/react/src/hooks/queries.ts:72
+msgid "Language pack installed."
+msgstr "Sprachpaket installiert."
+
+#: resources/react/src/hooks/queries.ts:90
+#: resources/react/src/hooks/queries.ts:103
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: resources/react/src/pages/content-page.tsx:40
+#: resources/react/src/pages/translate-page.tsx:247
+msgid "Draft"
+msgstr "Entwurf"
+
+#: resources/react/src/pages/content-page.tsx:41
+msgid "Pending review"
+msgstr "Ausstehende Überprüfung"
+
+#: resources/react/src/pages/content-page.tsx:42
+msgid "Scheduled"
+msgstr "Geplant"
+
+#: resources/react/src/pages/content-page.tsx:43
+msgid "Private"
+msgstr "Privat"
+
+#: resources/react/src/pages/content-page.tsx:78
+msgid "Every original with its translations. Choose a language to translate side by side."
+msgstr "Jedes Original mit seinen Übersetzungen. Wähle eine Sprache, um nebeneinander zu übersetzen."
+
+#: resources/react/src/pages/content-page.tsx:82
+msgid "Search titles"
+msgstr "Titel suchen"
+
+#: resources/react/src/pages/content-page.tsx:87
+#: resources/react/src/pages/overview-page.tsx:196
+msgid "Type"
+msgstr "Typ"
+
+#: resources/react/src/pages/content-page.tsx:91
+msgid "All posts and pages"
+msgstr "Alle Beiträge und Seiten"
+
+#: resources/react/src/pages/content-page.tsx:106
+#: resources/react/src/pages/strings-page.tsx:61
+msgid "Status"
+msgstr "Status"
+
+#: resources/react/src/pages/content-page.tsx:110
+msgid "Any status"
+msgstr "Jeder Status"
+
+#: resources/react/src/pages/content-page.tsx:121
+msgid "Draft: %s"
+msgstr "Entwurf: %s"
+
+#: resources/react/src/pages/content-page.tsx:124
+msgid "Original changed: %s"
+msgstr "Original geändert: %s"
+
+#: resources/react/src/pages/content-page.tsx:138
+msgid "Nothing matches"
+msgstr "Keine Treffer"
+
+#: resources/react/src/pages/content-page.tsx:138
+msgid "There is no content yet"
+msgstr "Es gibt noch keine Inhalte"
+
+#: resources/react/src/pages/content-page.tsx:139
+msgid "Change the search or the filter."
+msgstr "Ändere die Suche oder den Filter."
+
+#: resources/react/src/pages/content-page.tsx:180
+msgid "Select all"
+msgstr "Alle auswählen"
+
+#: resources/react/src/pages/content-page.tsx:189
+#: resources/react/src/pages/translate-page.tsx:62
+#: app/Content/MediaFields.php:95
+msgid "Title"
+msgstr "Titel"
+
+#: resources/react/src/pages/content-page.tsx:212
+msgid "Select %s"
+msgstr "%s auswählen"
+
+#: resources/react/src/pages/content-page.tsx:246
+msgid "Original"
+msgstr "Original"
+
+#: resources/react/src/pages/content-page.tsx:253
+msgid "%s: draft"
+msgstr "%s: Entwurf"
+
+#: resources/react/src/pages/content-page.tsx:255
+msgid "%s: the original has changed since"
+msgstr "%s: Das Original hat sich seitdem geändert"
+
+#: resources/react/src/pages/content-page.tsx:257
+msgid "%s: translated"
+msgstr "%s: übersetzt"
+
+#: resources/react/src/pages/content-page.tsx:258
+msgid "Translate into %s"
+msgstr "Übersetzen: %s"
+
+#: resources/react/src/pages/content-page.tsx:302
+msgid "The translations are being created in the background."
+msgstr "Die Übersetzungen werden im Hintergrund angelegt."
+
+#: resources/react/src/pages/content-page.tsx:315
+msgid "%s draft created."
+msgid_plural "%s drafts created."
+msgstr[0] "%s Entwurf angelegt."
+msgstr[1] "%s Entwürfe angelegt."
+
+#: resources/react/src/pages/content-page.tsx:349
+msgid "%s selected"
+msgid_plural "%s selected"
+msgstr[0] "%s ausgewählt"
+msgstr[1] "%s ausgewählt"
+
+#: resources/react/src/pages/content-page.tsx:353
+msgid "Create drafts"
+msgstr "Entwürfe anlegen"
+
+#: resources/react/src/pages/content-page.tsx:357
+msgid "Copies of the original, to translate later"
+msgstr "Kopien des Originals, um sie später zu übersetzen"
+
+#: resources/react/src/pages/content-page.tsx:367
+#: resources/react/src/pages/content-page.tsx:390
+#: app/Providers/AdminBarServiceProvider.php:94
+msgid "All languages"
+msgstr "Alle Sprachen"
+
+#: resources/react/src/pages/content-page.tsx:412
+msgid "New"
+msgstr "Neu"
+
+#: resources/react/src/pages/files-page.tsx:19
+msgid "Send texts to translators as XLIFF, the format of every translation program, and import their work."
+msgstr "Sende Texte als XLIFF, das Format aller Übersetzungsprogramme, an Übersetzer und importiere ihre Arbeit."
+
+#: resources/react/src/pages/files-page.tsx:22
+msgid "Add a second language first"
+msgstr "Füge zuerst eine zweite Sprache hinzu"
+
+#: resources/react/src/pages/languages-page.tsx:55
+msgid "The switcher shows them in this order."
+msgstr "Der Sprachumschalter zeigt sie in dieser Reihenfolge."
+
+#: resources/react/src/pages/languages-page.tsx:86
+#: resources/react/src/pages/setup-page.tsx:100
+msgid "Default"
+msgstr "Standard"
+
+#: resources/react/src/pages/languages-page.tsx:87
+msgid "Hidden"
+msgstr "Verborgen"
+
+#: resources/react/src/pages/languages-page.tsx:88
+msgid "Right to left"
+msgstr "Rechts nach links"
+
+#: resources/react/src/pages/languages-page.tsx:96
+msgid "Language pack missing"
+msgstr "Sprachpaket fehlt"
+
+#: resources/react/src/pages/languages-page.tsx:102
+msgid "Actions for %s"
+msgstr "Aktionen für %s"
+
+#: resources/react/src/pages/languages-page.tsx:112
+#: resources/react/src/pages/setup-page.tsx:117
+msgid "Make default"
+msgstr "Als Standard"
+
+#: resources/react/src/pages/languages-page.tsx:116
+msgid "Move up"
+msgstr "Nach oben"
+
+#: resources/react/src/pages/languages-page.tsx:119
+msgid "Move down"
+msgstr "Nach unten"
+
+#: resources/react/src/pages/languages-page.tsx:125
+#: resources/react/src/pages/languages-page.tsx:149
+msgid "Delete"
+msgstr "Löschen"
+
+#: resources/react/src/pages/languages-page.tsx:147
+msgid "Delete %s?"
+msgstr "%s löschen?"
+
+#: resources/react/src/pages/languages-page.tsx:148
+msgid "Its posts and terms stay, but they are no longer linked to their translations."
+msgstr "Die Beiträge und Begriffe bleiben erhalten, sind aber nicht mehr mit ihren Übersetzungen verknüpft."
+
+#: resources/react/src/pages/overview-page.tsx:23
+msgid "How much of this site is translated, and what is left to do."
+msgstr "Wie viel von dieser Website übersetzt ist und was noch zu tun bleibt."
+
+#: resources/react/src/pages/overview-page.tsx:27
+msgid "Add a second language"
+msgstr "Füge eine zweite Sprache hinzu"
+
+#: resources/react/src/pages/overview-page.tsx:28
+msgid "Then you can translate the content of this site."
+msgstr "Dann kannst du die Inhalte dieser Website übersetzen."
+
+#: resources/react/src/pages/overview-page.tsx:65
+msgid "%1$s of %2$s translated"
+msgstr "%1$s von %2$s übersetzt"
+
+#: resources/react/src/pages/overview-page.tsx:73
+msgid "Translated into %s"
+msgstr "Übersetzt: %s"
+
+#: resources/react/src/pages/overview-page.tsx:78
+#: resources/react/src/pages/overview-page.tsx:223
+msgid "%s missing"
+msgid_plural "%s missing"
+msgstr[0] "%s fehlt"
+msgstr[1] "%s fehlen"
+
+#: resources/react/src/pages/overview-page.tsx:85
+msgid "%s draft"
+msgid_plural "%s drafts"
+msgstr[0] "%s Entwurf"
+msgstr[1] "%s Entwürfe"
+
+#: resources/react/src/pages/overview-page.tsx:93
+msgid "%s original changed"
+msgid_plural "%s originals changed"
+msgstr[0] "%s Original geändert"
+msgstr[1] "%s Originale geändert"
+
+#: resources/react/src/pages/overview-page.tsx:99
+msgid "Nothing to translate yet"
+msgstr "Noch nichts zu übersetzen"
+
+#: resources/react/src/pages/overview-page.tsx:99
+#: resources/react/src/pages/translate-page.tsx:370
+msgid "Everything is translated"
+msgstr "Alles ist übersetzt"
+
+#: resources/react/src/pages/overview-page.tsx:162
+msgid "WordPress is not installed in this language: %s"
+msgstr "WordPress ist in dieser Sprache nicht installiert: %s"
+
+#: resources/react/src/pages/overview-page.tsx:163
+msgid "Dates, forms and messages of WordPress stay in another language."
+msgstr "Datumsangaben, Formulare und Meldungen von WordPress bleiben in einer anderen Sprache."
+
+#: resources/react/src/pages/overview-page.tsx:176
+msgid "%s background task has failed"
+msgid_plural "%s background tasks have failed"
+msgstr[0] "%s Hintergrundaufgabe ist fehlgeschlagen"
+msgstr[1] "%s Hintergrundaufgaben sind fehlgeschlagen"
+
+#: resources/react/src/pages/overview-page.tsx:177
+msgid "Open the list at the top right to repeat or dismiss them."
+msgstr "Öffne die Liste oben rechts, um sie zu wiederholen oder zu verwerfen."
+
+#: resources/react/src/pages/overview-page.tsx:189
+msgid "By type"
+msgstr "Nach Typ"
+
+#: resources/react/src/pages/overview-page.tsx:190
+msgid "An original and its translations count once."
+msgstr "Ein Original und seine Übersetzungen zählen einmal."
+
+#: resources/react/src/pages/overview-page.tsx:197
+msgid "Total"
+msgstr "Gesamt"
+
+#: resources/react/src/pages/settings-page.tsx:23
+msgid "Categories, tags and other terms"
+msgstr "Kategorien, Schlagwörter und andere Begriffe"
+
+#: resources/react/src/pages/settings-page.tsx:24
+msgid "Featured image"
+msgstr "Beitragsbild"
+
+#: resources/react/src/pages/settings-page.tsx:25
+msgid "Custom fields"
+msgstr "Individuelle Felder"
+
+#: resources/react/src/pages/settings-page.tsx:26
+msgid "Page template"
+msgstr "Seiten-Template"
+
+#: resources/react/src/pages/settings-page.tsx:27
+msgid "Post format"
+msgstr "Beitragsformat"
+
+#: resources/react/src/pages/settings-page.tsx:28
+msgid "Sticky posts"
+msgstr "Oben gehaltene Beiträge"
+
+#: resources/react/src/pages/settings-page.tsx:29
+msgid "Author"
+msgstr "Autor"
+
+#: resources/react/src/features/language-dialog.tsx:182
+#: resources/react/src/pages/settings-page.tsx:30
+msgid "Date"
+msgstr "Datum"
+
+#: resources/react/src/pages/settings-page.tsx:31
+msgid "Parent page"
+msgstr "Übergeordnete Seite"
+
+#: resources/react/src/pages/settings-page.tsx:32
+msgid "Page order"
+msgstr "Seitenreihenfolge"
+
+#: resources/react/src/pages/settings-page.tsx:33
+msgid "Comments and pings allowed"
+msgstr "Kommentare und Pings erlaubt"
+
+#: resources/react/src/pages/settings-page.tsx:42
+msgid "Changes are saved at once."
+msgstr "Änderungen werden sofort gespeichert."
+
+#: resources/react/src/pages/settings-page.tsx:50
+#: resources/react/src/pages/settings-page.tsx:86
+msgid "Addresses"
+msgstr "Adressen"
+
+#: resources/react/src/pages/settings-page.tsx:51
+#: resources/react/src/pages/settings-page.tsx:60
+msgid "Content types"
+msgstr "Inhaltstypen"
+
+#: resources/react/src/pages/settings-page.tsx:60
+msgid "What can be translated, and its addresses in every language."
+msgstr "Was übersetzt werden kann und seine Adressen in jeder Sprache."
+
+#: resources/react/src/pages/settings-page.tsx:86
+msgid "How visitors and search engines tell the languages apart."
+msgstr "Wie Besucher und Suchmaschinen die Sprachen unterscheiden."
+
+#: resources/react/src/pages/settings-page.tsx:90
+#: resources/react/src/pages/setup-page.tsx:139
+msgid "Language in the address"
+msgstr "Sprache in der Adresse"
+
+#: resources/react/src/pages/settings-page.tsx:91
+msgid "Links that visitors have saved can break when you change this."
+msgstr "Links, die Besucher gespeichert haben, können durch eine Änderung ungültig werden."
+
+#: resources/react/src/pages/settings-page.tsx:110
+msgid "Hide the default language in addresses"
+msgstr "Standardsprache in Adressen ausblenden"
+
+#: resources/react/src/pages/settings-page.tsx:115
+msgid "Detect the language of the browser"
+msgstr "Sprache des Browsers erkennen"
+
+#: resources/react/src/pages/settings-page.tsx:116
+msgid "Leads new visitors of the home page to their language."
+msgstr "Führt neue Besucher der Startseite zu ihrer Sprache."
+
+#: resources/react/src/pages/settings-page.tsx:128
+msgid "New translations"
+msgstr "Neue Übersetzungen"
+
+#: resources/react/src/pages/settings-page.tsx:130
+msgid "Start with a copy of the text"
+msgstr "Mit einer Kopie des Textes beginnen"
+
+#: resources/react/src/pages/settings-page.tsx:131
+msgid "Otherwise new translations are empty."
+msgstr "Sonst sind neue Übersetzungen leer."
+
+#: resources/react/src/pages/settings-page.tsx:137
+msgid "Keep identical in all translations"
+msgstr "In allen Übersetzungen gleich halten"
+
+#: resources/react/src/pages/settings-page.tsx:138
+msgid "A change in one language appears in the others at once."
+msgstr "Eine Änderung in einer Sprache erscheint sofort in den anderen."
+
+#: resources/react/src/pages/setup-page.tsx:38
+msgid "Welcome to Versolect"
+msgstr "Willkommen bei Versolect"
+
+#: resources/react/src/pages/setup-page.tsx:39
+msgid "Choose the languages of this site. You can change everything later."
+msgstr "Wähle die Sprachen dieser Website. Du kannst später alles ändern."
+
+#: resources/react/src/pages/setup-page.tsx:59
+msgid "Creating languages…"
+msgstr "Sprachen werden angelegt …"
+
+#: resources/react/src/pages/setup-page.tsx:66
+msgid "Installing WordPress in %s…"
+msgstr "WordPress wird installiert: %s …"
+
+#: resources/react/src/pages/setup-page.tsx:75
+msgid "Language packs could not be installed: %s"
+msgstr "Sprachpakete konnten nicht installiert werden: %s"
+
+#: resources/react/src/pages/setup-page.tsx:77
+msgid "Your site is ready to be translated."
+msgstr "Deine Website kann jetzt übersetzt werden."
+
+#: resources/react/src/pages/setup-page.tsx:89
+msgid "The first one is the default language. Existing content belongs to it."
+msgstr "Die erste ist die Standardsprache. Vorhandene Inhalte gehören zu ihr."
+
+#: resources/react/src/features/glossary.tsx:98
+#: resources/react/src/pages/setup-page.tsx:105
+msgid "Remove %s"
+msgstr "%s entfernen"
+
+#: resources/react/src/pages/setup-page.tsx:164
+msgid "What can be translated"
+msgstr "Was übersetzt werden kann"
+
+#: resources/react/src/pages/setup-page.tsx:177
+msgid "Finish"
+msgstr "Fertigstellen"
+
+#: resources/react/src/pages/strings-page.tsx:22
+#: resources/react/src/pages/translate-page.tsx:530
+msgid "Not translated"
+msgstr "Nicht übersetzt"
+
+#: resources/react/src/pages/strings-page.tsx:23
+#: resources/react/src/pages/strings-page.tsx:155
+#: resources/react/src/pages/translate-page.tsx:519
+msgid "Original changed"
+msgstr "Original geändert"
+
+#: resources/react/src/pages/strings-page.tsx:24
+#: resources/react/src/pages/translate-page.tsx:526
+msgid "Translated"
+msgstr "Übersetzt"
+
+#: resources/react/src/pages/strings-page.tsx:116
+#: resources/react/src/pages/translate-page.tsx:109
+msgid "Translation saved."
+msgstr "Übersetzung gespeichert."
+
+#: resources/react/src/pages/translate-page.tsx:62
+msgid "Excerpt"
+msgstr "Textauszug"
+
+#: resources/react/src/pages/translate-page.tsx:62
+#: app/Content/MediaFields.php:97
+msgid "Description"
+msgstr "Beschreibung"
+
+#: resources/react/src/pages/translate-page.tsx:109
+msgid "Saved and published."
+msgstr "Gespeichert und veröffentlicht."
+
+#: resources/react/src/pages/translate-page.tsx:216
+msgid "Discard the changes that are not saved?"
+msgstr "Nicht gespeicherte Änderungen verwerfen?"
+
+#: resources/react/src/pages/translate-page.tsx:235
+msgid "Back to the content"
+msgstr "Zurück zu den Inhalten"
+
+#: resources/react/src/pages/translate-page.tsx:243
+msgid "Progress"
+msgstr "Fortschritt"
+
+#: resources/react/src/pages/translate-page.tsx:244
+msgid "%1$s of %2$s"
+msgstr "%1$s von %2$s"
+
+#: resources/react/src/pages/translate-page.tsx:245
+msgid "Published"
+msgstr "Veröffentlicht"
+
+#: resources/react/src/pages/translate-page.tsx:252
+#: app/Content/BulkTranslate.php:80
+msgid "Translate into"
+msgstr "Übersetzen in"
+
+#: resources/react/src/pages/translate-page.tsx:264
+msgid "More ways to save"
+msgstr "Weitere Möglichkeiten zum Speichern"
+
+#: resources/react/src/pages/translate-page.tsx:270
+msgid "Save and publish"
+msgstr "Speichern und veröffentlichen"
+
+#: resources/react/src/pages/translate-page.tsx:272
+msgid "Save and submit for review"
+msgstr "Speichern und zur Überprüfung einreichen"
+
+#: resources/react/src/pages/translate-page.tsx:273
+msgid "Save as draft"
+msgstr "Als Entwurf speichern"
+
+#: resources/react/src/pages/translate-page.tsx:280
+msgid "More"
+msgstr "Mehr"
+
+#: resources/react/src/pages/translate-page.tsx:288
+msgid "View translation"
+msgstr "Übersetzung ansehen"
+
+#: resources/react/src/pages/translate-page.tsx:295
+msgid "Edit translation in WordPress"
+msgstr "Übersetzung in WordPress bearbeiten"
+
+#: resources/react/src/pages/translate-page.tsx:301
+msgid "Edit original in WordPress"
+msgstr "Original in WordPress bearbeiten"
+
+#: resources/react/src/pages/translate-page.tsx:313
+msgid "This translation is a copy of its original"
+msgstr "Diese Übersetzung ist eine Kopie ihres Originals"
+
+#: resources/react/src/pages/translate-page.tsx:315
+msgid "To translate it, open it in WordPress and turn off \"Same content as the original\"."
+msgstr "Um sie zu übersetzen, öffne sie in WordPress und schalte „Gleicher Inhalt wie das Original“ aus."
+
+#: resources/react/src/pages/translate-page.tsx:319
+msgid "There is no text to translate"
+msgstr "Es gibt keinen Text zu übersetzen"
+
+#: resources/react/src/pages/translate-page.tsx:325
+msgid "next text"
+msgstr "nächster Text"
+
+#: resources/react/src/pages/translate-page.tsx:327
+msgid "save"
+msgstr "speichern"
+
+#: resources/react/src/pages/translate-page.tsx:343
+msgid "Only what is not translated"
+msgstr "Nur was nicht übersetzt ist"
+
+#: resources/react/src/pages/translate-page.tsx:376
+msgid "%s text not saved"
+msgid_plural "%s texts not saved"
+msgstr[0] "%s Text nicht gespeichert"
+msgstr[1] "%s Texte nicht gespeichert"
+
+#: resources/react/src/pages/translate-page.tsx:461
+msgid "A tag is not closed or used twice."
+msgstr "Ein Tag ist nicht geschlossen oder doppelt verwendet."
+
+#: resources/react/src/pages/translate-page.tsx:475
+msgid "Insert this tag of the original"
+msgstr "Dieses Tag des Originals einfügen"
+
+#: resources/react/src/pages/translate-page.tsx:486
+msgid "Copy original"
+msgstr "Original kopieren"
+
+#: resources/react/src/pages/translate-page.tsx:513
+msgid "Not saved"
+msgstr "Nicht gespeichert"
+
+#. Plugin Name of the plugin
+#: plugin.php
+msgid "Versolect"
+msgstr "Versolect"
+
+#. Plugin URI of the plugin
+#: plugin.php
+msgid "https://versolect.nasty.codes"
+msgstr "https://versolect.nasty.codes"
+
+#. Description of the plugin
+#: plugin.php
+msgid "Next generation multilingual platform for WordPress."
+msgstr "Mehrsprachige Websites mit WordPress."
+
+#. Author of the plugin
+#: plugin.php
+msgid "nasty.codes Software"
+msgstr "nasty.codes Software"
+
+#. Author URI of the plugin
+#: plugin.php
+msgid "https://nasty.codes"
+msgstr "https://nasty.codes"
+
+#: app/Content/BulkTranslate.php:74
+msgid "All missing languages"
+msgstr "Alle fehlenden Sprachen"
+
+#: app/Content/BulkTranslate.php:95
+msgid "Export for translators"
+msgstr "Für Übersetzer exportieren"
+
+#. translators: %d: number of translations
+#: app/Content/BulkTranslate.php:161
+#, php-format
+msgid "%d translation created as a draft."
+msgid_plural "%d translations created as drafts."
+msgstr[0] "%d Übersetzung als Entwurf angelegt."
+msgstr[1] "%d Übersetzungen als Entwürfe angelegt."
+
+#. translators: %d: number of posts or terms
+#: app/Content/BulkTranslate.php:166
+#, php-format
+msgid "The translations of %d item are being created in the background."
+msgid_plural "The translations of %d items are being created in the background."
+msgstr[0] "Die Übersetzungen von %d Inhalt werden im Hintergrund angelegt."
+msgstr[1] "Die Übersetzungen von %d Inhalten werden im Hintergrund angelegt."
+
+#: app/Content/MediaFields.php:94
+msgid "Alternative Text"
+msgstr "Alternativtext"
+
+#: app/Content/MediaFields.php:96
+msgid "Caption"
+msgstr "Beschriftung"
+
+#: app/Content/RestFields.php:73
+msgid "Language of the content."
+msgstr "Sprache des Inhalts."
+
+#: app/Content/RestFields.php:85
+msgid "IDs of all translations by language. Languages that are left out stay as they are; 0 removes a link."
+msgstr "IDs aller Übersetzungen nach Sprache. Ausgelassene Sprachen bleiben, wie sie sind; 0 entfernt eine Verknüpfung."
+
+#: app/Frontend/RestLanguage.php:39
+msgid "Limit the result to one language."
+msgstr "Das Ergebnis auf eine Sprache begrenzen."
+
+#: app/Frontend/Switcher.php:60
+#: app/Frontend/SwitcherMenuItem.php:66
+#: app/Frontend/SwitcherMenuItem.php:82
+#: app/Frontend/SwitcherMenuItem.php:86
+msgid "Language switcher"
+msgstr "Sprachumschalter"
+
+#: app/Frontend/Switcher.php:61
+msgid "Links to the current page in other languages."
+msgstr "Links zur aktuellen Seite in anderen Sprachen."
+
+#: app/Frontend/SwitcherMenuItem.php:94
+msgid "Add to Menu"
+msgstr "Zum Menü hinzufügen"
+
+#: app/Providers/AdminBarServiceProvider.php:71
+msgid "All"
+msgstr "Alle"
+
+#: app/Providers/AdminUiServiceProvider.php:97
+msgid "The interface of Versolect has not been built. Run \"npm run build\" in resources/react."
+msgstr "Die Oberfläche von Versolect wurde nicht gebaut. Führe „npm run build“ in resources/react aus."
+
+#: app/REST/Controller.php:62
+msgid "You are not allowed to perform this action."
+msgstr "Du darfst diese Aktion nicht ausführen."
+
+#: app/compat.php:204
+#: app/Integrations/Compatibility/PolylangApi.php:356
+#: app/REST/Controller.php:120
+msgid "Not found."
+msgstr "Nicht gefunden."
+
+#: resources/react/src/editor/template-panel.tsx:152
+msgid "Create version"
+msgstr "Fassung anlegen"
+
+#: resources/react/src/editor/template-panel.tsx:159
+msgid "Versions for languages"
+msgstr "Fassungen für Sprachen"
+
+#: resources/react/src/editor/template-panel.tsx:163
+msgid "Languages without a version of their own use the original."
+msgstr "Sprachen ohne eigene Fassung verwenden das Original."
+
+#: resources/react/src/features/content-types.tsx:83
+msgid "Set by a plugin or theme."
+msgstr "Von einem Plugin oder Theme vorgegeben."
+
+#: resources/react/src/features/integrations.tsx:28
+msgid "Version %s"
+msgstr "Version %s"
+
+#: resources/react/src/features/integrations.tsx:29
+msgid "From version %s"
+msgstr "Ab Version %s"
+
+#: resources/react/src/features/integrations.tsx:43
+msgid "Connected"
+msgstr "Verbunden"
+
+#: resources/react/src/features/integrations.tsx:47
+msgid "Needs version %s"
+msgstr "Benötigt Version %s"
+
+#: resources/react/src/features/integrations.tsx:49
+msgid "Not active"
+msgstr "Nicht aktiv"
+
+#: resources/react/src/pages/settings-page.tsx:54
+#: resources/react/src/pages/settings-page.tsx:72
+msgid "Integrations"
+msgstr "Integrationen"
+
+#: resources/react/src/pages/settings-page.tsx:73
+msgid "Versolect works together with these plugins as soon as they are active. There is nothing to set up."
+msgstr "Versolect arbeitet mit diesen Plugins zusammen, sobald sie aktiv sind. Du musst nichts einrichten."
+
+#: app/Integrations/AdvancedCustomFields.php:231
+msgid "Translation"
+msgstr "Übersetzung"
+
+#: app/Integrations/AdvancedCustomFields.php:232
+msgid "What happens to this field in other languages."
+msgstr "Was mit diesem Feld in anderen Sprachen geschieht."
+
+#: app/Integrations/AdvancedCustomFields.php:236
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: app/Integrations/AdvancedCustomFields.php:238
+msgid "Keep identical"
+msgstr "Identisch halten"
+
+#: app/Integrations/AdvancedCustomFields.php:239
+msgid "Copy once"
+msgstr "Einmal kopieren"
+
+#: app/Integrations/AdvancedCustomFields.php:240
+msgid "Do not copy"
+msgstr "Nicht kopieren"
+
+#: app/Integrations/WooCommerce/Orders.php:123
+msgid "Language of the customer:"
+msgstr "Sprache des Kunden:"
+
+#: resources/react/src/features/ai-settings.tsx:33
+msgid "Translate with AI"
+msgstr "Mit KI übersetzen"
+
+#: resources/react/src/features/ai-settings.tsx:34
+msgid "Suggests texts while you translate, and writes drafts. Nothing is published before a person has seen it."
+msgstr "Schlägt beim Übersetzen Texte vor und schreibt Entwürfe. Nichts wird veröffentlicht, bevor ein Mensch es gesehen hat."
+
+#: resources/react/src/features/ai-settings.tsx:44
+msgid "Allow translation with AI"
+msgstr "Übersetzen mit KI erlauben"
+
+#: resources/react/src/features/ai-settings.tsx:45
+msgid "Texts that are translated this way are sent to the connected provider. It may charge for them."
+msgstr "Texte, die so übersetzt werden, gehen an den verbundenen Anbieter. Dabei können Kosten entstehen."
+
+#: resources/react/src/features/ai-settings.tsx:53
+msgid "Provider"
+msgstr "Anbieter"
+
+#: resources/react/src/features/ai-settings.tsx:63
+msgid "WordPress decides"
+msgstr "WordPress entscheidet"
+
+#: resources/react/src/features/ai-settings.tsx:92
+msgid "Connected through WordPress"
+msgstr "Über WordPress verbunden"
+
+#: resources/react/src/features/ai-settings.tsx:95
+msgid "Connectors"
+msgstr "Konnektoren"
+
+#: resources/react/src/features/ai-settings.tsx:104
+msgid "This needs WordPress 7.0 or later"
+msgstr "Dafür ist WordPress 7.0 oder neuer nötig"
+
+#: resources/react/src/features/ai-settings.tsx:105
+msgid "Since then WordPress itself connects to providers of AI. Everything else in Versolect works without it."
+msgstr "Seitdem verbindet sich WordPress selbst mit KI-Anbietern. Alles andere in Versolect funktioniert auch ohne."
+
+#: resources/react/src/features/ai-settings.tsx:107
+msgid "AI is turned off on this site"
+msgstr "KI ist auf dieser Website ausgeschaltet"
+
+#: resources/react/src/features/ai-settings.tsx:107
+msgid "The configuration of the site or its host does not allow it."
+msgstr "Die Konfiguration der Website oder ihr Hoster lässt sie nicht zu."
+
+#: resources/react/src/features/ai-settings.tsx:109
+msgid "No AI is connected yet"
+msgstr "Noch keine KI verbunden"
+
+#: resources/react/src/features/ai-settings.tsx:110
+msgid "Connect a provider in WordPress under Settings > Connectors. Versolect uses this connection and stores no keys."
+msgstr "Verbinde in WordPress unter Einstellungen > Konnektoren einen Anbieter. Versolect nutzt diese Verbindung und speichert keine Schlüssel."
+
+#: resources/react/src/features/ai-settings.tsx:122
+msgid "Connect"
+msgstr "Verbinden"
+
+#: resources/react/src/features/ai-settings.tsx:145
+msgid "Glossary"
+msgstr "Glossar"
+
+#: resources/react/src/features/ai-settings.tsx:145
+msgid "Terms that are always translated the same way, or never."
+msgstr "Begriffe, die immer gleich oder nie übersetzt werden."
+
+#: resources/react/src/features/ai-settings.tsx:156
+msgid "Tone of voice"
+msgstr "Tonalität"
+
+#: resources/react/src/features/ai-settings.tsx:156
+msgid "Describe in your own words how the translations should sound."
+msgstr "Beschreibe in eigenen Worten, wie die Übersetzungen klingen sollen."
+
+#: resources/react/src/features/ai-settings.tsx:160
+msgid "For all languages"
+msgstr "Für alle Sprachen"
+
+#: resources/react/src/features/ai-settings.tsx:161
+msgid "For example: Friendly and clear, short sentences. Our readers are craftspeople."
+msgstr "Zum Beispiel: Freundlich und klar, kurze Sätze. Wir schreiben für Handwerksbetriebe."
+
+#: resources/react/src/features/ai-settings.tsx:170
+msgid "For example: informal address, no foreign words"
+msgstr "Zum Beispiel: Du-Form, keine Fremdwörter"
+
+#: resources/react/src/features/ai-settings.tsx:203
+msgid "%1$s of %2$s characters"
+msgstr "%1$s von %2$s Zeichen"
+
+#: resources/react/src/features/glossary.tsx:44
+#: resources/react/src/features/glossary.tsx:158
+msgid "Add term"
+msgstr "Begriff hinzufügen"
+
+#: resources/react/src/features/glossary.tsx:51
+msgid "No terms yet"
+msgstr "Noch keine Begriffe"
+
+#: resources/react/src/features/glossary.tsx:51
+msgid "For example names of products, or words of your trade."
+msgstr "Zum Beispiel Produktnamen oder Fachbegriffe."
+
+#: resources/react/src/features/glossary.tsx:57
+msgid "Search terms"
+msgstr "Begriffe durchsuchen"
+
+#: resources/react/src/features/glossary.tsx:64
+#: resources/react/src/features/glossary.tsx:164
+msgid "Term"
+msgstr "Begriff"
+
+#: resources/react/src/features/glossary.tsx:82
+msgid "Is never translated"
+msgstr "Wird nie übersetzt"
+
+#: resources/react/src/features/glossary.tsx:92
+msgid "Edit %s"
+msgstr "%s bearbeiten"
+
+#: resources/react/src/features/glossary.tsx:158
+msgid "Edit term"
+msgstr "Begriff bearbeiten"
+
+#: resources/react/src/features/glossary.tsx:159
+msgid "Languages that you leave empty have no rule."
+msgstr "Für Sprachen, die du leer lässt, gilt keine Vorgabe."
+
+#: resources/react/src/features/glossary.tsx:167
+msgid "This term is already in the glossary."
+msgstr "Dieser Begriff steht schon im Glossar."
+
+#: resources/react/src/features/glossary.tsx:170
+msgid "Never translate"
+msgstr "Nie übersetzen"
+
+#: resources/react/src/features/glossary.tsx:171
+msgid "For names of products and brands."
+msgstr "Für Produkt- und Markennamen."
+
+#: resources/react/src/features/glossary.tsx:194
+msgid "Note"
+msgstr "Hinweis"
+
+#: resources/react/src/features/glossary.tsx:199
+msgid "For example: the shopping cart in the shop"
+msgstr "Zum Beispiel: der Warenkorb im Shop"
+
+#: resources/react/src/features/job-status.tsx:17
+#: resources/react/src/pages/content-page.tsx:376
+#: app/Content/BulkTranslate.php:84
+msgid "Draft with AI"
+msgstr "Mit KI entwerfen"
+
+#: resources/react/src/features/navigation.ts:31
+#: resources/react/src/pages/health-page.tsx:71
+msgid "Health"
+msgstr "Zustand"
+
+#: resources/react/src/hooks/queries.ts:115
+msgid "%s problem solved."
+msgid_plural "%s problems solved."
+msgstr[0] "%s Problem behoben."
+msgstr[1] "%s Probleme behoben."
+
+#: resources/react/src/pages/content-page.tsx:330
+msgid "%s translation is being drafted in the background."
+msgid_plural "%s translations are being drafted in the background."
+msgstr[0] "%s Übersetzung wird im Hintergrund entworfen."
+msgstr[1] "%s Übersetzungen werden im Hintergrund entworfen."
+
+#: resources/react/src/pages/content-page.tsx:331
+msgid "Everything is already published."
+msgstr "Alles ist bereits veröffentlicht."
+
+#: resources/react/src/pages/content-page.tsx:380
+msgid "Missing texts are translated and saved as a draft"
+msgstr "Fehlende Texte werden übersetzt und als Entwurf gespeichert"
+
+#: resources/react/src/pages/health-page.tsx:24
+msgid "Two contents have the same address"
+msgstr "Zwei Inhalte haben dieselbe Adresse"
+
+#: resources/react/src/pages/health-page.tsx:25
+msgid "Only one of them opens. This can happen after an import."
+msgstr "Nur einer davon lässt sich öffnen. Das kann nach einem Import vorkommen."
+
+#: resources/react/src/pages/health-page.tsx:26
+msgid "The newer ones get a number at the end of their address. Links to them that somebody has saved can change."
+msgstr "Die neueren bekommen eine Zahl ans Ende ihrer Adresse. Gespeicherte Links dorthin können sich ändern."
+
+#: resources/react/src/pages/health-page.tsx:29
+msgid "A page has the address of a language"
+msgstr "Eine Seite hat die Adresse einer Sprache"
+
+#: resources/react/src/pages/health-page.tsx:30
+msgid "Visitors see the home page of the language instead. Give the page another permalink."
+msgstr "Besucher sehen stattdessen die Startseite der Sprache. Gib der Seite einen anderen Permalink."
+
+#: resources/react/src/pages/health-page.tsx:33
+msgid "A language has no domain of its own"
+msgstr "Eine Sprache hat keine eigene Domain"
+
+#: resources/react/src/pages/health-page.tsx:34
+msgid "Enter a different domain for every language under Settings > Addresses."
+msgstr "Trage unter Einstellungen > Adressen für jede Sprache eine andere Domain ein."
+
+#: resources/react/src/pages/health-page.tsx:37
+msgid "Content in a language that does not exist here"
+msgstr "Inhalte in einer Sprache, die es hier nicht gibt"
+
+#: resources/react/src/pages/health-page.tsx:38
+msgid "Nobody can find it. If you need the language, add it with the same code."
+msgstr "Niemand kann sie finden. Wenn du die Sprache brauchst, füge sie mit demselben Code hinzu."
+
+#: resources/react/src/pages/health-page.tsx:39
+msgid "This content will belong to the default language, and will no longer be linked to translations."
+msgstr "Diese Inhalte gehören danach zur Standardsprache und sind nicht mehr mit Übersetzungen verknüpft."
+
+#: resources/react/src/pages/health-page.tsx:42
+msgid "Two different languages are stored for the same content"
+msgstr "Für denselben Inhalt sind zwei verschiedene Sprachen gespeichert"
+
+#: resources/react/src/pages/health-page.tsx:43
+msgid "This can happen after an import or a change in the database."
+msgstr "Das kann nach einem Import oder einer Änderung in der Datenbank vorkommen."
+
+#: resources/react/src/pages/health-page.tsx:44
+msgid "The language that visitors see now is kept. Imported content gets the language it had before."
+msgstr "Die Sprache, die Besucher jetzt sehen, bleibt. Importierte Inhalte bekommen die Sprache, die sie vorher hatten."
+
+#: resources/react/src/pages/health-page.tsx:47
+msgid "The home page is not translated"
+msgstr "Die Startseite ist nicht übersetzt"
+
+#: resources/react/src/pages/health-page.tsx:48
+msgid "Visitors see the original there. Translate the page and publish it."
+msgstr "Besucher sehen dort das Original. Übersetze die Seite und veröffentliche sie."
+
+#: resources/react/src/pages/health-page.tsx:51
+msgid "Search engines do not know the code of a language"
+msgstr "Suchmaschinen kennen den Code einer Sprache nicht"
+
+#: resources/react/src/pages/health-page.tsx:52
+msgid "They ignore its links. They expect codes such as \"de\", \"pt-br\" or \"zh-hans\". A code cannot be changed, so add the language again if search engines matter to you."
+msgstr "Sie übergehen ihre Links. Erwartet werden Codes wie „de“, „pt-br“ oder „zh-hans“. Ein Code lässt sich nicht ändern. Lege die Sprache neu an, wenn dir Suchmaschinen wichtig sind."
+
+#: resources/react/src/pages/health-page.tsx:55
+msgid "It is not clear which content is the original"
+msgstr "Es ist unklar, welcher Inhalt das Original ist"
+
+#: resources/react/src/pages/health-page.tsx:56
+msgid "Changes then do not reach the translations."
+msgstr "Änderungen kommen dann nicht bei den Übersetzungen an."
+
+#: resources/react/src/pages/health-page.tsx:57
+msgid "The oldest one becomes the original."
+msgstr "Der älteste wird zum Original."
+
+#: resources/react/src/pages/health-page.tsx:60
+msgid "Translations of content that no longer exists"
+msgstr "Übersetzungen von Inhalten, die es nicht mehr gibt"
+
+#: resources/react/src/pages/health-page.tsx:61
+msgid "Something has deleted content without telling WordPress. Visitors do not notice it."
+msgstr "Inhalte wurden an WordPress vorbei gelöscht. Besucher merken davon nichts."
+
+#: resources/react/src/pages/health-page.tsx:62
+msgid "Only the leftover links are removed, no content."
+msgstr "Nur die übrig gebliebenen Verknüpfungen werden entfernt, keine Inhalte."
+
+#: resources/react/src/pages/health-page.tsx:72
+msgid "What keeps visitors or search engines from finding a translation."
+msgstr "Was Besucher oder Suchmaschinen daran hindert, eine Übersetzung zu finden."
+
+#: resources/react/src/pages/health-page.tsx:75
+msgid "Check again"
+msgstr "Erneut prüfen"
+
+#: resources/react/src/pages/health-page.tsx:86
+msgid "No problems found"
+msgstr "Keine Probleme gefunden"
+
+#: resources/react/src/pages/health-page.tsx:87
+msgid "Addresses, languages and links between translations fit together."
+msgstr "Adressen, Sprachen und Verknüpfungen zwischen Übersetzungen passen zusammen."
+
+#: resources/react/src/pages/health-page.tsx:111
+msgid "Important"
+msgstr "Wichtig"
+
+#: resources/react/src/pages/health-page.tsx:113
+msgid "Notice"
+msgstr "Hinweis"
+
+#: resources/react/src/pages/health-page.tsx:122
+#: resources/react/src/pages/health-page.tsx:129
+msgid "Repair"
+msgstr "Reparieren"
+
+#: resources/react/src/pages/health-page.tsx:144
+msgid "and %s more"
+msgid_plural "and %s more"
+msgstr[0] "und %s weiterer"
+msgstr[1] "und %s weitere"
+
+#: resources/react/src/pages/health-page.tsx:151
+msgid "Empty group"
+msgstr "Leere Gruppe"
+
+#: resources/react/src/pages/overview-page.tsx:146
+msgid "%s problem with translations"
+msgid_plural "%s problems with translations"
+msgstr[0] "%s Problem mit Übersetzungen"
+msgstr[1] "%s Probleme mit Übersetzungen"
+
+#: resources/react/src/pages/overview-page.tsx:147
+msgid "Visitors or search engines may not find everything."
+msgstr "Besucher oder Suchmaschinen finden vielleicht nicht alles."
+
+#: resources/react/src/pages/overview-page.tsx:151
+msgid "Show"
+msgstr "Anzeigen"
+
+#: resources/react/src/pages/settings-page.tsx:53
+msgid "AI"
+msgstr "KI"
+
+#: resources/react/src/pages/strings-page.tsx:177
+msgid "Suggested by AI. It is saved when you leave the field."
+msgstr "Von KI vorgeschlagen. Wird gespeichert, wenn du das Feld verlässt."
+
+#: resources/react/src/pages/strings-page.tsx:181
+#: resources/react/src/pages/translate-page.tsx:481
+msgid "Suggest"
+msgstr "Vorschlagen"
+
+#: resources/react/src/pages/translate-page.tsx:156
+msgid "%s text has no usable suggestion."
+msgid_plural "%s texts have no usable suggestion."
+msgstr[0] "Für %s Text gibt es keinen brauchbaren Vorschlag."
+msgstr[1] "Für %s Texte gibt es keinen brauchbaren Vorschlag."
+
+#: resources/react/src/pages/translate-page.tsx:333
+msgid "Stop"
+msgstr "Anhalten"
+
+#: resources/react/src/pages/translate-page.tsx:338
+msgid "Suggest %s missing text"
+msgid_plural "Suggest %s missing texts"
+msgstr[0] "%s fehlenden Text vorschlagen"
+msgstr[1] "%s fehlende Texte vorschlagen"
+
+#: resources/react/src/pages/translate-page.tsx:454
+msgid "Waiting for a suggestion"
+msgstr "Warte auf einen Vorschlag"
+
+#: app/Providers/HealthServiceProvider.php:49
+msgid "Translations can be reached"
+msgstr "Übersetzungen sind erreichbar"
+
+#. translators: %d: number of problems
+#: app/Providers/HealthServiceProvider.php:52
+#, php-format
+msgid "%d problem with translations"
+msgid_plural "%d problems with translations"
+msgstr[0] "%d Problem mit Übersetzungen"
+msgstr[1] "%d Probleme mit Übersetzungen"
+
+#: app/Providers/HealthServiceProvider.php:57
+msgid "Versolect looks for addresses that are used twice, translations without an original, and languages that search engines do not understand."
+msgstr "Versolect sucht nach doppelt vergebenen Adressen, Übersetzungen ohne Original und Sprachen, die Suchmaschinen nicht verstehen."
+
+#: app/Providers/HealthServiceProvider.php:65
+msgid "Show the problems"
+msgstr "Probleme anzeigen"
+
+#: app/REST/Controllers/V1/AiController.php:146
+msgid "The language model did not answer. Try again later, or ask an administrator."
+msgstr "Das Sprachmodell hat nicht geantwortet. Versuche es später erneut oder wende dich an die Administration."
+
+#: resources/react/src/pages/translate-page.tsx:507
+msgid "AI suggestion, please check"
+msgstr "KI-Vorschlag, bitte prüfen"
+
+#: resources/react/src/pages/translate-page.tsx:102
+msgid "%s text was not saved. The original has changed, or the translation is built differently."
+msgid_plural "%s texts were not saved. The original has changed, or the translation is built differently."
+msgstr[0] "%s Text wurde nicht gespeichert. Das Original wurde geändert, oder die Übersetzung ist anders aufgebaut."
+msgstr[1] "%s Texte wurden nicht gespeichert. Das Original wurde geändert, oder die Übersetzung ist anders aufgebaut."
+
+#: resources/react/src/pages/translate-page.tsx:160
+msgid "%s suggestion lacks a link or formatting. Select the words and insert it with the button below the text."
+msgid_plural "%s suggestions lack a link or formatting. Select the words and insert it with the button below the text."
+msgstr[0] "Bei %s Vorschlag fehlt ein Link oder eine Formatierung. Markiere die Wörter und füge sie mit dem Knopf unter dem Text ein."
+msgstr[1] "Bei %s Vorschlägen fehlt ein Link oder eine Formatierung. Markiere die Wörter und füge sie mit dem Knopf unter dem Text ein."
+
+#: resources/react/src/features/format-field.tsx:48
+#: resources/react/src/features/format-field.tsx:54
+msgid "Other format"
+msgstr "Anderes Format"
+
+#: resources/react/src/features/language-dialog.tsx:189
+msgid "Time"
+msgstr "Uhrzeit"
+
+#: resources/react/src/features/navigation.ts:23
+#: resources/react/src/features/xliff-export.tsx:48
+#: resources/react/src/pages/strings-page.tsx:55
+msgid "Site texts"
+msgstr "Website-Texte"
+
+#: resources/react/src/pages/strings-page.tsx:21
+msgid "All texts"
+msgstr "Alle Texte"
+
+#: resources/react/src/pages/strings-page.tsx:56
+msgid "What visitors see but is not in any page: the site title, widgets, and texts from the settings of themes and plugins."
+msgstr "Was Besucher sehen, aber auf keiner Seite steht: der Titel der Website, Widgets und Texte aus den Einstellungen von Themes und Plugins."
+
+#: resources/react/src/pages/strings-page.tsx:59
+msgid "Search texts"
+msgstr "Texte suchen"
+
+#: resources/react/src/pages/strings-page.tsx:84
+msgid "No text matches."
+msgstr "Kein Text entspricht der Suche."
+
+#: resources/react/src/pages/strings-page.tsx:84
+msgid "This site has no such texts."
+msgstr "Diese Website hat keine solchen Texte."
+
+#: resources/react/src/pages/strings-page.tsx:101
+msgid "Site title"
+msgstr "Titel der Website"
+
+#: resources/react/src/pages/strings-page.tsx:101
+msgid "Tagline"
+msgstr "Untertitel"
+
+#: resources/react/src/pages/strings-page.tsx:104
+msgid "Widget"
+msgstr "Widget"
+
+#: resources/react/src/features/format-field.tsx:45
+msgid "%s (like the site)"
+msgstr "%s (wie die Website)"
+
+#. translators: %s: post type or taxonomy
+#: app/Content/ContentList.php:68
+#: app/Content/Exchange/Selection.php:35
+#, php-format
+msgid "\"%s\" is not translatable."
+msgstr "„%s“ ist nicht übersetzbar."
+
+#: app/Content/Exchange/MediaSource.php:38
+msgid "This file no longer exists."
+msgstr "Diese Datei gibt es nicht mehr."
+
+#: app/Content/Exchange/MediaSource.php:42
+#: app/Content/Exchange/ObjectSource.php:53
+#: app/Content/Exchange/StringSource.php:33
+msgid "The original is already in this language."
+msgstr "Das Original ist bereits in dieser Sprache."
+
+#: app/Content/Exchange/ObjectSource.php:130
+msgid "WordPress could not save the translation."
+msgstr "WordPress konnte die Übersetzung nicht speichern."
+
+#: app/Content/Exchange/ObjectSource.php:146
+msgid "This no longer exists."
+msgstr "Das gibt es nicht mehr."
+
+#: app/Content/Exchange/ObjectSource.php:149
+msgid "This is in the trash or was never saved."
+msgstr "Das liegt im Papierkorb oder wurde nie gespeichert."
+
+#: app/Content/Health.php:101
+msgid "This has to be solved by hand."
+msgstr "Das muss von Hand gelöst werden."
+
+#. translators: %d: ID of a post or term
+#: app/Content/RestFields.php:176
+#, php-format
+msgid "You are not allowed to change #%d."
+msgstr "Dir fehlt die Berechtigung, #%d zu ändern."
+
+#: app/Content/RestFields.php:183
+msgid "This is the language of another translation."
+msgstr "Diese Sprache hat bereits eine andere Übersetzung."
+
+#. translators: %s: language code
+#: app/Domains/Exchange/Services/Importer.php:58
+#: app/Domains/Language/Services/LanguageManager.php:194
+#, php-format
+msgid "Language \"%s\" is not configured."
+msgstr "Die Sprache „%s“ ist nicht eingerichtet."
+
+#: app/Domains/Exchange/Services/Importer.php:70
+msgid "This was not exported by Versolect."
+msgstr "Das wurde nicht von Versolect exportiert."
+
+#: app/Domains/Exchange/Services/Importer.php:77
+msgid "This belongs to another site, or its original is another one now."
+msgstr "Das gehört zu einer anderen Website oder hat inzwischen ein anderes Original."
+
+#: app/Domains/Exchange/Services/Importer.php:108
+msgid "This translation is a copy of its original. Turn that off first."
+msgstr "Diese Übersetzung ist eine Kopie ihres Originals. Schalte das zuerst aus."
+
+#: app/Domains/Exchange/Services/Importer.php:112
+#: app/Domains/MachineTranslation/Services/Assistant.php:170
+msgid "You are not allowed to change this translation."
+msgstr "Dir fehlt die Berechtigung, diese Übersetzung zu ändern."
+
+#. translators: %s: type of content
+#: app/Domains/Exchange/Services/ItemSources.php:34
+#, php-format
+msgid "Unknown content type \"%s\"."
+msgstr "Unbekannte Inhaltsart „%s“."
+
+#: app/Domains/Exchange/Services/LanguageTag.php:18
+msgid "This language no longer exists."
+msgstr "Diese Sprache gibt es nicht mehr."
+
+#: app/Domains/Exchange/Services/Workbench.php:37
+msgid "You are not allowed to read this."
+msgstr "Dir fehlt die Berechtigung, das zu lesen."
+
+#: app/Domains/Exchange/Services/Workbench.php:44
+msgid "You are not allowed to read the original."
+msgstr "Dir fehlt die Berechtigung, das Original zu lesen."
+
+#: app/Domains/Exchange/Services/Workbench.php:69
+msgid "A text has a tag that is not closed or not in the original."
+msgstr "Ein Text enthält ein Tag, das nicht geschlossen ist oder im Original fehlt."
+
+#: app/Domains/Exchange/Xliff/XliffReader.php:23
+msgid "This is not an XLIFF file."
+msgstr "Das ist keine XLIFF-Datei."
+
+#. translators: %s: version number
+#: app/Domains/Exchange/Xliff/XliffReader.php:33
+#: app/Domains/Exchange/Xliff/XliffWriter.php:42
+#, php-format
+msgid "XLIFF %s is not supported."
+msgstr "XLIFF %s wird nicht unterstützt."
+
+#: app/Domains/Exchange/Xliff/XliffReader.php:42
+#: app/Domains/Exchange/Xliff/XliffWriter.php:46
+msgid "PHP needs the extension \"dom\" for XLIFF files."
+msgstr "Für XLIFF-Dateien braucht PHP die Erweiterung „dom“."
+
+#: app/Domains/Exchange/Xliff/XliffReader.php:66
+msgid "The file is empty."
+msgstr "Die Datei ist leer."
+
+#. translators: 1: message of the XML parser, 2: line number
+#: app/Domains/Exchange/Xliff/XliffReader.php:69
+#, php-format
+msgid "The file is damaged: %1$s (line %2$d)."
+msgstr "Die Datei ist beschädigt: %1$s (Zeile %2$d)."
+
+#: app/Domains/Exchange/Xliff/XliffReader.php:76
+msgid "Files with a document type declaration are not accepted."
+msgstr "Dateien mit einer Dokumenttyp-Deklaration werden nicht angenommen."
+
+#: app/Domains/Exchange/Xliff/XliffReader.php:113
+#: app/Domains/Exchange/Xliff/XliffReader.php:172
+msgid "The file contains no texts."
+msgstr "Die Datei enthält keine Texte."
+
+#: app/Domains/Exchange/Xliff/XliffReader.php:113
+msgid "The file mixes several languages."
+msgstr "Die Datei enthält mehrere Sprachen durcheinander."
+
+#: app/Domains/Jobs/Handlers/AiTranslateHandler.php:32
+#: app/Domains/Jobs/Handlers/TranslateHandler.php:33
+msgid "The user may not translate this."
+msgstr "Der Benutzer darf das nicht übersetzen."
+
+#. translators: %s: type of a job
+#: app/Domains/Jobs/Services/Worker.php:67
+#, php-format
+msgid "Unknown job type \"%s\"."
+msgstr "Unbekannte Art von Aufgabe: „%s“."
+
+#: app/Domains/Jobs/Services/Worker.php:71
+msgid "The user who ordered this no longer exists."
+msgstr "Den Benutzer, der das beauftragt hat, gibt es nicht mehr."
+
+#. translators: %s: language code
+#: app/Domains/Language/Entities/Language.php:52
+#, php-format
+msgid "\"%s\" is not a valid language code."
+msgstr "„%s“ ist kein gültiger Sprachcode."
+
+#. translators: %s: locale
+#: app/Domains/Language/Entities/Language.php:56
+#, php-format
+msgid "\"%s\" is not a valid locale."
+msgstr "„%s“ ist keine gültige Locale."
+
+#: app/Domains/Language/Entities/Language.php:60
+msgid "A language needs a name."
+msgstr "Eine Sprache braucht einen Namen."
+
+#: app/Domains/Language/Services/LanguageManager.php:39
+msgid "A language code is required."
+msgstr "Ein Sprachcode ist erforderlich."
+
+#. translators: %s: language code
+#: app/Domains/Language/Services/LanguageManager.php:43
+#, php-format
+msgid "Language \"%s\" already exists."
+msgstr "Die Sprache „%s“ gibt es bereits."
+
+#. translators: %d: ID of the language
+#: app/Domains/Language/Services/LanguageManager.php:76
+#, php-format
+msgid "Language #%d not found."
+msgstr "Die Sprache #%d wurde nicht gefunden."
+
+#: app/Domains/Language/Services/LanguageManager.php:81
+msgid "The code of a language cannot be changed."
+msgstr "Der Code einer Sprache lässt sich nicht ändern."
+
+#: app/Domains/Language/Services/LanguageManager.php:89
+msgid "A default language must always exist."
+msgstr "Es muss immer eine Standardsprache geben."
+
+#: app/Domains/Language/Services/LanguageManager.php:93
+msgid "The default language cannot be disabled."
+msgstr "Die Standardsprache lässt sich nicht abschalten."
+
+#: app/Domains/Language/Services/LanguageManager.php:121
+msgid "The default language cannot be deleted."
+msgstr "Die Standardsprache lässt sich nicht löschen."
+
+#. translators: %s: language code
+#: app/Domains/Language/Services/LanguageManager.php:221
+#, php-format
+msgid "\"%s\" cannot be used as fallback language."
+msgstr "„%s“ kann nicht als Ersatzsprache verwendet werden."
+
+#: app/Domains/MachineTranslation/Services/Assistant.php:80
+#: app/Domains/Strings/Services/StringManager.php:147
+msgid "This string does not exist."
+msgstr "Diesen Text gibt es nicht."
+
+#: app/Domains/MachineTranslation/Services/Assistant.php:96
+#: app/Domains/MachineTranslation/Services/Assistant.php:150
+msgid "The language model gave no usable translation."
+msgstr "Das Sprachmodell hat keine brauchbare Übersetzung geliefert."
+
+#: app/Domains/MachineTranslation/Services/Assistant.php:164
+msgid "This translation is no draft. Translate it in the editor, where you see every text before it is saved."
+msgstr "Diese Übersetzung ist kein Entwurf. Übersetze sie im Editor, dort siehst du jeden Text, bevor er gespeichert wird."
+
+#: app/Domains/MachineTranslation/Services/Assistant.php:202
+msgid "Translation with AI is turned off in the settings."
+msgstr "Die Übersetzung mit KI ist in den Einstellungen ausgeschaltet."
+
+#: app/Domains/Settings/Services/SettingsManager.php:60
+msgid "Unknown URL mode."
+msgstr "Unbekannte Art von Adressen."
+
+#: app/Domains/Translation/Repositories/WpTranslationRepository.php:39
+msgid "The translation group could not be saved."
+msgstr "Die Übersetzungsgruppe konnte nicht gespeichert werden."
+
+#: app/Domains/Translation/Repositories/WpTranslationRepository.php:85
+msgid "The translation could not be linked."
+msgstr "Die Übersetzung konnte nicht verknüpft werden."
+
+#: app/Domains/Translation/Services/ContentTranslationService.php:89
+msgid "No language is configured."
+msgstr "Es ist keine Sprache eingerichtet."
+
+#: app/Domains/Translation/Services/ContentTranslationService.php:133
+msgid "Source object could not be read."
+msgstr "Das Original konnte nicht gelesen werden."
+
+#: app/Domains/Translation/Services/ContentTranslationService.php:136
+msgid "Save the content before you translate it."
+msgstr "Speichere den Inhalt, bevor du ihn übersetzt."
+
+#: app/Domains/Translation/Services/ContentTranslationService.php:177
+msgid "Failed to create the translation draft."
+msgstr "Der Entwurf der Übersetzung konnte nicht angelegt werden."
+
+#: app/Domains/Translation/Services/ContentTranslationService.php:226
+msgid "The objects are not translations of each other."
+msgstr "Diese Inhalte sind keine Übersetzungen voneinander."
+
+#: app/Domains/Translation/Services/ContentTranslationService.php:270
+msgid "Only a translation can mirror its original."
+msgstr "Nur eine Übersetzung kann eine Kopie ihres Originals sein."
+
+#. translators: %s: language code
+#: app/Domains/Translation/Services/ContentTranslationService.php:301
+#: app/Domains/Translation/Services/ContentTranslationService.php:339
+#, php-format
+msgid "A translation in \"%s\" already exists."
+msgstr "Eine Übersetzung in „%s“ gibt es bereits."
+
+#: app/Domains/Translation/Services/ContentTranslationService.php:329
+msgid "Only two different objects of the same type can be linked."
+msgstr "Nur zwei verschiedene Inhalte derselben Art lassen sich verknüpfen."
+
+#: app/Domains/Translation/Services/ContentTranslationService.php:351
+msgid "The target already has other translations. Unlink it first."
+msgstr "Das Ziel hat bereits andere Übersetzungen. Löse zuerst die Verknüpfung."
+
+#. translators: %d: ID of the group
+#: app/Domains/Translation/Services/ContentTranslationService.php:417
+#, php-format
+msgid "Translation group #%d has no original object."
+msgstr "Die Übersetzungsgruppe #%d hat kein Original."
+
+#. translators: %s: "post" or "term"
+#: app/Domains/Translation/Services/ContentTranslationService.php:517
+#, php-format
+msgid "Object type \"%s\" is not translatable."
+msgstr "Die Objektart „%s“ ist nicht übersetzbar."
+
+#. translators: 1: "post" or "term", 2: ID
+#: app/Domains/Translation/Services/ContentTranslationService.php:525
+#, php-format
+msgid "The %1$s #%2$d is not translatable."
+msgstr "%1$s #%2$d ist nicht übersetzbar."
+
+#: app/Infrastructure/WordPress/LanguagePacks.php:52
+msgid "WordPress may not write files here. Install the language with \"wp language core install\"."
+msgstr "WordPress darf hier keine Dateien schreiben. Installiere die Sprache mit „wp language core install“."
+
+#. translators: %s: locale
+#: app/Infrastructure/WordPress/LanguagePacks.php:57
+#, php-format
+msgid "WordPress has no translation for \"%s\"."
+msgstr "WordPress hat keine Übersetzung für „%s“."
+
+#: app/Infrastructure/WordPress/LanguagePacks.php:61
+msgid "The language pack could not be downloaded from wordpress.org."
+msgstr "Das Sprachpaket konnte nicht von wordpress.org geladen werden."
+
+#: app/Infrastructure/WordPress/WpAiClient.php:54
+msgid "Translation with AI needs WordPress 7.0 or later."
+msgstr "Die Übersetzung mit KI braucht WordPress 7.0 oder neuer."
+
+#: app/REST/Controllers/V1/ExchangeController.php:99
+msgid "That is too much for one request. Choose less, or use \"wp versolect export\"."
+msgstr "Das ist zu viel für eine Anfrage. Wähle weniger aus oder nutze „wp versolect export“."
+
+#. translators: %s: language code
+#: app/REST/Controllers/V1/SetupController.php:90
+#, php-format
+msgid "Unknown language \"%s\"."
+msgstr "Unbekannte Sprache „%s“."
+
+#: resources/react/src/features/content-types.tsx:89
+msgid "Archive of %s"
+msgstr "Archiv von %s"

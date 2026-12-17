@@ -88,4 +88,20 @@ final class RestPermissionTest extends IntegrationTestCase
 
         self::assertSame('fr', $this->request('GET', '/languages/de')->get_data()['data']['fallbackCode']);
     }
+
+    public function test_errors_have_the_language_of_the_user(): void
+    {
+        $this->actAs('administrator');
+        $message = fn (): string => $this->request('POST', '/languages', ['code' => 'de', 'locale' => 'de_DE', 'nativeName' => 'Deutsch'])
+            ->get_data()['message'];
+
+        $this->assertSame('Language "de" already exists.', $message());
+
+        remove_filter('gettext_versolect', [IntegrationTestCase::class, 'original']);
+        load_textdomain('versolect', dirname(__DIR__, 3) . '/languages/versolect-de_DE.mo', determine_locale());
+        $german = $message();
+        unload_textdomain('versolect', true);
+        load_plugin_textdomain('versolect', false, 'versolect/languages');
+        $this->assertSame('Die Sprache „de“ gibt es bereits.', $german);
+    }
 }

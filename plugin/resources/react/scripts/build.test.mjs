@@ -1,9 +1,10 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import postcss from 'postcss';
 import { describe, expect, it } from 'vitest';
 import config from '../postcss.config.js';
+import { findStrings } from './strings.mjs';
 
 const path = (name) => fileURLToPath(new URL(name, import.meta.url));
 
@@ -42,5 +43,20 @@ describe('styles', () => {
       const [light, dark] = [luminance('--field'), luminance(surface)].sort((a, b) => b - a);
       expect((light + 0.05) / (dark + 0.05), surface).toBeGreaterThanOrEqual(3);
     }
+  });
+});
+
+describe('translations', () => {
+  const folder = path('../../../languages/');
+  const files = readdirSync(folder).filter((name) => name.endsWith('.json'));
+
+  it.each(files)('%s is complete', (name) => {
+    const { messages } = JSON.parse(readFileSync(folder + name, 'utf8')).locale_data;
+    const script = name.endsWith('-versolect-editor.json') ? 'editor' : 'main';
+    const missing = findStrings().filter((found) => found.script === script && !messages[found.text]?.[0]);
+
+    expect(files.length).toBeGreaterThan(0);
+    // Run bin/i18n.sh and translate what it lists.
+    expect(missing.map(({ text }) => text)).toEqual([]);
   });
 });
