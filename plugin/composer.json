@@ -46,7 +46,8 @@
         "test": "phpunit --configuration phpunit.xml.dist",
         "test:coverage": "phpunit --configuration phpunit.xml.dist --coverage-html storage/coverage",
         "analyse": "phpstan analyse --memory-limit=1G",
-        "test:integration": "../bin/test-integration.sh"
+        "test:integration": "../bin/test-integration.sh",
+        "check": "../bin/check.sh"
     },
     "config": {
         "optimize-autoloader": true,

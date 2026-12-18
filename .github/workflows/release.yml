@@ -1,0 +1,47 @@
+name: Release
+
+# Started by hand: Actions > Release > Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the version
+        run: |
+          version="$(sed -n 's/^ \* Version: *//p' plugin/plugin.php)"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "::error::Version $version has been released already. Set a new one first."
+            exit 1
+          fi
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: zip
+          tools: composer
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: plugin/resources/react/package-lock.json
+      - run: composer install --working-dir=plugin --no-interaction --no-progress
+      - run: npm --prefix plugin/resources/react ci --no-audit --no-fund
+      - run: bin/check.sh
+      - run: bin/build.sh
+      - name: Publish
+        run: |
+          options=(--target "$GITHUB_SHA" --title "Versolect $VERSION" --generate-notes)
+          # Versions before 1.0 are previews.
+          [[ "$VERSION" != 0.* ]] || options+=(--prerelease)
+          gh release create "v$VERSION" "build/versolect-$VERSION.zip" "${options[@]}"

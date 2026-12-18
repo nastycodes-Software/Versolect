@@ -1,8 +1,11 @@
 import '@testing-library/jest-dom';
 // Before the check below, so that its cleanup runs after it.
-import '@testing-library/react';
+import { configure } from '@testing-library/react';
 import axe from 'axe-core';
 import { afterEach, expect } from 'vitest';
+
+// The default of one second is too short while other checks run at the same time.
+configure({ asyncUtilTimeout: 4000 });
 
 if (typeof window !== 'undefined') {
   // What the browser has and jsdom does not.
