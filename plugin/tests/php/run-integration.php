@@ -16,6 +16,9 @@ if (!in_array(realpath($root . '/plugin.php'), array_map('realpath', get_include
     exit(1);
 }
 
+// A transaction of WooCommerce would end the one around the test.
+defined('WC_USE_TRANSACTIONS') || define('WC_USE_TRANSACTIONS', false);
+
 // Whatever happens: what is not finished is not saved.
 register_shutdown_function(static function (): void {
     $GLOBALS['wpdb']->query('ROLLBACK');

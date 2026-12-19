@@ -56,6 +56,18 @@ abstract class PluginTestCase extends IntegrationTestCase
 
     protected function standIn(string $name): void
     {
-        require_once dirname(__DIR__) . "/Support/Plugins/{$name}.php";
+        $file = dirname(__DIR__) . "/Support/Plugins/{$name}.php";
+        $isDefined = match ($name) {
+            'acf' => function_exists('acf_get_field'),
+            'elementor' => class_exists(\Elementor\Plugin::class, false),
+            'woocommerce' => class_exists('WC_Product'),
+            'yoast' => function_exists('YoastSEO'),
+        };
+
+        if ($isDefined && !in_array($file, get_included_files(), true)) {
+            self::markTestSkipped('The real plugin is active; see tests/php/Plugins.');
+        }
+
+        require_once $file;
     }
 }

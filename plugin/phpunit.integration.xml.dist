@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
-         colors="true" cacheResult="false" failOnWarning="true">
+         colors="true" cacheResult="false" failOnWarning="true" defaultTestSuite="Integration">
     <testsuites>
         <testsuite name="Integration">
             <directory>tests/php/Integration</directory>
+        </testsuite>
+        <!-- Needs the real plugins; see bin/test-plugins.sh. -->
+        <testsuite name="Plugins">
+            <directory>tests/php/Plugins</directory>
         </testsuite>
     </testsuites>
 </phpunit>
