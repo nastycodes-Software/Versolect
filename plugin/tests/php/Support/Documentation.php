@@ -15,7 +15,7 @@ final class Documentation
     public static function all(): array
     {
         $root = dirname(__DIR__, 4);
-        $files = [$root . '/README.md', ...glob($root . '/docs/*.md') ?: []];
+        $files = [$root . '/README.md', $root . '/CONTRIBUTING.md', ...glob($root . '/docs/*.md') ?: []];
 
         return array_combine(
             array_map(static fn (string $file): string => substr($file, strlen($root) + 1), $files),
