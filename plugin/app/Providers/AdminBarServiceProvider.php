@@ -10,6 +10,7 @@ use Versolect\Core\Providers\ServiceProviderInterface;
 use Versolect\Domains\Language\Entities\Language;
 use Versolect\Domains\Language\Services\LanguageManager;
 use Versolect\Domains\Settings\Services\SettingsManager;
+use Versolect\Infrastructure\WordPress\Request;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 
 /**
@@ -65,7 +66,7 @@ final class AdminBarServiceProvider implements ServiceProviderInterface
             return;
         }
 
-        $currentLang = sanitize_text_field(wp_unslash($_GET['versolect_lang'] ?? ''));
+        $currentLang = Request::query('versolect_lang') ?? '';
         if ($currentLang === '') {
             // Show "All languages" as active by default
             $currentLabel = __('All', 'versolect');
@@ -122,11 +123,7 @@ final class AdminBarServiceProvider implements ServiceProviderInterface
             return;
         }
 
-        if (!isset($_GET['versolect_lang'])) {
-            return;
-        }
-
-        $langCode = sanitize_text_field(wp_unslash($_GET['versolect_lang']));
+        $langCode = Request::query('versolect_lang') ?? '';
         if ($langCode === '') {
             return;
         }

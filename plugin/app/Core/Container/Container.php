@@ -11,6 +11,9 @@ use ReflectionClass;
 use ReflectionNamedType;
 use ReflectionParameter;
 
+// Names of classes, for developers.
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped
+
 /**
  * Lightweight, PSR-11-like service container with reflection based
  * autowiring and explicit binding support.

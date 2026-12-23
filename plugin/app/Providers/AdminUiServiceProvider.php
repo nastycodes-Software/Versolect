@@ -11,6 +11,7 @@ use Versolect\Domains\Language\Services\LanguageManager;
 use Versolect\Domains\Settings\Services\SettingsManager;
 use Versolect\Domains\Strings\Services\StringManager;
 use Versolect\Domains\Translation\Services\ContentTranslationService;
+use Versolect\Infrastructure\WordPress\Request;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 use Versolect\REST\Controller;
 
@@ -84,7 +85,7 @@ final class AdminUiServiceProvider implements ServiceProviderInterface
 
         delete_transient(self::REDIRECT);
 
-        if ($this->languages->all() === [] && !isset($_GET['activate-multi'])) {
+        if ($this->languages->all() === [] && Request::query('activate-multi') === null) {
             wp_safe_redirect(admin_url('admin.php?page=' . self::PAGE));
             exit;
         }
@@ -117,8 +118,10 @@ final class AdminUiServiceProvider implements ServiceProviderInterface
 
         // The names contain a hash. Its other parts load it by exactly this
         // address, so there must be no version in it.
+        // phpcs:disable WordPress.WP.EnqueuedResourceParameters.MissingVersion
         wp_enqueue_script('versolect-admin', $files['script'], ['wp-i18n'], null, true);
         wp_enqueue_style('versolect-admin', $files['style'], [], null);
+        // phpcs:enable
         // The app fills the page. Its dialogs lie above the admin bar.
         wp_add_inline_style('versolect-admin', 'body.wp-admin #wpcontent{padding-inline-start:0}'
             . 'body.wp-admin #wpbody-content{padding-bottom:0}body.wp-admin #wpfooter{display:none}'

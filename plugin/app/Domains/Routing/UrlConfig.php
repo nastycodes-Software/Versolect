@@ -24,7 +24,7 @@ final class UrlConfig
         public readonly string $default,
         public readonly bool $hideDefault = true
     ) {
-        $parts = parse_url($home) ?: [];
+        $parts = wp_parse_url($home) ?: [];
         $this->scheme = $parts['scheme'] ?? 'http';
         $this->host = strtolower(($parts['host'] ?? '') . (isset($parts['port']) ? ':' . $parts['port'] : ''));
         $this->path = rtrim($parts['path'] ?? '', '/');

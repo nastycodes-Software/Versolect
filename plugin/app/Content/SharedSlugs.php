@@ -222,6 +222,7 @@ final class SharedSlugs
      */
     private function isSaving(): bool
     {
+        // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace -- Nothing else tells.
         $callers = array_column(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS), 'function');
 
         if ($this->isFixed || array_intersect(['wp_insert_term', 'wp_update_term'], $callers) !== []) {
@@ -255,9 +256,12 @@ final class SharedSlugs
     {
         global $wp_rewrite;
 
+        // The filters of WordPress itself.
+        // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
         $isBad = is_post_type_hierarchical($postType)
             ? apply_filters('wp_unique_post_slug_is_bad_hierarchical_slug', false, $slug, $postType, $parent)
             : apply_filters('wp_unique_post_slug_is_bad_flat_slug', false, $slug, $postType);
+        // phpcs:enable
 
         return $isBad
             || $slug === 'embed'

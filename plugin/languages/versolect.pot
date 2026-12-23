@@ -30,7 +30,7 @@ msgstr ""
 #: resources/react/src/editor/translation-panel.tsx:170
 #: resources/react/src/features/app-sidebar.tsx:61
 #: resources/react/src/features/command-palette.tsx:52
-#: app/Integrations/AdvancedCustomFields.php:237
+#: app/Integrations/AdvancedCustomFields.php:239
 msgid "Translate"
 msgstr ""
 
@@ -50,9 +50,9 @@ msgstr ""
 
 #: resources/react/src/components/language-select.tsx:13
 #: resources/react/src/editor/bindings.ts:10
-#: app/Content/NewContentScreens.php:107
-#: app/Providers/AdminUiServiceProvider.php:228
-#: app/Providers/AdminUiServiceProvider.php:259
+#: app/Content/NewContentScreens.php:108
+#: app/Providers/AdminUiServiceProvider.php:231
+#: app/Providers/AdminUiServiceProvider.php:262
 msgid "Language"
 msgstr ""
 
@@ -556,7 +556,7 @@ msgstr ""
 
 #: resources/react/src/features/job-status.tsx:17
 #: resources/react/src/pages/content-page.tsx:376
-#: app/Content/BulkTranslate.php:84
+#: app/Content/BulkTranslate.php:85
 msgid "Draft with AI"
 msgstr ""
 
@@ -688,9 +688,9 @@ msgstr ""
 #: resources/react/src/pages/languages-page.tsx:54
 #: resources/react/src/pages/setup-page.tsx:88
 #: app/Frontend/Switcher.php:143
-#: app/Integrations/Compatibility/PolylangApi.php:242
-#: app/Providers/AdminUiServiceProvider.php:66
+#: app/Integrations/Compatibility/PolylangApi.php:246
 #: app/Providers/AdminUiServiceProvider.php:67
+#: app/Providers/AdminUiServiceProvider.php:68
 msgid "Languages"
 msgstr ""
 
@@ -1102,7 +1102,7 @@ msgstr ""
 
 #: resources/react/src/pages/content-page.tsx:367
 #: resources/react/src/pages/content-page.tsx:390
-#: app/Providers/AdminBarServiceProvider.php:94
+#: app/Providers/AdminBarServiceProvider.php:95
 msgid "All languages"
 msgstr ""
 
@@ -1662,7 +1662,7 @@ msgid "Published"
 msgstr ""
 
 #: resources/react/src/pages/translate-page.tsx:252
-#: app/Content/BulkTranslate.php:80
+#: app/Content/BulkTranslate.php:81
 msgid "Translate into"
 msgstr ""
 
@@ -1787,22 +1787,22 @@ msgstr ""
 msgid "https://nasty.codes"
 msgstr ""
 
-#: app/compat.php:204
-#: app/Integrations/Compatibility/PolylangApi.php:356
+#: app/compat.php:210
+#: app/Integrations/Compatibility/PolylangApi.php:360
 #: app/REST/Controller.php:120
 msgid "Not found."
 msgstr ""
 
-#: app/Content/BulkTranslate.php:74
+#: app/Content/BulkTranslate.php:75
 msgid "All missing languages"
 msgstr ""
 
-#: app/Content/BulkTranslate.php:95
+#: app/Content/BulkTranslate.php:96
 msgid "Export for translators"
 msgstr ""
 
 #. translators: %d: number of translations
-#: app/Content/BulkTranslate.php:161
+#: app/Content/BulkTranslate.php:159
 #, php-format
 msgid "%d translation created as a draft."
 msgid_plural "%d translations created as drafts."
@@ -1810,7 +1810,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of posts or terms
-#: app/Content/BulkTranslate.php:166
+#: app/Content/BulkTranslate.php:164
 #, php-format
 msgid "The translations of %d item are being created in the background."
 msgid_plural "The translations of %d items are being created in the background."
@@ -2150,31 +2150,31 @@ msgstr ""
 msgid "The language pack could not be downloaded from wordpress.org."
 msgstr ""
 
-#: app/Infrastructure/WordPress/WpAiClient.php:54
+#: app/Infrastructure/WordPress/WpAiClient.php:55
 msgid "Translation with AI needs WordPress 7.0 or later."
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields.php:231
+#: app/Integrations/AdvancedCustomFields.php:233
 msgid "Translation"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields.php:232
+#: app/Integrations/AdvancedCustomFields.php:234
 msgid "What happens to this field in other languages."
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields.php:236
+#: app/Integrations/AdvancedCustomFields.php:238
 msgid "Automatic"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields.php:238
+#: app/Integrations/AdvancedCustomFields.php:240
 msgid "Keep identical"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields.php:239
+#: app/Integrations/AdvancedCustomFields.php:241
 msgid "Copy once"
 msgstr ""
 
-#: app/Integrations/AdvancedCustomFields.php:240
+#: app/Integrations/AdvancedCustomFields.php:242
 msgid "Do not copy"
 msgstr ""
 
@@ -2182,11 +2182,11 @@ msgstr ""
 msgid "Language of the customer:"
 msgstr ""
 
-#: app/Providers/AdminBarServiceProvider.php:71
+#: app/Providers/AdminBarServiceProvider.php:72
 msgid "All"
 msgstr ""
 
-#: app/Providers/AdminUiServiceProvider.php:97
+#: app/Providers/AdminUiServiceProvider.php:98
 msgid "The interface of Versolect has not been built. Run \"npm run build\" in resources/react."
 msgstr ""
 

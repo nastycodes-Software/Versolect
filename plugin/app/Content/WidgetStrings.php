@@ -56,10 +56,10 @@ final class WidgetStrings
 
     public function collect(): void
     {
-        foreach (wp_get_sidebars_widgets() as $sidebar => $ids) {
+        foreach ((array) get_option('sidebars_widgets', []) as $sidebar => $ids) {
             // WordPress keeps the widgets of old themes. Without the area that
             // they are in, nobody sees them.
-            if (!is_registered_sidebar($sidebar) || !is_array($ids)) {
+            if (!is_registered_sidebar((string) $sidebar) || !is_array($ids)) {
                 continue;
             }
 

@@ -40,10 +40,11 @@ final class WpAiClient implements LanguageModelInterface
         }
 
         $registry = AiClient::defaultRegistry();
+        $connectors = function_exists('wp_get_connectors') ? wp_get_connectors() : [];
 
         return array_map(static fn (string $id): array => [
             'id' => $id,
-            'name' => (string) (wp_get_connectors()[$id]['name'] ?? $id),
+            'name' => (string) ($connectors[$id]['name'] ?? $id),
             'isConnected' => $registry->isProviderConfigured($id),
         ], array_map('strval', $registry->getRegisteredProviderIds()));
     }
@@ -74,10 +75,12 @@ final class WpAiClient implements LanguageModelInterface
             return '';
         }
 
+        // phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plain text for JSON.
         throw new ModelException(
             $answer->get_error_message(),
             $code !== 'prompt_prevented' && ($status >= 500 || in_array($status, [408, 409, 425, 429], true))
         );
+        // phpcs:enable
     }
 
     private function prompt(string $text, string $instructions): \WP_AI_Client_Prompt_Builder

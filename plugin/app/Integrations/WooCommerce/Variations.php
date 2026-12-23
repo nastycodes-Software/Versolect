@@ -238,19 +238,26 @@ final class Variations
     {
         global $wpdb;
 
-        $ids = implode(', ', array_filter(array_map('intval', $productIds)));
+        $ids = array_values(array_filter(array_map('intval', $productIds)));
 
-        if ($ids === '') {
+        if ($ids === []) {
             return [];
         }
 
         $keys = [];
-        $rows = $wpdb->get_results(
+        $placeholders = implode(', ', array_fill(0, count($ids), '%d'));
+        // One query for all products. $placeholders contains "%d" only.
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+        $rows = $wpdb->get_results($wpdb->prepare(
             "SELECT p.ID AS id, m.meta_value AS name FROM {$wpdb->posts} p
-             LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '" . self::KEY . "'
-             WHERE p.post_type = 'product_variation' AND p.post_status <> 'trash' AND p.post_parent IN ({$ids})
-             ORDER BY p.menu_order, p.ID"
-        );
+             LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = %s
+             WHERE p.post_type = 'product_variation' AND p.post_status <> 'trash' AND p.post_parent IN ({$placeholders})
+             ORDER BY p.menu_order, p.ID",
+            self::KEY,
+            ...$ids
+        ));
+        // phpcs:enable
 
         foreach ($rows as $row) {
             $keys[(int) $row->id] = (int) ($row->name ?? $row->id);

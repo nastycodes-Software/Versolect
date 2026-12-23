@@ -102,6 +102,7 @@ final class ContentCommand
             $format = $assoc['format'] ?? 'table';
 
             if ($format === 'ids') {
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- IDs for the shell.
                 echo implode(' ', array_column($result['items'], 'objectId'));
 
                 return;

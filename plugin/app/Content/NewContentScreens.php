@@ -9,6 +9,7 @@ use Versolect\Domains\Settings\Services\SettingsManager;
 use Versolect\Domains\Translation\Contracts\ContentAdapterInterface;
 use Versolect\Domains\Translation\Services\ContentTranslationService;
 use Versolect\Domains\Translation\Services\NewContentLanguage;
+use Versolect\Infrastructure\WordPress\Request;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 
 /**
@@ -49,7 +50,7 @@ final class NewContentScreens
      */
     public function start(): void
     {
-        $code = $this->chosen($_POST[self::FIELD] ?? $_GET[self::PARAM] ?? null);
+        $code = $this->chosen(Request::posted(self::FIELD) ?? Request::query(self::PARAM));
 
         if ($code !== null) {
             $this->newContent->push($code);
@@ -75,7 +76,7 @@ final class NewContentScreens
     public function link(string $url, string $path): string
     {
         $code = str_starts_with($path, 'post-new.php') && ($GLOBALS['pagenow'] ?? '') === 'edit.php'
-            ? $this->chosen($_GET[self::PARAM] ?? null)
+            ? $this->chosen(Request::query(self::PARAM))
             : null;
 
         return $code === null ? $url : add_query_arg(self::PARAM, $code, $url);
@@ -89,7 +90,7 @@ final class NewContentScreens
             return;
         }
 
-        $selected = $this->chosen($_GET[self::PARAM] ?? null) ?? $this->languages->default()?->code;
+        $selected = $this->chosen(Request::query(self::PARAM)) ?? $this->languages->default()?->code;
         $options = '';
 
         foreach ($languages as $language) {
@@ -139,7 +140,7 @@ final class NewContentScreens
     {
         $screen = $GLOBALS['pagenow'] ?? '';
         $post = get_post();
-        $query = $_GET;
+        $query = ['post_type' => Request::query('post_type'), self::PARAM => Request::query(self::PARAM)];
 
         if (doing_action('wp_ajax_ajax-tag-search') || doing_action('wp_ajax_get-tagcloud')) {
             // These requests do not name the post, only the page they come from does.

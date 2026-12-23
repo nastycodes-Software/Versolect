@@ -7,12 +7,17 @@
 
 declare(strict_types=1);
 
+// Themes call these functions, so their names are given.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
+
 use Versolect\Content\StoredStrings;
 use Versolect\Core\Plugin;
 use Versolect\Domains\Language\Services\LanguageManager;
 use Versolect\Domains\Routing\Services\Router;
 use Versolect\Integrations\Compatibility\PolylangApi;
 use Versolect\Integrations\Compatibility\WpmlApi;
+
+defined('ABSPATH') || exit;
 
 if (!function_exists('pll_current_language')) {
     /**
@@ -43,7 +48,8 @@ if (!function_exists('pll_current_language')) {
         $result = versolect_pll()->switcher($args);
 
         if ($args['echo'] && is_string($result)) {
-            echo $result; // Escaped where it is built.
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+            echo $result;
         }
 
         return $result;
@@ -266,16 +272,19 @@ if (!function_exists('pll_current_language')) {
 
     function pll_e(mixed $string): void
     {
-        echo pll__($string); // As in Polylang: use pll_esc_html_e() for text.
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- As in Polylang: use pll_esc_html_e() for text.
+        echo pll__($string);
     }
 
     function pll_esc_html_e(mixed $string): void
     {
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the function.
         echo pll_esc_html__($string);
     }
 
     function pll_esc_attr_e(mixed $string): void
     {
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the function.
         echo pll_esc_attr__($string);
     }
 }

@@ -55,6 +55,13 @@ if (!function_exists('home_url')) {
     }
 }
 
+if (!function_exists('wp_parse_url')) {
+    function wp_parse_url(string $url, int $component = -1): mixed
+    {
+        return parse_url($url, $component);
+    }
+}
+
 if (!function_exists('update_option')) {
     function update_option($key, $value)
     {

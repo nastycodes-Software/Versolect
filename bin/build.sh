@@ -31,17 +31,19 @@ zip="$ROOT/build/versolect-$version.zip"
 same_version() {
     grep -qF "return '$version';" "$ROOT/plugin/app/Core/Plugin.php" \
         && grep -qF "\"version\": \"$version\"" "$ui/package.json" \
-        || { echo "plugin.php says $version. Core/Plugin.php or package.json says something else."; return 1; }
+        && grep -qxF "Stable tag: $version" "$ROOT/plugin/readme.txt" \
+        || { echo "plugin.php says $version. Core/Plugin.php, package.json or readme.txt says something else."; return 1; }
 }
 copy_files() {
     mkdir "$package"
-    tar cf - -C "$ROOT/plugin" app languages resources/assets plugin.php uninstall.php composer.json composer.lock \
+    tar cf - -C "$ROOT/plugin" app languages resources/assets plugin.php uninstall.php readme.txt composer.json composer.lock \
         | tar xf - -C "$package"
     cp "$ROOT/LICENSE" "$package/"
 }
 install_libraries() {
     "${COMPOSER[@]}" install --working-dir="$package" --no-dev --classmap-authoritative --no-interaction --no-progress
-    rm "$package/composer.json" "$package/composer.lock"
+    # composer.json stays, to show what vendor/ is made of.
+    rm "$package/composer.lock"
 }
 
 heading "Building Versolect $version"

@@ -68,11 +68,13 @@ final class WpContext implements WordPressContextInterface
 
     public function applyFilters(string $hook, mixed $value, mixed ...$args): mixed
     {
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- The callers name it.
         return apply_filters($hook, $value, ...array_values($args));
     }
 
     public function doAction(string $hook, mixed ...$args): void
     {
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- The callers name it.
         do_action($hook, ...array_values($args));
     }
 

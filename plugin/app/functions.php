@@ -21,6 +21,8 @@ use Versolect\Frontend\LanguageLinks;
 use Versolect\Frontend\LanguageSwitch;
 use Versolect\Frontend\Switcher;
 
+defined('ABSPATH') || exit;
+
 if (!function_exists('versolect_current_language')) {
     /**
      * Code of the language the page is shown in, or null in the admin, in

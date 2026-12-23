@@ -25,6 +25,8 @@ use Versolect\Core\Plugin as Bootstrap;
 use Versolect\Domains\Jobs\Services\Scheduler;
 use Versolect\Providers\AdminUiServiceProvider;
 
+defined('ABSPATH') || exit;
+
 require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/app/functions.php';
 

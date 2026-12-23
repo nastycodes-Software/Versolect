@@ -194,6 +194,8 @@ final class AdvancedCustomFields implements IntegrationInterface
 
         foreach (array_unique(array_column(is_array($pages) ? $pages : [], 'post_id')) as $postId) {
             $prefix = "{$postId}_";
+            // WordPress cannot search options by the start of their name.
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             $rows = $wpdb->get_results($wpdb->prepare(
                 "SELECT value.option_name AS name, value.option_value AS value, ref.option_value AS field
                  FROM {$wpdb->options} ref

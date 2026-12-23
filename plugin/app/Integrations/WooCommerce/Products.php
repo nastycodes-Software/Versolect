@@ -245,6 +245,8 @@ final class Products implements TextProviderInterface
     {
         global $wpdb;
 
+        // Must see a product that was saved a moment ago.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $holders = array_map('intval', $wpdb->get_col($wpdb->prepare(
             "SELECT p.ID FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} m ON m.post_id = p.ID
              WHERE m.meta_key = %s AND m.meta_value = %s AND p.post_status <> 'trash'

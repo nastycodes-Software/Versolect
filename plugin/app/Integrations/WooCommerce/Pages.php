@@ -6,6 +6,7 @@ namespace Versolect\Integrations\WooCommerce;
 
 use Versolect\Domains\Routing\Services\Router;
 use Versolect\Domains\Translation\Services\ContentTranslationService;
+use Versolect\Infrastructure\WordPress\Request;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 
 /**
@@ -74,9 +75,9 @@ final class Pages
      */
     private static function isBackground(): bool
     {
-        $path = (string) ($_GET['rest_route'] ?? $_SERVER['REQUEST_URI'] ?? '');
+        $path = Request::query('rest_route') ?? Request::uri();
 
-        return isset($_GET['wc-ajax']) || str_contains($path, '/wc/store/') || str_ends_with($path, '/wc/store');
+        return Request::query('wc-ajax') !== null || str_contains($path, '/wc/store/') || str_ends_with($path, '/wc/store');
     }
 
     /**

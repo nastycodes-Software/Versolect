@@ -58,10 +58,12 @@ final class DateFormats
 
         try {
             // The translation of WordPress knows what is usual in a language.
+            // phpcs:disable WordPress.WP.I18n.TextDomainMismatch
             return [
                 'dateFormat' => $this->previews('date_format', [__('F j, Y', 'default'), 'Y-m-d', 'm/d/Y', 'd/m/Y', 'd.m.Y', $date]),
                 'timeFormat' => $this->previews('time_format', [__('g:i a', 'default'), 'g:i A', 'H:i', $time]),
             ];
+            // phpcs:enable
         } finally {
             if ($isSwitched) {
                 restore_previous_locale();

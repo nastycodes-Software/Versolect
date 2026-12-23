@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+// The hooks of Polylang, which themes and plugins already use.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+
 namespace Versolect\Integrations\Compatibility;
 
 use Versolect\Content\StoredStrings;

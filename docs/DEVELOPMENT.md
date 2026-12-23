@@ -47,6 +47,7 @@ Then open "Languages" in the admin. The setup asks for the first languages.
 | `bin/test-plugins.sh` | Tests the integrations with the real plugins. Needs a [site for tests](#a-site-for-tests) |
 | `bin/i18n.sh` | Updates the translations of the interface |
 | `bin/build.sh` | Builds `build/versolect-<version>.zip` |
+| `bin/test-package.sh` | Runs Plugin Check on this ZIP. Needs a [site for tests](#a-site-for-tests) |
 | `bin/local-wp.sh <command>` | WP-CLI for the site |
 
 In `plugin/resources/react/`:
@@ -455,11 +456,17 @@ at a width of 320 pixels, and in both themes.
 
 ## Release
 
-1. Set the version in `plugin.php`, `app/Core/Plugin.php` and `resources/react/package.json`.
+1. Set the version in `plugin.php`, `app/Core/Plugin.php`, `resources/react/package.json` and
+   `readme.txt`, and describe the changes there.
    `bin/build.sh` refuses to build if they differ.
 2. Run `bin/i18n.sh`, `bin/check.sh --site`, `bin/test-http.sh` and `bin/test-plugins.sh`.
-3. Run `bin/build.sh` and install the ZIP on a fresh site.
+3. Run `bin/build.sh` and `bin/test-package.sh`, and install the ZIP on a fresh site.
 4. Push, and start the workflow "Release" on GitHub (Actions > Release > Run workflow). It runs the
    checks once more, builds the ZIP and publishes it as the release `v<version>`, before 1.0 as a
    pre-release. The dialog behind the version at the bottom of the interface shows the number of
    this build and its commit.
+
+[Plugin Check](https://wordpress.org/plugins/plugin-check/) must report neither errors nor warnings.
+Where a rule does not fit, switch it off for this line only, and say why:
+`// phpcs:ignore <rule> -- <reason>`. Read what a request sends with
+`Infrastructure\WordPress\Request`.

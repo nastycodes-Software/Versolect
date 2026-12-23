@@ -57,6 +57,7 @@ final class LanguageCommand
         $format = (string) ($assoc['format'] ?? 'table');
 
         if ($format === 'ids') {
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Codes for the shell.
             echo implode(' ', array_map(static fn (Language $language): string => $language->code, $languages));
 
             return;

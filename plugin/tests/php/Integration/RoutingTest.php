@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Versolect\Tests\Integration;
 
 use Versolect\Core\Plugin;
+use Versolect\Domains\Routing\Services\Router;
 use Versolect\Frontend\LanguageLinks;
 
 final class RoutingTest extends IntegrationTestCase
@@ -96,6 +97,17 @@ final class RoutingTest extends IntegrationTestCase
 
         $this->assertNull($this->visit('/vl-about/', 'evil.test'));
         $this->assertStringNotContainsString('evil.test', implode(' ', $this->alternates()));
+    }
+
+    public function test_address_is_read_without_the_slashes_of_wordpress(): void
+    {
+        $this->translated(['en' => 'vl-about', 'de' => 'vl-ueber-uns'], ['post_type' => 'page']);
+        $path = "/de/vl-ueber-uns/?q=it's%20%C3%BC";
+
+        $this->visit(wp_slash($path));
+
+        $this->assertSame($this->home() . $path, Plugin::app()->container()->get(Router::class)->requestUrl());
+        $this->assertSame(wp_slash($path), $_SERVER['REQUEST_URI'], 'others see what WordPress has put there');
     }
 
     public function test_browser_language_only_for_first_visits_of_the_home_page(): void

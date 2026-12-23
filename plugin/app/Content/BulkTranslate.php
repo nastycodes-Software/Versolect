@@ -10,6 +10,7 @@ use Versolect\Domains\Jobs\Services\Scheduler;
 use Versolect\Domains\Language\Services\LanguageManager;
 use Versolect\Domains\Settings\Services\SettingsManager;
 use Versolect\Domains\Translation\Services\ContentTranslationService;
+use Versolect\Infrastructure\WordPress\Request;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 
 /**
@@ -150,11 +151,8 @@ final class BulkTranslate
 
     public function report(): void
     {
-        // Only shows numbers.
-        // phpcs:disable WordPress.Security.NonceVerification.Recommended
-        $created = $_GET[self::RESULT] ?? null;
-        $queued = $_GET[self::QUEUED] ?? null;
-        // phpcs:enable
+        $created = Request::query(self::RESULT);
+        $queued = Request::query(self::QUEUED);
         $message = match (true) {
             is_numeric($created) => sprintf(
                 /* translators: %d: number of translations */

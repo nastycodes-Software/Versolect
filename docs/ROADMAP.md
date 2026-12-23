@@ -56,6 +56,8 @@ Tested with the real plugins (`bin/test-plugins.sh`): WooCommerce 11.4.1, ACF 6.
 - [ ] Browser tests in several browsers
 - [ ] Accessibility: a test with real screen readers
 - [ ] Integration tests on GitHub. The workflows run the checks that need no WordPress site
+- [ ] The directory of WordPress.org: `plugin/readme.txt` and `.wordpress-org/` are ready. Missing is
+      the submission
 
 ## Known limits
 

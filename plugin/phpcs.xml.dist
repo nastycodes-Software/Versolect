@@ -29,6 +29,11 @@
         </properties>
     </rule>
 
+    <!-- They define functions, and stop if WordPress is not there. -->
+    <rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
+        <exclude-pattern>app/(functions|compat)\.php$</exclude-pattern>
+    </rule>
+
     <!-- The sniff does not know enum methods yet. -->
     <rule ref="PHPCompatibility.Variables.ForbiddenThisUseContexts.OutsideObjectContext">
         <exclude-pattern>*/Enums/*</exclude-pattern>

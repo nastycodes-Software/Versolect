@@ -79,7 +79,7 @@ final class ExportCommand
     {
         $directory = rtrim((string) ($assoc['dir'] ?? getcwd()), '/');
 
-        if (!is_dir($directory) || !is_writable($directory)) {
+        if (!is_dir($directory) || !wp_is_writable($directory)) {
             \WP_CLI::error(sprintf('Cannot write to "%s".', $directory));
         }
 

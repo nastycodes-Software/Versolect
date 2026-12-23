@@ -88,8 +88,10 @@ final class WpmlApi
                 ? $this->stored->add((string) $domain, (string) $name, (string) $value)
                 : null,
             'wpml_set_element_language_details' => [$this, 'setElement'],
+            // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
             'wpml_add_language_selector' => fn () => print($this->switcher->render()),
             'wpml_footer_language_selector' => fn () => print($this->switcher->render()),
+            // phpcs:enable
             'wpml_add_language_form_field' => fn () => printf(
                 '<input type="hidden" name="lang" value="%s">',
                 esc_attr($this->current())

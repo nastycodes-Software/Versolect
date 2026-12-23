@@ -94,11 +94,13 @@ final class IntegrationsServiceProvider implements ServiceProviderInterface
                 ] as $name => $value
             ) {
                 if (!defined($name)) {
+                    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.VariableConstantNameFound -- The names of WPML.
                     define($name, $value);
                 }
             }
 
             if ($language !== null) {
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- A hook of Polylang.
                 do_action('pll_language_defined', $language->code, pll_current_language(\OBJECT));
             }
         }, 6);

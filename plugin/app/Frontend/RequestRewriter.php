@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Versolect\Frontend;
 
 use Versolect\Domains\Routing\Services\Router;
+use Versolect\Infrastructure\WordPress\Request;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 
 /**
@@ -30,8 +31,9 @@ final class RequestRewriter
     public function strip(bool $parse): bool
     {
         if ($parse && $this->router->requested() !== null) {
-            $this->original = $_SERVER['REQUEST_URI'] ?? null;
-            $_SERVER['REQUEST_URI'] = self::path($this->router->internal($this->router->requestUrl()));
+            // WordPress expects slashes in it.
+            $this->original = wp_slash(Request::uri());
+            $_SERVER['REQUEST_URI'] = wp_slash(self::path($this->router->internal($this->router->requestUrl())));
         }
 
         return $parse;

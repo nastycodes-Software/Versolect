@@ -8,6 +8,7 @@ use Versolect\Domains\Language\Services\LanguageManager;
 use Versolect\Domains\Routing\Services\BrowserLanguage;
 use Versolect\Domains\Routing\Services\Router;
 use Versolect\Domains\Settings\Services\SettingsManager;
+use Versolect\Infrastructure\WordPress\Request;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 
 /**
@@ -55,8 +56,15 @@ final class Redirects
 
         if ($redirect !== null) {
             nocache_headers();
-            // Built from the site's own hosts only.
-            wp_redirect($redirect['url'], $redirect['status'], 'Versolect');
+            // Every language can have its own domain.
+            add_filter('allowed_redirect_hosts', fn (array $hosts): array => [
+                ...$hosts,
+                ...array_map(
+                    static fn (string $host): string => (string) preg_replace('/:\d+$/', '', $host),
+                    $this->router->strategy()->hosts()
+                ),
+            ]);
+            wp_safe_redirect($redirect['url'], $redirect['status'], 'Versolect');
             exit;
         }
     }
@@ -137,7 +145,7 @@ final class Redirects
 
         $alternates = $this->links->alternates();
         $preferred = BrowserLanguage::match(
-            (string) ($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''),
+            Request::header('HTTP_ACCEPT_LANGUAGE'),
             array_keys($alternates)
         );
 
@@ -150,7 +158,7 @@ final class Redirects
      */
     private function comesFromThisSite(): bool
     {
-        return in_array($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '', ['same-origin', 'same-site'], true)
-            || $this->router->isOwnUrl((string) ($_SERVER['HTTP_REFERER'] ?? ''));
+        return in_array(Request::header('HTTP_SEC_FETCH_SITE'), ['same-origin', 'same-site'], true)
+            || $this->router->isOwnUrl(Request::header('HTTP_REFERER'));
     }
 }

@@ -6,6 +6,10 @@ namespace Versolect\Infrastructure\Database;
 
 use wpdb;
 
+// The one place that talks to $wpdb with statements of others. They come with
+// placeholders, and their values in $args.
+// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 /**
  * Thin, typed wrapper around the WordPress $wpdb global.
  *
@@ -131,6 +135,7 @@ final class Database implements DatabaseInterface
     public function execute(string $query): void
     {
         if (!$this->query($query)) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- For the log.
             throw new \RuntimeException('Database error: ' . $this->wpdb->last_error);
         }
     }

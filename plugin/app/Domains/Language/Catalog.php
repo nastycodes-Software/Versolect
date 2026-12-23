@@ -118,6 +118,7 @@ final class Catalog
             return '';
         }
 
-        return mb_chr(0x1F1E6 + ord($letters[1]) - 65, 'UTF-8') . mb_chr(0x1F1E6 + ord($letters[2]) - 65, 'UTF-8');
+        // Two letters of their own alphabet: "regional indicators", from A = U+1F1E6.
+        return html_entity_decode(sprintf('&#%d;&#%d;', 0x1F1E6 + ord($letters[1]) - 65, 0x1F1E6 + ord($letters[2]) - 65));
     }
 }

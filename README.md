@@ -88,4 +88,5 @@ $posts = get_posts(['lang' => 'de']);
 
 Copyright (C) 2026 nasty.codes Software
 
-[GPLv2 or later](LICENSE)
+[GPLv2 or later](LICENSE). The build lists the licenses of all packages it contains in
+`resources/assets/dist/licenses-main.txt`.

@@ -256,8 +256,12 @@ final class WpContentAdapter implements ContentAdapterInterface
         global $wpdb;
 
         foreach (['post' => $wpdb->postmeta, 'term' => $wpdb->termmeta] as $type => $table) {
+            // All of them, whatever their type or status is. WordPress has no function for that.
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
             $ids = array_map('intval', $wpdb->get_col($wpdb->prepare(
-                "SELECT {$type}_id FROM {$table} WHERE meta_key = %s AND meta_value = %s",
+                'SELECT %i FROM %i WHERE meta_key = %s AND meta_value = %s',
+                "{$type}_id",
+                $table,
                 self::LANG_META,
                 $languageCode
             )));

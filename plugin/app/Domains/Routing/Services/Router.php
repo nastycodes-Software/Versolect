@@ -13,6 +13,7 @@ use Versolect\Domains\Routing\Strategies\QueryStrategy;
 use Versolect\Domains\Routing\UrlBases;
 use Versolect\Domains\Routing\UrlConfig;
 use Versolect\Domains\Settings\Services\SettingsManager;
+use Versolect\Infrastructure\WordPress\Request;
 use Versolect\Infrastructure\WordPress\TypeBases;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 
@@ -182,8 +183,8 @@ final class Router
     public function requestUrl(): string
     {
         $config = $this->config();
-        $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
-        $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+        $host = strtolower(Request::header('HTTP_HOST'));
+        $uri = Request::uri();
 
         return $config->scheme . '://'
             . (in_array($host, $this->strategy()->hosts(), true) ? $host : $config->host)
@@ -324,13 +325,13 @@ final class Router
 
     private function isRest(): bool
     {
-        if (isset($_GET['rest_route'])) {
+        if (Request::query('rest_route') !== null) {
             return true;
         }
 
         $url = $this->currentUrl();
         $strategy = $this->strategy();
-        $path = (string) parse_url($strategy instanceof PrefixStrategy ? $strategy->strip($url) : $url, PHP_URL_PATH);
+        $path = (string) wp_parse_url($strategy instanceof PrefixStrategy ? $strategy->strip($url) : $url, PHP_URL_PATH);
 
         return str_starts_with($path . '/', $this->config()->path . '/' . rest_get_url_prefix() . '/');
     }

@@ -72,6 +72,8 @@ final class ShopTexts
             $this->add("attribute.{$attribute->attribute_name}", (string) $attribute->attribute_label);
         }
 
+        // WooCommerce has no function that returns the rates of all countries.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $rates = $wpdb->get_results(
             "SELECT tax_rate_id AS id, tax_rate_name AS name FROM {$wpdb->prefix}woocommerce_tax_rates"
         );

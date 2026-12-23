@@ -99,6 +99,8 @@ final class Plugin
     {
         self::app()->boot();
         add_action('init', static function (): void {
+            // Up to WordPress 6.7, nothing else finds the translations that come with the plugin.
+            // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
             load_plugin_textdomain(self::textDomain(), false, dirname(plugin_basename(self::file())) . '/languages');
         }, 0);
 
@@ -109,6 +111,7 @@ final class Plugin
             try {
                 $migrator->migrate();
             } catch (\Throwable $e) {
+                // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Whoever repairs it looks there.
                 error_log('[Versolect] Migration failed: ' . $e->getMessage());
             }
         }
