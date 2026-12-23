@@ -4,6 +4,7 @@ import { LockIcon } from 'lucide-react';
 import { Direction } from 'radix-ui';
 import { AppHeader } from '@/features/app-header';
 import { AppSidebar } from '@/features/app-sidebar';
+import { MadeBy } from '@/features/credits';
 import { administration, translation } from '@/features/navigation';
 import { selectedItems } from '@/features/xliff-export';
 import { Failure, Loading, Nothing } from '@/components/states';
@@ -100,10 +101,13 @@ function Shell() {
 
   if (languages?.length === 0 && config().canManage) {
     return (
-      <section className="h-full overflow-y-auto">
-        <Suspense fallback={waiting}>
-          <SetupPage />
-        </Suspense>
+      <section className="flex h-full flex-col">
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <Suspense fallback={waiting}>
+            <SetupPage />
+          </Suspense>
+        </div>
+        <MadeBy />
       </section>
     );
   }
@@ -114,6 +118,7 @@ function Shell() {
       <SidebarInset className="min-w-0">
         <AppHeader />
         <Content />
+        <MadeBy />
       </SidebarInset>
     </SidebarProvider>
   );

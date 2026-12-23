@@ -2,6 +2,7 @@ import { Logo } from '@/components/logo';
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -11,6 +12,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar';
+import { Support } from '@/features/credits';
 import { administration, translation, type Destination } from '@/features/navigation';
 import { __ } from '@/lib/i18n';
 import { isRtl } from '@/lib/platform';
@@ -59,6 +61,9 @@ export function AppSidebar() {
         {group(__('Translate'), translation())}
         {group(__('Manage'), administration())}
       </SidebarContent>
+      <SidebarFooter>
+        <Support />
+      </SidebarFooter>
     </Sidebar>
   );
 }

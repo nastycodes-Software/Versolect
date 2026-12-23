@@ -134,6 +134,24 @@ final class AdminScreenTest extends IntegrationTestCase
         $this->assertStringContainsString('<option value="de">Deutsch</option>', (string) ob_get_clean());
     }
 
+    public function test_only_administrators_see_the_versions_of_the_server(): void
+    {
+        $config = function (string $role): string {
+            $this->actAs($role);
+            unset($GLOBALS['wp_scripts']);
+            set_current_screen('toplevel_page_versolect');
+            do_action('admin_enqueue_scripts', 'toplevel_page_versolect');
+            unset($GLOBALS['current_screen']);
+
+            return implode('', wp_scripts()->get_data('versolect-admin', 'before') ?: []);
+        };
+
+        $this->assertStringContainsString('"php":"' . PHP_VERSION . '"', $config('administrator'));
+        $editor = $config('editor');
+        $this->assertStringContainsString('"version":"' . Plugin::version() . '"', $editor);
+        $this->assertStringNotContainsString(PHP_VERSION, $editor);
+    }
+
     public function test_setup(): void
     {
         global $wpdb;

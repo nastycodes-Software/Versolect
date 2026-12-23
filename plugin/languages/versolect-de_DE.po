@@ -13,15 +13,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: versolect\n"
 
-#: resources/react/src/App.tsx:52
+#: resources/react/src/App.tsx:53
 msgid "There are no languages yet"
 msgstr "Es gibt noch keine Sprachen"
 
-#: resources/react/src/App.tsx:52
+#: resources/react/src/App.tsx:53
 msgid "Only for administrators"
 msgstr "Nur für Administratoren"
 
-#: resources/react/src/App.tsx:53
+#: resources/react/src/App.tsx:54
 msgid "Ask an administrator of this site."
 msgstr "Wende dich an einen Administrator dieser Website."
 
@@ -36,8 +36,8 @@ msgstr "Abbrechen"
 #: resources/react/src/components/language-select.tsx:13
 #: resources/react/src/editor/bindings.ts:10
 #: app/Content/NewContentScreens.php:107
-#: app/Providers/AdminUiServiceProvider.php:219
-#: app/Providers/AdminUiServiceProvider.php:250
+#: app/Providers/AdminUiServiceProvider.php:228
+#: app/Providers/AdminUiServiceProvider.php:259
 msgid "Language"
 msgstr "Sprache"
 
@@ -157,9 +157,9 @@ msgstr "Aktuell"
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: resources/react/src/App.tsx:70
+#: resources/react/src/App.tsx:71
 #: resources/react/src/editor/translation-panel.tsx:170
-#: resources/react/src/features/app-sidebar.tsx:59
+#: resources/react/src/features/app-sidebar.tsx:61
 #: resources/react/src/features/command-palette.tsx:52
 #: app/Integrations/AdvancedCustomFields.php:237
 msgid "Translate"
@@ -208,7 +208,7 @@ msgstr "Hell"
 msgid "Dark"
 msgstr "Dunkel"
 
-#: resources/react/src/features/app-sidebar.tsx:60
+#: resources/react/src/features/app-sidebar.tsx:62
 msgid "Manage"
 msgstr "Verwalten"
 
@@ -391,7 +391,7 @@ msgstr "Keine Sprache gefunden."
 msgid "Chosen"
 msgstr "Ausgewählt"
 
-#: resources/react/src/App.tsx:71
+#: resources/react/src/App.tsx:72
 #: resources/react/src/features/navigation.ts:21
 #: resources/react/src/pages/overview-page.tsx:23
 msgid "Overview"
@@ -981,6 +981,7 @@ msgstr "Oben gehaltene Beiträge"
 msgid "Author"
 msgstr "Autor"
 
+#: resources/react/src/features/about.tsx:76
 #: resources/react/src/features/language-dialog.tsx:182
 #: resources/react/src/pages/settings-page.tsx:30
 msgid "Date"
@@ -1357,6 +1358,7 @@ msgstr "Sprachen ohne eigene Fassung verwenden das Original."
 msgid "Set by a plugin or theme."
 msgstr "Von einem Plugin oder Theme vorgegeben."
 
+#: resources/react/src/features/about.tsx:42
 #: resources/react/src/features/integrations.tsx:28
 msgid "Version %s"
 msgstr "Version %s"
@@ -1864,6 +1866,19 @@ msgstr "Widget"
 msgid "%s (like the site)"
 msgstr "%s (wie die Website)"
 
+#: resources/react/src/features/credits.tsx:12
+msgid "Made by %s"
+msgstr "Entwickelt von %s"
+
+#: resources/react/src/features/credits.tsx:41
+#: resources/react/src/features/credits.tsx:49
+msgid "Buy me a coffee"
+msgstr "Spendier mir einen Kaffee"
+
+#: resources/react/src/features/credits.tsx:50
+msgid "Support Versolect"
+msgstr "Versolect unterstützen"
+
 #. translators: %s: post type or taxonomy
 #: app/Content/ContentList.php:68
 #: app/Content/Exchange/Selection.php:35
@@ -2179,3 +2194,35 @@ msgstr "Unbekannte Sprache „%s“."
 #: resources/react/src/features/content-types.tsx:89
 msgid "Archive of %s"
 msgstr "Archiv von %s"
+
+#: resources/react/src/features/about.tsx:70
+msgid "%s, with local changes"
+msgstr "%s, mit lokalen Änderungen"
+
+#: resources/react/src/features/about.tsx:49
+msgid "About Versolect"
+msgstr "Über Versolect"
+
+#: resources/react/src/features/about.tsx:50
+msgid "Multilingual websites with WordPress."
+msgstr "Mehrsprachige Websites mit WordPress."
+
+#: resources/react/src/features/about.tsx:55
+msgid "Version"
+msgstr "Version"
+
+#: resources/react/src/features/about.tsx:90
+msgid "License"
+msgstr "Lizenz"
+
+#: resources/react/src/features/about.tsx:100
+msgid "Copied"
+msgstr "Kopiert"
+
+#: resources/react/src/features/about.tsx:100
+msgid "Copy details"
+msgstr "Angaben kopieren"
+
+#: resources/react/src/features/about.tsx:58
+msgid "Build"
+msgstr "Build"

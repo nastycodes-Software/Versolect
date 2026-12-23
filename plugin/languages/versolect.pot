@@ -14,27 +14,27 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: versolect\n"
 
-#: resources/react/src/App.tsx:52
+#: resources/react/src/App.tsx:53
 msgid "There are no languages yet"
 msgstr ""
 
-#: resources/react/src/App.tsx:52
+#: resources/react/src/App.tsx:53
 msgid "Only for administrators"
 msgstr ""
 
-#: resources/react/src/App.tsx:53
+#: resources/react/src/App.tsx:54
 msgid "Ask an administrator of this site."
 msgstr ""
 
-#: resources/react/src/App.tsx:70
+#: resources/react/src/App.tsx:71
 #: resources/react/src/editor/translation-panel.tsx:170
-#: resources/react/src/features/app-sidebar.tsx:59
+#: resources/react/src/features/app-sidebar.tsx:61
 #: resources/react/src/features/command-palette.tsx:52
 #: app/Integrations/AdvancedCustomFields.php:237
 msgid "Translate"
 msgstr ""
 
-#: resources/react/src/App.tsx:71
+#: resources/react/src/App.tsx:72
 #: resources/react/src/features/navigation.ts:21
 #: resources/react/src/pages/overview-page.tsx:23
 msgid "Overview"
@@ -51,8 +51,8 @@ msgstr ""
 #: resources/react/src/components/language-select.tsx:13
 #: resources/react/src/editor/bindings.ts:10
 #: app/Content/NewContentScreens.php:107
-#: app/Providers/AdminUiServiceProvider.php:219
-#: app/Providers/AdminUiServiceProvider.php:250
+#: app/Providers/AdminUiServiceProvider.php:228
+#: app/Providers/AdminUiServiceProvider.php:259
 msgid "Language"
 msgstr ""
 
@@ -210,6 +210,49 @@ msgstr ""
 msgid "Changes to one of them appear in the other as well."
 msgstr ""
 
+#: resources/react/src/features/about.tsx:42
+#: resources/react/src/features/integrations.tsx:28
+msgid "Version %s"
+msgstr ""
+
+#: resources/react/src/features/about.tsx:49
+msgid "About Versolect"
+msgstr ""
+
+#: resources/react/src/features/about.tsx:50
+msgid "Multilingual websites with WordPress."
+msgstr ""
+
+#: resources/react/src/features/about.tsx:55
+msgid "Version"
+msgstr ""
+
+#: resources/react/src/features/about.tsx:58
+msgid "Build"
+msgstr ""
+
+#: resources/react/src/features/about.tsx:70
+msgid "%s, with local changes"
+msgstr ""
+
+#: resources/react/src/features/about.tsx:76
+#: resources/react/src/features/language-dialog.tsx:182
+#: resources/react/src/pages/settings-page.tsx:30
+msgid "Date"
+msgstr ""
+
+#: resources/react/src/features/about.tsx:90
+msgid "License"
+msgstr ""
+
+#: resources/react/src/features/about.tsx:100
+msgid "Copied"
+msgstr ""
+
+#: resources/react/src/features/about.tsx:100
+msgid "Copy details"
+msgstr ""
+
 #: resources/react/src/features/ai-settings.tsx:33
 msgid "Translate with AI"
 msgstr ""
@@ -319,7 +362,7 @@ msgstr ""
 msgid "Dark"
 msgstr ""
 
-#: resources/react/src/features/app-sidebar.tsx:60
+#: resources/react/src/features/app-sidebar.tsx:62
 msgid "Manage"
 msgstr ""
 
@@ -382,6 +425,19 @@ msgstr ""
 
 #: resources/react/src/features/content-types.tsx:112
 msgid "Address of %s"
+msgstr ""
+
+#: resources/react/src/features/credits.tsx:12
+msgid "Made by %s"
+msgstr ""
+
+#: resources/react/src/features/credits.tsx:41
+#: resources/react/src/features/credits.tsx:49
+msgid "Buy me a coffee"
+msgstr ""
+
+#: resources/react/src/features/credits.tsx:50
+msgid "Support Versolect"
 msgstr ""
 
 #: resources/react/src/features/domain-fields.tsx:13
@@ -468,10 +524,6 @@ msgstr ""
 #: resources/react/src/features/language-dialog.tsx:210
 #: resources/react/src/pages/translate-page.tsx:259
 msgid "Save"
-msgstr ""
-
-#: resources/react/src/features/integrations.tsx:28
-msgid "Version %s"
 msgstr ""
 
 #: resources/react/src/features/integrations.tsx:29
@@ -574,11 +626,6 @@ msgstr ""
 
 #: resources/react/src/features/language-dialog.tsx:176
 msgid "Flag"
-msgstr ""
-
-#: resources/react/src/features/language-dialog.tsx:182
-#: resources/react/src/pages/settings-page.tsx:30
-msgid "Date"
 msgstr ""
 
 #: resources/react/src/features/language-dialog.tsx:189

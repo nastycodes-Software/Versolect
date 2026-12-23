@@ -123,8 +123,17 @@ final class AdminUiServiceProvider implements ServiceProviderInterface
         wp_add_inline_style('versolect-admin', 'body.wp-admin #wpcontent{padding-inline-start:0}'
             . 'body.wp-admin #wpbody-content{padding-bottom:0}body.wp-admin #wpfooter{display:none}'
             . '#versolect-portal{position:relative;z-index:100000}');
-        // Without texts there is nothing to show in the menu.
-        wp_add_inline_script('versolect-admin', $this->config(['hasStrings' => $this->strings->all() !== []]), 'before');
+        $more = [
+            // Without texts there is nothing to show in the menu.
+            'hasStrings' => $this->strings->all() !== [],
+            'version' => Plugin::version(),
+        ];
+
+        if (current_user_can('manage_options')) {
+            $more['system'] = ['wordpress' => get_bloginfo('version'), 'php' => PHP_VERSION];
+        }
+
+        wp_add_inline_script('versolect-admin', $this->config($more), 'before');
         wp_set_script_translations('versolect-admin', 'versolect', Plugin::path() . '/languages');
         // It loads its parts when they are needed, which only modules can.
         add_filter('wp_script_attributes', static fn (array $attributes): array

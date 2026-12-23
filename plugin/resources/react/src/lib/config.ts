@@ -3,6 +3,10 @@ export interface Config {
   apiUrl: string;
   nonce: string;
   adminUrl: string;
+  /** Version of the plugin. */
+  version: string;
+  /** Versions of what it runs on, for administrators only. */
+  system?: { wordpress: string; php: string };
   canManage: boolean;
   /** Whether translation with AI is turned on. */
   hasAi: boolean;
@@ -26,6 +30,7 @@ const defaults: Config = {
   apiUrl: '/wp-json/versolect/v1',
   nonce: '',
   adminUrl: '/wp-admin/',
+  version: '',
   canManage: false,
   hasAi: false,
   hasStrings: false,

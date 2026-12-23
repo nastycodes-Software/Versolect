@@ -461,4 +461,5 @@ at a width of 320 pixels, and in both themes.
 3. Run `bin/build.sh` and install the ZIP on a fresh site.
 4. Push, and start the workflow "Release" on GitHub (Actions > Release > Run workflow). It runs the
    checks once more, builds the ZIP and publishes it as the release `v<version>`, before 1.0 as a
-   pre-release.
+   pre-release. The dialog behind the version at the bottom of the interface shows the number of
+   this build and its commit.

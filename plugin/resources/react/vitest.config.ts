@@ -11,6 +11,9 @@ export default defineConfig({
       { find: /^@wordpress\/.*/, replacement: fileURLToPath(new URL('./src/test/wordpress.tsx', import.meta.url)) },
     ],
   },
+  define: {
+    __VERSOLECT_BUILD__: JSON.stringify({ number: '7', commit: 'abc1234', subject: 'feat: add a test', date: '2026-01-02T12:00:00Z', isModified: true }),
+  },
   test: {
     globals: true,
     environment: 'jsdom',

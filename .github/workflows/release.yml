@@ -39,6 +39,8 @@ jobs:
       - run: npm --prefix plugin/resources/react ci --no-audit --no-fund
       - run: bin/check.sh
       - run: bin/build.sh
+        env:
+          VERSOLECT_BUILD: ${{ github.run_number }}
       - name: Publish
         run: |
           options=(--target "$GITHUB_SHA" --title "Versolect $VERSION" --generate-notes)

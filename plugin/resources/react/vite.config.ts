@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath, URL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import type { Plugin } from 'vite';
@@ -121,6 +122,30 @@ function summary(title: string, limit: number): Plugin {
   };
 }
 
+/**
+ * What is built, for the dialog with the version. Null without Git, for
+ * example in an archive of the sources.
+ */
+function build() {
+  const git = (...args: string[]) =>
+    execFileSync('git', args, { cwd: fileURLToPath(new URL('../..', import.meta.url)), encoding: 'utf8', stdio: 'pipe' }).trim();
+
+  try {
+    const [commit, subject] = git('log', '-1', '--format=%h%n%s').split('\n');
+
+    return {
+      // Set by .github/workflows/release.yml.
+      number: process.env.VERSOLECT_BUILD || null,
+      commit,
+      subject,
+      date: new Date().toISOString(),
+      isModified: git('status', '--porcelain', '--', '.') !== '',
+    };
+  } catch {
+    return null;
+  }
+}
+
 const outDir = fileURLToPath(new URL('../assets/dist', import.meta.url));
 
 export default defineConfig(({ mode }) => {
@@ -134,6 +159,7 @@ export default defineConfig(({ mode }) => {
     // Relative, because nobody knows where WordPress keeps its plugins.
     base: './',
     logLevel: 'warn',
+    define: { __VERSOLECT_BUILD__: JSON.stringify(name === 'main' ? build() : null) },
     plugins: [react(), wordpressExternals(), name === 'editor' ? summary('Block editor', 15) : summary('Admin page', 220)],
     resolve: {
       alias: {

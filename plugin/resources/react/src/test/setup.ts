@@ -2,7 +2,7 @@ import '@testing-library/jest-dom';
 // Before the check below, so that its cleanup runs after it.
 import { configure } from '@testing-library/react';
 import axe from 'axe-core';
-import { afterEach, expect } from 'vitest';
+import { afterEach, expect, vi } from 'vitest';
 
 // The default of one second is too short while other checks run at the same time.
 configure({ asyncUtilTimeout: 4000 });
@@ -13,6 +13,15 @@ if (typeof window !== 'undefined') {
     observe() {}
     unobserve() {}
     disconnect() {}
+  }
+  // Node has a global of this name that hides the one of jsdom.
+  if (!window.localStorage) {
+    const items = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => items.get(key) ?? null,
+      setItem: (key: string, value: string) => void items.set(key, value),
+      removeItem: (key: string) => void items.delete(key),
+    });
   }
   window.ResizeObserver ??= Observer as unknown as typeof ResizeObserver;
   Element.prototype.scrollIntoView ??= () => {};
