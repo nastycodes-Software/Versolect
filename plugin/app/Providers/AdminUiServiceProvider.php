@@ -12,6 +12,7 @@ use Versolect\Domains\Settings\Services\SettingsManager;
 use Versolect\Domains\Strings\Services\StringManager;
 use Versolect\Domains\Translation\Services\ContentTranslationService;
 use Versolect\Infrastructure\WordPress\Request;
+use Versolect\Infrastructure\WordPress\Updater;
 use Versolect\Infrastructure\WordPress\WordPressContextInterface;
 use Versolect\REST\Controller;
 
@@ -50,6 +51,7 @@ final class AdminUiServiceProvider implements ServiceProviderInterface
         $wp->addAction('admin_enqueue_scripts', [$this, 'enqueue']);
         $wp->addAction('enqueue_block_editor_assets', [$this, 'enqueueEditor']);
         $wp->addAction('init', [$this, 'registerBinding']);
+        Updater::register();
 
         foreach ($this->settings->get()->enabledPostTypes as $type) {
             $wp->addFilter("manage_{$type}_posts_columns", [$this, 'addLanguageColumn']);
@@ -130,6 +132,7 @@ final class AdminUiServiceProvider implements ServiceProviderInterface
             // Without texts there is nothing to show in the menu.
             'hasStrings' => $this->strings->all() !== [],
             'version' => Plugin::version(),
+            'update' => Updater::config(),
         ];
 
         if (current_user_can('manage_options')) {

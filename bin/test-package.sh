@@ -3,6 +3,9 @@
 #
 # Usage: VERSOLECT_WP_PATH=<path to WordPress> bin/test-package.sh [--help]
 #
+# Leaves out the check for updaters: new versions come from GitHub (app/Infrastructure/WordPress/Updater.php),
+# which WordPress.org does not allow in its directory.
+#
 # Ends with 1 if there is an error or a warning. Installs Plugin Check if it is
 # missing. Use a site for tests; that is why its path has no default.
 set -euo pipefail
@@ -24,7 +27,7 @@ unpack() { php -r '$zip = new ZipArchive(); exit($zip->open($argv[1]) === true &
 prepare() { wp plugin is-active plugin-check || wp plugin install plugin-check --activate; }
 examine() {
     local found
-    found="$(wp plugin check "$LOGS/versolect" --format=csv --fields=line,type,code,message 2> "$LOGS/errors")" \
+    found="$(wp plugin check "$LOGS/versolect" --exclude-checks=plugin_updater --format=csv --fields=line,type,code,message 2> "$LOGS/errors")" \
         || { cat "$LOGS/errors"; return 1; }
     # Only this line says that the check has come to its end.
     [[ "$found" != *'Checks complete. No errors found.'* ]] || return 0

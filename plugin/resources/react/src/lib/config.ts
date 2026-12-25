@@ -7,6 +7,8 @@ export interface Config {
   version: string;
   /** Versions of what it runs on, for administrators only. */
   system?: { wordpress: string; php: string };
+  /** For those who may update plugins. */
+  update?: { url: string; plugin: string; nonce: string } | null;
   canManage: boolean;
   /** Whether translation with AI is turned on. */
   hasAi: boolean;

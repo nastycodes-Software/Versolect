@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Versolect 0.1.0\n"
+"Project-Id-Version: Versolect 0.1.1\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -51,8 +51,8 @@ msgstr ""
 #: resources/react/src/components/language-select.tsx:13
 #: resources/react/src/editor/bindings.ts:10
 #: app/Content/NewContentScreens.php:108
-#: app/Providers/AdminUiServiceProvider.php:231
-#: app/Providers/AdminUiServiceProvider.php:262
+#: app/Providers/AdminUiServiceProvider.php:234
+#: app/Providers/AdminUiServiceProvider.php:265
 msgid "Language"
 msgstr ""
 
@@ -210,46 +210,46 @@ msgstr ""
 msgid "Changes to one of them appear in the other as well."
 msgstr ""
 
-#: resources/react/src/features/about.tsx:42
+#: resources/react/src/features/about.tsx:43
 #: resources/react/src/features/integrations.tsx:28
 msgid "Version %s"
 msgstr ""
 
-#: resources/react/src/features/about.tsx:49
+#: resources/react/src/features/about.tsx:50
 msgid "About Versolect"
 msgstr ""
 
-#: resources/react/src/features/about.tsx:50
+#: resources/react/src/features/about.tsx:51
 msgid "Multilingual websites with WordPress."
 msgstr ""
 
-#: resources/react/src/features/about.tsx:55
+#: resources/react/src/features/about.tsx:56
 msgid "Version"
 msgstr ""
 
-#: resources/react/src/features/about.tsx:58
+#: resources/react/src/features/about.tsx:59
 msgid "Build"
 msgstr ""
 
-#: resources/react/src/features/about.tsx:70
+#: resources/react/src/features/about.tsx:71
 msgid "%s, with local changes"
 msgstr ""
 
-#: resources/react/src/features/about.tsx:76
+#: resources/react/src/features/about.tsx:77
 #: resources/react/src/features/language-dialog.tsx:182
 #: resources/react/src/pages/settings-page.tsx:30
 msgid "Date"
 msgstr ""
 
-#: resources/react/src/features/about.tsx:90
+#: resources/react/src/features/about.tsx:91
 msgid "License"
 msgstr ""
 
-#: resources/react/src/features/about.tsx:100
+#: resources/react/src/features/about.tsx:102
 msgid "Copied"
 msgstr ""
 
-#: resources/react/src/features/about.tsx:100
+#: resources/react/src/features/about.tsx:102
 msgid "Copy details"
 msgstr ""
 
@@ -689,8 +689,8 @@ msgstr ""
 #: resources/react/src/pages/setup-page.tsx:88
 #: app/Frontend/Switcher.php:143
 #: app/Integrations/Compatibility/PolylangApi.php:246
-#: app/Providers/AdminUiServiceProvider.php:67
-#: app/Providers/AdminUiServiceProvider.php:68
+#: app/Providers/AdminUiServiceProvider.php:69
+#: app/Providers/AdminUiServiceProvider.php:70
 msgid "Languages"
 msgstr ""
 
@@ -700,6 +700,7 @@ msgid "Health"
 msgstr ""
 
 #: resources/react/src/features/pack-button.tsx:13
+#: resources/react/src/features/update.tsx:57
 msgid "Install"
 msgstr ""
 
@@ -779,6 +780,34 @@ msgstr ""
 
 #: resources/react/src/features/settings-transfer.tsx:132
 msgid "Drop the exported file here, or click to choose it"
+msgstr ""
+
+#: resources/react/src/features/update.tsx:26
+msgid "Could not look for a new version."
+msgstr ""
+
+#: resources/react/src/features/update.tsx:37
+msgid "The new version could not be installed."
+msgstr ""
+
+#: resources/react/src/features/update.tsx:47
+msgid "Version %s is available."
+msgstr ""
+
+#: resources/react/src/features/update.tsx:48
+msgid "What is new"
+msgstr ""
+
+#: resources/react/src/features/update.tsx:51
+msgid "This is the newest version."
+msgstr ""
+
+#: resources/react/src/features/update.tsx:52
+msgid "Looking for a new version…"
+msgstr ""
+
+#: resources/react/src/features/update.tsx:57
+msgid "Installing…"
 msgstr ""
 
 #: resources/react/src/features/url-modes.ts:5
@@ -2186,7 +2215,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: app/Providers/AdminUiServiceProvider.php:98
+#: app/Providers/AdminUiServiceProvider.php:100
 msgid "The interface of Versolect has not been built. Run \"npm run build\" in resources/react."
 msgstr ""
 

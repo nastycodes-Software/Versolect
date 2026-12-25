@@ -14,13 +14,14 @@ import {
 import { build } from '@/lib/build';
 import { config } from '@/lib/config';
 import { __ } from '@/lib/i18n';
+import { Update } from './update';
 
 const RELEASES = 'https://github.com/nastycodes-Software/Versolect/releases/tag';
 const LICENSE = 'https://www.gnu.org/licenses/gpl-2.0.html';
 
 /** The version, which opens a dialog that tells exactly what is installed. */
 export function About() {
-  const { version, system } = config();
+  const { version, system, update } = config();
   const [isCopied, setIsCopied] = useState(false);
   const name = build && (build.number ? `#${build.number} (${build.commit})` : build.commit);
 
@@ -93,6 +94,7 @@ export function About() {
             </a>
           </Fact>
         </dl>
+        {update && <Update config={update} />}
         {/* Browsers only allow it on pages with HTTPS. */}
         {'clipboard' in navigator && (
           <DialogFooter>

@@ -67,7 +67,7 @@ an interface in between would only repeat its signature.
 - `Schema` — a `Migrator` that applies each `MigrationInterface` once, on activation and with
   the first request after an update.
 - `WordPress` — `WordPressContextInterface` abstracts global WP functions for
-  testability.
+  testability. `Updater` offers the releases on GitHub to WordPress, which installs them.
 
 ### Front end (`app/Frontend`)
 

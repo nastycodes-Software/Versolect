@@ -191,7 +191,7 @@ enabled whatever the settings say.
 
 ## Statistics
 
-`GET /statistics` → `{ "data": { "languages": 2, "default": "en", "version": "0.1.0" } }`
+`GET /statistics` → `{ "data": { "languages": 2, "default": "en", "version": "0.1.1" } }`
 
 ## Core REST lists
 

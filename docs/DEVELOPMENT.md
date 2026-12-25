@@ -466,6 +466,13 @@ at a width of 320 pixels, and in both themes.
    pre-release. The dialog behind the version at the bottom of the interface shows the number of
    this build and its commit.
 
+Every website with Versolect then offers the new version, because `app/Infrastructure/WordPress/Updater.php` reads the
+newest release: its tag has to be `v<version>`, and its ZIP `versolect-<version>.zip`. A plugin folder that
+is a link, as in development, is not replaced.
+
+WordPress.org does not allow updates from elsewhere. Before a submission there, remove that class and
+the header `Update URI` in `plugin.php`.
+
 [Plugin Check](https://wordpress.org/plugins/plugin-check/) must report neither errors nor warnings.
 Where a rule does not fit, switch it off for this line only, and say why:
 `// phpcs:ignore <rule> -- <reason>`. Read what a request sends with

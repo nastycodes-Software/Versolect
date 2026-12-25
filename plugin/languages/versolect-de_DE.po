@@ -36,8 +36,8 @@ msgstr "Abbrechen"
 #: resources/react/src/components/language-select.tsx:13
 #: resources/react/src/editor/bindings.ts:10
 #: app/Content/NewContentScreens.php:108
-#: app/Providers/AdminUiServiceProvider.php:231
-#: app/Providers/AdminUiServiceProvider.php:262
+#: app/Providers/AdminUiServiceProvider.php:234
+#: app/Providers/AdminUiServiceProvider.php:265
 msgid "Language"
 msgstr "Sprache"
 
@@ -416,12 +416,13 @@ msgstr "Übersetzungsdateien"
 #: resources/react/src/pages/setup-page.tsx:88
 #: app/Frontend/Switcher.php:143
 #: app/Integrations/Compatibility/PolylangApi.php:246
-#: app/Providers/AdminUiServiceProvider.php:67
-#: app/Providers/AdminUiServiceProvider.php:68
+#: app/Providers/AdminUiServiceProvider.php:69
+#: app/Providers/AdminUiServiceProvider.php:70
 msgid "Languages"
 msgstr "Sprachen"
 
 #: resources/react/src/features/pack-button.tsx:13
+#: resources/react/src/features/update.tsx:57
 msgid "Install"
 msgstr "Installieren"
 
@@ -981,7 +982,7 @@ msgstr "Oben gehaltene Beiträge"
 msgid "Author"
 msgstr "Autor"
 
-#: resources/react/src/features/about.tsx:76
+#: resources/react/src/features/about.tsx:77
 #: resources/react/src/features/language-dialog.tsx:182
 #: resources/react/src/pages/settings-page.tsx:30
 msgid "Date"
@@ -1328,7 +1329,7 @@ msgstr "Zum Menü hinzufügen"
 msgid "All"
 msgstr "Alle"
 
-#: app/Providers/AdminUiServiceProvider.php:98
+#: app/Providers/AdminUiServiceProvider.php:100
 msgid "The interface of Versolect has not been built. Run \"npm run build\" in resources/react."
 msgstr "Die Oberfläche von Versolect wurde nicht gebaut. Führe „npm run build“ in resources/react aus."
 
@@ -1358,7 +1359,7 @@ msgstr "Sprachen ohne eigene Fassung verwenden das Original."
 msgid "Set by a plugin or theme."
 msgstr "Von einem Plugin oder Theme vorgegeben."
 
-#: resources/react/src/features/about.tsx:42
+#: resources/react/src/features/about.tsx:43
 #: resources/react/src/features/integrations.tsx:28
 msgid "Version %s"
 msgstr "Version %s"
@@ -2195,34 +2196,62 @@ msgstr "Unbekannte Sprache „%s“."
 msgid "Archive of %s"
 msgstr "Archiv von %s"
 
-#: resources/react/src/features/about.tsx:70
+#: resources/react/src/features/about.tsx:71
 msgid "%s, with local changes"
 msgstr "%s, mit lokalen Änderungen"
 
-#: resources/react/src/features/about.tsx:49
+#: resources/react/src/features/about.tsx:50
 msgid "About Versolect"
 msgstr "Über Versolect"
 
-#: resources/react/src/features/about.tsx:50
+#: resources/react/src/features/about.tsx:51
 msgid "Multilingual websites with WordPress."
 msgstr "Mehrsprachige Websites mit WordPress."
 
-#: resources/react/src/features/about.tsx:55
+#: resources/react/src/features/about.tsx:56
 msgid "Version"
 msgstr "Version"
 
-#: resources/react/src/features/about.tsx:90
+#: resources/react/src/features/about.tsx:91
 msgid "License"
 msgstr "Lizenz"
 
-#: resources/react/src/features/about.tsx:100
+#: resources/react/src/features/about.tsx:102
 msgid "Copied"
 msgstr "Kopiert"
 
-#: resources/react/src/features/about.tsx:100
+#: resources/react/src/features/about.tsx:102
 msgid "Copy details"
 msgstr "Angaben kopieren"
 
-#: resources/react/src/features/about.tsx:58
+#: resources/react/src/features/about.tsx:59
 msgid "Build"
 msgstr "Build"
+
+#: resources/react/src/features/update.tsx:26
+msgid "Could not look for a new version."
+msgstr "Die Suche nach einer neuen Version ist fehlgeschlagen."
+
+#: resources/react/src/features/update.tsx:37
+msgid "The new version could not be installed."
+msgstr "Die neue Version konnte nicht installiert werden."
+
+#: resources/react/src/features/update.tsx:47
+msgid "Version %s is available."
+msgstr "Version %s ist verfügbar."
+
+#: resources/react/src/features/update.tsx:48
+msgid "What is new"
+msgstr "Was ist neu?"
+
+#: resources/react/src/features/update.tsx:51
+msgid "This is the newest version."
+msgstr "Das ist die neueste Version."
+
+#: resources/react/src/features/update.tsx:52
+msgid "Looking for a new version…"
+msgstr "Suche nach einer neuen Version …"
+
+#: resources/react/src/features/update.tsx:57
+msgid "Installing…"
+msgstr "Wird installiert …"

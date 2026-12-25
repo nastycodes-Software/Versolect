@@ -8,7 +8,7 @@
 A multilingual platform for WordPress. One plugin for languages, translations, addresses, menus,
 strings and translation files, with a modern interface, a complete REST API and WP-CLI.
 
-> **Version 0.1.0 is a preview.** Try it on a copy of your site first. The integrations are tested
+> **Version 0.1.1 is a preview.** Try it on a copy of your site first. The integrations are tested
 > with the free versions of WooCommerce, ACF, Elementor, Yoast SEO and Rank Math, not with ACF PRO
 > and Elementor Pro. [What works and what is missing](docs/ROADMAP.md)
 
@@ -47,16 +47,19 @@ Requires PHP 8.1 and WordPress 6.4 or later (7.0 for AI). Download the ZIP of a
 needs Composer and Node 20 as well:
 
 ```bash
-bin/build.sh        # creates build/versolect-0.1.0.zip
+bin/build.sh        # creates build/versolect-0.1.1.zip
 ```
 
 Upload the ZIP under Plugins → Add New, activate it, and open **Languages** in the menu. Or with WP-CLI:
 
 ```bash
-wp plugin install build/versolect-0.1.0.zip --activate
+wp plugin install build/versolect-0.1.1.zip --activate
 wp versolect language add en en_US English --default
 wp versolect language add de de_DE Deutsch
 ```
+
+New versions appear in Versolect itself: open the dialog behind the version at the bottom and choose
+**Install**. They are listed under Plugins as well.
 
 ## Use it in code
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-The state of version 0.1.0. A box is ticked when the feature works on a real WordPress site and a
+The state of version 0.1.1. A box is ticked when the feature works on a real WordPress site and a
 test covers it.
 
 ## Features

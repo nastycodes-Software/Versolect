@@ -4,7 +4,7 @@ Tags: multilingual, translation, language, hreflang, polylang
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Languages, translations, addresses, menus, site texts and translation files in o
 
 Versolect makes a WordPress site multilingual. Every translation is a normal post or term of WordPress, so your theme, your editor and your other plugins keep working.
 
-**Version 0.1.0 is a preview.** Try it on a copy of your site first.
+**Version 0.1.1 is a preview.** Try it on a copy of your site first.
 
 = Content =
 
@@ -47,10 +47,11 @@ Off by default. If you turn it on, Versolect uses the AI provider that you have 
 
 == External services ==
 
-Versolect sends nothing to its author and does not track anybody. It uses other services only when you ask it to:
+Versolect sends nothing to its author and does not track anybody. Apart from the search for updates, it uses other services only when you ask it to:
 
 * **WordPress.org.** When you install the language pack of a language, WordPress downloads it from wordpress.org, as it does under Settings > General. The locale of the language is part of the request. [Terms and privacy](https://wordpress.org/about/privacy/)
 * **Your AI provider.** Only if you have turned on translation with AI, and only when you or your editors ask for a translation. The texts to translate, your glossary and your notes on the tone of voice are sent through WordPress to the provider that you have connected there. Its terms and privacy policy apply.
+* **GitHub.** When an administrator opens the dialog with the version, and twice a day together with the updates of other plugins, your server asks github.com for the newest release of Versolect, and downloads it when you install it. GitHub receives the IP address of your server. [Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 
 The interface links to the website of the author and to a page for donations. Nothing is loaded from them.
 
@@ -91,6 +92,9 @@ It loads no script on your website. Languages and settings are cached, and lists
 5. The dark theme
 
 == Changelog ==
+
+= 0.1.1 =
+* New versions can be installed from the dialog behind the version, and under Plugins.
 
 = 0.1.0 =
 * First version.

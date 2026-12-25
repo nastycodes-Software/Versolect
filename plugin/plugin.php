@@ -4,7 +4,7 @@
  * Plugin Name:       Versolect
  * Plugin URI:        https://versolect.nasty.codes
  * Description:       Next generation multilingual platform for WordPress.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            nasty.codes Software
@@ -13,6 +13,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       versolect
  * Domain Path:       /languages
+ * Update URI:        https://github.com/nastycodes-Software/Versolect
  *
  * @package Versolect
  */
